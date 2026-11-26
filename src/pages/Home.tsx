@@ -1,0 +1,344 @@
+import { lazy, Suspense } from 'react';
+import { ArrowRight, MapPin, BarChart3, Phone, Shield, CheckCircle2 } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+import { generateLocalBusiness } from '../utils/schema';
+import TestimonialsSection from '../components/TestimonialsSection';
+
+const CommunityGrid = lazy(() => import('../components/CommunityGrid'));
+const FeaturedListings = lazy(() => import('../components/FeaturedListings'));
+const MarketPulse = lazy(() => import('../components/MarketPulse'));
+const localBusinessSchema = generateLocalBusiness();
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...localBusinessSchema['@graph'],
+
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://realestate-realist.com/#faq',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What does it mean to have a "Real Estate Auditor" on my side?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'Most agents are focused on the closing. As a Real Estate Auditor, I focus on risk—analyzing structure, systems, and market data so you avoid costly mistakes.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'What are the biggest hidden traps in the Airdrie market?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'From Poly-B plumbing to grading issues, Airdrie has unique local risks. I perform a Red Flag Audit before you even spend money on inspections.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'I’m a first-time seller—how do you protect my equity?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'I provide an Equity Audit to separate high-ROI improvements from wasted expenses, ensuring your home sells for maximum value.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I have to pay anything when buying my first home?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'No. In Alberta, the seller typically pays commissions for both agents, so you receive full representation at no out-of-pocket cost.'
+          }
+        }
+      ]
+    }
+  ]
+};
+
+export default function Home() {
+  return (
+    <>
+      <SEOHead
+        title="Realtor Parth | The Real Estate Realist | Calgary & Airdrie"
+        description="Clarity. Confidence. No bad decisions. Data-driven real estate guidance for Calgary & Airdrie buyers and sellers."
+        image="og-image.webp"
+        url="https://realestate-realist.com"
+        schema={homeSchema}
+      />
+      <main className="min-h-screen bg-white">
+
+        {/* ================= HERO ================= */}
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-charcoal-dark pt-[50px] pb-[20px]">
+          <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 bg-charcoal-dark/70 z-10" />
+            <img
+              src="hero.webp"
+              alt="Luxury Home Background"
+              className="w-full h-full object-cover scale-105 animate-slow-zoom"
+              // @ts-expect-error The Calendly widget accepts CSS custom properties.
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <div className="relative z-20 w-full max-w-[1400px] mx-auto px-4 text-center pt-20">
+            <div className="opacity-0 animate-fade-in-up space-y-8">
+              <div className="flex flex-col items-center gap-4">
+                <span className="py-2 px-6 rounded-full border border-white/30 bg-white/5 backdrop-blur-sm text-white/90 text-sm tracking-[0.2em] uppercase">
+                  Airdrie & Calgary Real Estate
+                </span>
+                <h2 className="text-bronze-light uppercase text-sm tracking-wide">
+                  First-Time Home Buyer Specialist
+                </h2>
+              </div>
+
+              <h1 className="text-5xl sm:text-7xl lg:text-9xl font-bold text-white leading-tight tracking-tight max-w-6xl mx-auto">
+                Clarity. <span className="text-bronze-light">Confidence.</span>
+                <br />
+                <span className="font-light text-white/90 block mt-2">No Bad Decisions.</span>
+              </h1>
+
+              <p className="text-lg sm:text-2xl text-white/80 max-w-3xl mx-auto">
+                Data-driven insights for Airdrie & Calgary buyers. Radical transparency in every transaction.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8">
+                <a
+                  href="#listings"
+                  className="group px-10 py-5 bg-white text-charcoal-dark rounded-full font-bold text-lg hover:bg-bronze hover:text-white transition-all duration-300 min-w-[200px]"
+                >
+                  View Listings
+                </a>
+                <a
+                  href="#guide"
+                  className="group px-10 py-5 border border-white/30 text-white rounded-full font-bold text-lg hover:bg-white/10 transition-all duration-300 min-w-[200px] backdrop-blur-sm"
+                >
+                  How I Work
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section id="guide" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-cream">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-dark mb-4">
+                The Operating Manual
+              </h2>
+              <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+                A systematic approach to finding your perfect property. No guesswork, just results.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              <article className="glass-card-hover p-8 group">
+                <div className="w-14 h-14 bg-bronze/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-bronze/20 transition-colors">
+                  <MapPin className="w-7 h-7 text-bronze" />
+                </div>
+                <h3 className="text-xl font-bold text-charcoal-dark mb-4">Location Mastery</h3>
+                <ul className="space-y-3 text-charcoal/80">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Commute time analysis</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>School district ratings</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Community safety metrics</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Amenity proximity mapping</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article className="glass-card-hover p-8 group">
+                <div className="w-14 h-14 bg-bronze/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-bronze/20 transition-colors">
+                  <BarChart3 className="w-7 h-7 text-bronze" />
+                </div>
+                <h3 className="text-xl font-bold text-charcoal-dark mb-4">Market Intelligence</h3>
+                <ul className="space-y-3 text-charcoal/80">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Price trend analysis</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Days on market insights</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Investment potential scores</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Risk audit documentation</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article className="glass-card-hover p-8 group">
+                <div className="w-14 h-14 bg-bronze/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-bronze/20 transition-colors">
+                  <Phone className="w-7 h-7 text-bronze" />
+                </div>
+                <h3 className="text-xl font-bold text-charcoal-dark mb-4">Zero Friction</h3>
+                <ul className="space-y-3 text-charcoal/80">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Direct contact with Parth</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Live market updates</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Virtual tours on demand</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
+                    <span>Transparent pricing</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="market-pulse" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-charcoal-dark -mt-1 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+                Data You Can Trust
+              </h2>
+              <p className="text-lg text-white/70 max-w-2xl mx-auto">
+                Real-time insights into the Airdrie market. We don't guess, we track.
+              </p>
+            </div>
+            <Suspense fallback={<div className="h-64 bg-white/5 rounded-3xl animate-pulse"></div>}>
+              <MarketPulse />
+            </Suspense>
+          </div>
+        </section>
+
+        <section id="listings" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-dark mb-4">
+                Featured Opportunities
+              </h2>
+              <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+                Hand-picked properties that meet our rigorous standards for value and potential.
+              </p>
+            </div>
+            <Suspense fallback={<div className="text-center py-12 text-charcoal">Loading listings...</div>}>
+              <FeaturedListings />
+            </Suspense>
+          </div>
+        </section>
+
+        <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-cream">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-dark mb-4">
+                Neighborhoods
+              </h2>
+              <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+                Explore Calgary's most desirable communities with detailed insights.
+              </p>
+            </div>
+            <Suspense fallback={<div className="text-center py-12 text-charcoal">Loading communities...</div>}>
+              <CommunityGrid />
+            </Suspense>
+          </div>
+        </section>
+
+        <TestimonialsSection />
+
+        <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-dark mb-4">
+                Frequently Asked
+              </h2>
+              <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+                Get answers to common questions about working with me.
+              </p>
+            </div>
+
+            <dl className="space-y-6">
+              <div className="glass-card p-6">
+                <dt className="text-lg font-bold text-charcoal-dark mb-3 flex items-start gap-3">
+                  <Shield className="w-5 h-5 text-bronze shrink-0 mt-1" />
+                  What does it mean to have a "Real Estate Auditor" on my side?
+                </dt>
+                <dd className="text-charcoal/80 leading-relaxed pl-8">
+                  Most agents are focused on the "closing." As an auditor, I am focused on the "risk." I leverage my technical background to analyze the systems, structure, and market data of a property. My goal is to find the reasons you shouldn't buy a house, ensuring that when you finally say "yes," it’s to a sound investment, not a liability.
+                </dd>
+              </div>
+
+              <div className="glass-card p-6">
+                <dt className="text-lg font-bold text-charcoal-dark mb-3 flex items-start gap-3">
+                  <BarChart3 className="w-5 h-5 text-bronze shrink-0 mt-1" />
+                  What are the biggest "hidden traps" in the Airdrie market right now?
+                </dt>
+                <dd className="text-charcoal/80 leading-relaxed pl-8">
+                  From Poly-B plumbing in older communities like Silver Creek to grading issues in newer developments, Airdrie has specific local nuances. I perform a preliminary "Red Flag Audit" on every home we tour to spot these issues before you even spend money on a formal home inspection. I protect you from the "lipstick-on-a-pig" renovations that hide costly defects.
+                </dd>
+              </div>
+
+              <div className="glass-card p-6">
+                <dt className="text-lg font-bold text-charcoal-dark mb-3 flex items-start gap-3">
+                  <BarChart3 className="w-5 h-5 text-bronze shrink-0 mt-1" />
+                  I’m a first-time seller; how do you protect my equity?
+                </dt>
+                <dd className="text-charcoal/80 leading-relaxed pl-8">
+                  Selling your first home is your biggest financial "exit." I provide a detailed Equity Audit that separates high-ROI updates from wasted expenses. By using minimalist, modern staging and data-driven pricing, I ensure your home appeals to Airdrie’s specific demographic of young families, helping you capture the maximum amount of equity for your next move.
+                </dd>
+              </div>
+
+              <div className="glass-card p-6">
+                <dt className="text-lg font-bold text-charcoal-dark mb-3 flex items-start gap-3">
+                  <Phone className="w-5 h-5 text-bronze shrink-0 mt-1" />
+                  Do I have to pay for a "Protector" when buying my first home?
+                </dt>
+                <dd className="text-charcoal/80 leading-relaxed pl-8">
+                  No. In the Alberta real estate model, the seller typically pays the commissions for both the listing agent and the buyer’s agent. This means you get full "Protector" representation—including my technical audits, neighborhood data analysis, and contract negotiations—at no out-of-pocket cost to you.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 hero-gradient">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
+              Ready to Find Your Perfect Home?
+            </h2>
+            <p className="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
+              Let's have a conversation about your goals. No pressure, no obligation
+              — just honest advice from someone who knows Calgary real estate.
+            </p>
+            <a
+              href="/contact"
+              className="btn-primary px-10 py-4 text-lg"
+            >
+              Get in Touch
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </a>
+          </div>
+        </section>
+      </main >
+    </>
+  );
+}
