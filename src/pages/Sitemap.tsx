@@ -20,6 +20,11 @@ export default function Sitemap() {
             icon: Search,
             links: [
                 { label: 'All Listings', path: '/listings' },
+                { label: 'Airdrie Realtor', path: '/airdrie-realtor' },
+                { label: 'Calgary Realtor', path: '/calgary-realtor' },
+                { label: 'Coopers Crossing, Airdrie', path: '/communities/coopers-crossing-airdrie' },
+                { label: 'Kings Heights, Airdrie', path: '/communities/kings-heights-airdrie' },
+                { label: 'Reunion, Airdrie', path: '/communities/reunion-airdrie' },
                 { label: 'Home Valuation', path: '/valuation' },
                 { label: 'Community Match Quiz', path: '/resources/community-quiz' },
                 { label: 'My Favorites', path: '/favorites' },

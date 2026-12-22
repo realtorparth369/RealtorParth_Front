@@ -21,7 +21,7 @@ export default function Footer() {
   return (
     <footer className="bg-charcoal-dark text-white border-t border-charcoal">
       <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Column 1: Contact & Social */}
           <div>
             <h3 className="font-bold text-lg mb-4">Contact Parth</h3>
@@ -103,7 +103,39 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: About */}
+          {/* Column 3: Areas we serve */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Areas We Serve</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/airdrie-realtor" className="hover:text-bronze transition-colors">
+                  Airdrie realtor
+                </Link>
+              </li>
+              <li>
+                <Link to="/calgary-realtor" className="hover:text-bronze transition-colors">
+                  Calgary realtor
+                </Link>
+              </li>
+              <li>
+                <Link to="/communities/coopers-crossing-airdrie" className="hover:text-bronze transition-colors">
+                  Coopers Crossing, Airdrie
+                </Link>
+              </li>
+              <li>
+                <Link to="/communities/kings-heights-airdrie" className="hover:text-bronze transition-colors">
+                  Kings Heights, Airdrie
+                </Link>
+              </li>
+              <li>
+                <Link to="/communities/reunion-airdrie" className="hover:text-bronze transition-colors">
+                  Reunion, Airdrie
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: About */}
           <div>
             <h3 className="font-bold text-lg mb-4">About</h3>
             <p className="text-white/60 text-sm leading-relaxed mb-4">

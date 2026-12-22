@@ -4,6 +4,8 @@ import SEOHead from '../components/SEOHead';
 import { generateFAQ, generateLocalBusiness } from '../utils/schema';
 import TestimonialsSection from '../components/TestimonialsSection';
 import { absoluteUrl, BROKERAGE_NAME, PERSON_NAME, PERSON_TITLE } from '../constants/site';
+import { SEO_AREA_LINKS } from '../data/seoLandingPages';
+import { Link } from 'react-router-dom';
 
 const CommunityGrid = lazy(() => import('../components/CommunityGrid'));
 const FeaturedListings = lazy(() => import('../components/FeaturedListings'));
@@ -126,6 +128,29 @@ export default function Home() {
               Calgary, and he helps sellers prepare a property with a clear pricing and repair plan.
               Call (403) 439-1555 or use the contact page to start a conversation.
             </p>
+          </div>
+        </section>
+
+        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-cream border-y border-cream-dark">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-charcoal-dark mb-3 text-center">
+              Areas we serve
+            </h2>
+            <p className="text-charcoal/70 text-center max-w-2xl mx-auto mb-8">
+              Guides for buying and selling with Parth Brahmbhatt, REALTOR® at Diamond Realty & Associates Ltd.
+            </p>
+            <ul className="flex flex-wrap justify-center gap-3">
+              {SEO_AREA_LINKS.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="inline-flex px-5 py-2.5 rounded-full bg-white border border-gray-200 text-charcoal-dark hover:border-bronze hover:text-bronze transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

@@ -80,6 +80,8 @@ const Unsubscribe = lazy(() => import('./components/Unsubscribe'));
 const TransactionLogin = lazy(() => import('./pages/transactions/TransactionLogin'));
 const TransactionRegister = lazy(() => import('./pages/transactions/TransactionRegister'));
 const ResourcesUser = lazy(() => import('./pages/ResourcesUser'));
+const SeoLandingRoute = lazy(() => import('./pages/SeoLandingRoute'));
+const ResourcesHub = lazy(() => import('./pages/ResourcesHub'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // ================= LOADING =================
@@ -249,6 +251,15 @@ function AppContent() {
           />
 
           <Route
+            path="/resources"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <ResourcesHub />
+              </Suspense>
+            }
+          />
+
+          <Route
             path="/resources/calculators"
             element={
               <Suspense fallback={<LoadingPage />}>
@@ -262,6 +273,51 @@ function AppContent() {
             element={
               <Suspense fallback={<LoadingPage />}>
                 <Guides />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/airdrie-realtor"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <SeoLandingRoute />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/calgary-realtor"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <SeoLandingRoute />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/communities/coopers-crossing-airdrie"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <SeoLandingRoute />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/communities/kings-heights-airdrie"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <SeoLandingRoute />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/communities/reunion-airdrie"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <SeoLandingRoute />
               </Suspense>
             }
           />

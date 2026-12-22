@@ -39,7 +39,7 @@ export default function Header() {
   }, [lastScrollY]);
 
   const isActive = (path: string) => location.pathname === path;
-  const isResourceActive = () => ['/blog', '/resources/calculators', '/resources/guides'].some(p => location.pathname.startsWith(p));
+  const isResourceActive = () => ['/blog', '/resources', '/resources/calculators', '/resources/guides'].some(p => location.pathname.startsWith(p));
 
   const linkClass = (path: string) => `px-4 py-2 rounded-full font-medium transition-all text-sm whitespace-nowrap ${isActive(path)
     ? 'bg-charcoal-dark text-white shadow-md'
