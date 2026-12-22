@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Plus,
@@ -83,9 +83,15 @@ export default function TransactionsList() {
     Record<string, boolean>
   >({});
 
-  const user = JSON.parse(
-    localStorage.getItem("transactionUser") || "{}"
-  );
+  const user = (() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("transactionUser") || "{}"
+      );
+    } catch {
+      return {};
+    }
+  })();
 
   // ============================================================
   // OPEN EXISTING TRANSACTION
@@ -259,7 +265,7 @@ export default function TransactionsList() {
   // GET TRANSACTION PROGRESS
   // ============================================================
 
-  const getTransactionProgress = async (
+  const getTransactionProgress = useCallback(async (
     transactionId: string
   ): Promise<TransactionProgressResult> => {
     try {
@@ -420,13 +426,13 @@ export default function TransactionsList() {
         isComplete: false,
       };
     }
-  };
+  }, [user?.id]);
 
   // ============================================================
   // LOAD TRANSACTIONS
   // ============================================================
 
-  const fetchTransactions = async (
+  const fetchTransactions = useCallback(async (
     showRefreshToast = false
   ) => {
     if (!user?.id) {
@@ -630,7 +636,7 @@ export default function TransactionsList() {
       setLoading(false);
       setRefreshing(false);
     }
-  };
+  }, [getTransactionProgress, user?.id]);
 
   // ============================================================
   // INITIAL LOAD
@@ -638,7 +644,7 @@ export default function TransactionsList() {
 
   useEffect(() => {
     fetchTransactions();
-  }, []);
+  }, [fetchTransactions]);
 
   // ============================================================
   // ARCHIVE TRANSACTION

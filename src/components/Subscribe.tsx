@@ -29,7 +29,12 @@ export default function Subscribe() {
                 body: JSON.stringify({ email }),
             });
 
-            const data = await res.json();
+            let data: { message?: string } = {};
+            try {
+                data = await res.json();
+            } catch {
+                throw new Error('Invalid server response');
+            }
 
             // ✅ Handle BOTH success + already subscribed
             if (res.ok) {

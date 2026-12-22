@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export default function PoliticallyExposedForm() {
   const navigate = useNavigate();
   const { id } = useParams(); // 🔥 partyId
-  const [isSaved, setIsSaved] = useState(false);
+  const [, setIsSaved] = useState(false);
   const [searchParams] = useSearchParams();
   const mode = searchParams.get("mode"); // "admin" or null
   // const isAdmin = mode === "admin";

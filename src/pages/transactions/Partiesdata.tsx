@@ -321,7 +321,7 @@ const Partiesdata: React.FC = () => {
   // IDENTITY DATA
   // ==========================================================
 
-  const [identityData, setIdentityData] =
+  const [, setIdentityData] =
     useState<IdentityData>({});
 
 
@@ -895,52 +895,6 @@ const Partiesdata: React.FC = () => {
     verifiedDocuments,
     selfieDocument,
   ]);
-
-
-  // ==========================================================
-  // DOCUMENT FILE → BASE64
-  // ==========================================================
-
-  const fileToBase64 =
-    (
-      file: File
-    ): Promise<string> => {
-      return new Promise(
-        (
-          resolve,
-          reject
-        ) => {
-          const reader =
-            new FileReader();
-
-
-          reader.onload =
-            () => {
-              resolve(
-                String(
-                  reader.result ||
-                  ""
-                )
-              );
-            };
-
-
-          reader.onerror =
-            () => {
-              reject(
-                new Error(
-                  "Unable to read image."
-                )
-              );
-            };
-
-
-          reader.readAsDataURL(
-            file
-          );
-        }
-      );
-    };
 
 
   // ==========================================================

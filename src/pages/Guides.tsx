@@ -3,7 +3,6 @@ import { BookOpen } from 'lucide-react';
 import { absoluteUrl } from '../constants/site';
 
 export default function Guides() {
-    console.log('Guides component mounted');
     return (
         <>
             <SEOHead

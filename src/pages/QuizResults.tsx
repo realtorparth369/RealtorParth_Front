@@ -34,10 +34,13 @@ export default function QuizResults() {
     const location = useLocation();
 
 const {
-    listings = [],
-    answers = [],
+    listings: rawListings = [],
+    answers: rawAnswers = [],
     matchedCommunity,
 } = location.state || {};
+
+    const listings = Array.isArray(rawListings) ? rawListings : [];
+    const answers = Array.isArray(rawAnswers) ? rawAnswers : [];
 
     // Prevent direct access without quiz
     if (!matchedCommunity) {

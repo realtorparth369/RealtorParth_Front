@@ -21,38 +21,38 @@ export default function Blog() {
           `${API_URL}/api/blogging/blogs?status=published`
         );
 
-const mappedBlogs: BlogType[] = res.data.map((post: any) => {
-  const temp = document.createElement("div");
-  temp.innerHTML = post.content || "";
+        const posts = Array.isArray(res.data) ? res.data : [];
 
-  // Get first paragraph
-  let excerpt =
-    temp.querySelector("p")?.textContent ||
-    temp.textContent ||
-    "";
+        const mappedBlogs: BlogType[] = posts.map((post: any) => {
+          const parsed = new DOMParser().parseFromString(post.content || "", "text/html");
 
-  // Clean extra whitespace
-  excerpt = excerpt.replace(/\s+/g, " ").trim();
+          let excerpt =
+            parsed.querySelector("p")?.textContent ||
+            parsed.body?.textContent ||
+            "";
 
-  // Limit length
-  if (excerpt.length > 180) {
-    excerpt = excerpt.substring(0, 180).trim() + "...";
-  }
+          excerpt = excerpt.replace(/\s+/g, " ").trim();
 
-  return {
-    id: post._id,
-    title: post.title,
-    slug: post.slug || post._id,
-    content: excerpt,
-    image_url:
-      post.imageURL ||
-      (post.image
-        ? `${API_URL}/api/blogging/uploads/${post.image}`
-        : undefined),
-    created_at: post.publishDate || post.createdAt,
-    schema_question: post.tags?.[0] || null,
-  };
-});
+          if (excerpt.length > 180) {
+            excerpt = excerpt.substring(0, 180).trim() + "...";
+          }
+
+          return {
+            id: post._id,
+            title: post.title,
+            slug: post.slug || post._id,
+            content: excerpt,
+            image_url:
+              post.imageURL ||
+              (post.image
+                ? `${API_URL}/api/blogging/uploads/${post.image}`
+                : undefined),
+            created_at: post.publishDate || post.createdAt,
+            updated_at: post.updatedAt || post.createdAt || "",
+            published: post.status ? post.status === "published" : true,
+            schema_question: post.tags?.[0] || null,
+          };
+        });
         setBlogs(mappedBlogs);
       } catch (err) {
         console.error('Failed to fetch blogs:', err);

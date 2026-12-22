@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Send } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 interface Message {
   id: string;
@@ -37,11 +37,13 @@ export default function ChatInterface() {
     setLoading(true);
 
     try {
-      await supabase.from('leads').insert({
-        email: 'website-visitor@realtorparth.ca',
-        chat_summary: input,
-        classification_tag: 'unclassified',
-      });
+      if (isSupabaseConfigured) {
+        await supabase.from('leads').insert({
+          email: 'website-visitor@realtorparth.ca',
+          chat_summary: input,
+          classification_tag: 'unclassified',
+        });
+      }
 
       const agentMessage: Message = {
         id: (Date.now() + 1).toString(),

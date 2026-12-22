@@ -105,9 +105,10 @@ interface Listing {
 /* ================= MAPPER (ONLY DATA LOGIC) ================= */
 const mapMLSListingToUI = (mls: MLSListing): Listing => {
   const images =
-    mls.Media
-      ?.sort((a, b) => (a.Order ?? 0) - (b.Order ?? 0))
-      .map(m => m.MediaURL) || [];
+    [...(Array.isArray(mls.Media) ? mls.Media : [])]
+      .sort((a, b) => (a.Order ?? 0) - (b.Order ?? 0))
+      .map(m => m.MediaURL)
+      .filter(Boolean);
 
   return {
     id: String(mls.ListingKey),
@@ -193,7 +194,11 @@ export default function ListingDetail() {
       try {
         const res = await axios.get(`${API_URL}/api/properties/${id}`);
         const raw = res.data?.property || res.data;
-        console.log('Raw MLS Data:', raw);
+        if (!raw || typeof raw !== 'object' || !(raw.ListingKey || raw.ListingId)) {
+          setError('Listing not found');
+          setListing(null);
+          return;
+        }
         setListing(mapMLSListingToUI(raw));
       } catch (err) {
         console.error(err);
@@ -272,7 +277,7 @@ export default function ListingDetail() {
       <div className="min-h-screen pb-20 bg-gray-50">
         <SEOHead
           title={`${listing.title} | ${formatPrice(listing.price)} | Airdrie & Calgary Real Estate`}
-          description={`${(listing.description || listing.title).slice(0, 150)}`}
+          description={`${(listing.description || listing.title || 'Property listing').slice(0, 150)}`}
           image={listing.image_url}
           url={`${BASE_URL}/listings/${listing.id}`}
           type="website"
