@@ -10,6 +10,8 @@ const LINKS = [
   { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },
   { to: '/valuation', label: 'Home valuation' },
+  { to: '/airdrie-realtor', label: 'Airdrie realtor' },
+  { to: '/calgary-realtor', label: 'Calgary realtor' },
 ];
 
 export default function NotFound() {

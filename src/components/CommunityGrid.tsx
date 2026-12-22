@@ -4,6 +4,18 @@ import axios from "axios";
 import { TrendingUp, AlertTriangle, Clock, ArrowRight } from "lucide-react";
 import { isPlaceholderCommunity, publicCommunitySlug } from "../constants/site";
 
+function dedicatedCommunityGuidePath(community: {
+  community?: string;
+  slug?: string;
+  seo?: { metaTitle?: string };
+}): string | null {
+  const haystack = `${community.community ?? ""} ${community.slug ?? ""} ${publicCommunitySlug(community)}`.toLowerCase();
+  if (haystack.includes("cooper")) return "/communities/coopers-crossing-airdrie";
+  if (haystack.includes("king")) return "/communities/kings-heights-airdrie";
+  if (haystack.includes("reunion")) return "/communities/reunion-airdrie";
+  return null;
+}
+
 /* ================== TYPES ================== */
 
 interface Community {
@@ -147,7 +159,7 @@ export default function CommunityGrid() {
               </p>
 
               <Link
-                to={`/communities/${publicCommunitySlug(community)}`}
+                to={dedicatedCommunityGuidePath(community) ?? `/communities/${publicCommunitySlug(community)}`}
                 onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center px-6 py-3 bg-white text-bronze font-bold rounded-full hover:bg-gray-100 transition shadow-md"
               >
