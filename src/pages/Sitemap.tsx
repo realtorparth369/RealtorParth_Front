@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { Map, Home, BookOpen, Search, HelpCircle } from 'lucide-react';
+import { absoluteUrl } from '../constants/site';
 
 export default function Sitemap() {
     const sections = [
@@ -47,8 +48,9 @@ export default function Sitemap() {
     return (
         <>
             <SEOHead
-                title="Sitemap | Reaper Parth - The Real Estate Realist"
-                description="Navigate all pages on The Real Estate Realist website. Find listings, guides, blogs, and resources for buying and selling homes in Airdrie and Calgary."
+                title="Sitemap | Realtor Parth - The Real Estate Realist"
+                description="Navigate Realtor Parth pages for Airdrie and Calgary listings, guides, blogs, and buyer or seller resources."
+                url={absoluteUrl('/sitemap')}
             />
             <main className="pt-32 pb-20 px-4 max-w-4xl mx-auto">
                 <div className="text-center mb-16">

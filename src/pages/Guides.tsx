@@ -1,13 +1,19 @@
 import SEOHead from '../components/SEOHead';
 import { BookOpen } from 'lucide-react';
+import { absoluteUrl } from '../constants/site';
 
 export default function Guides() {
     console.log('Guides component mounted');
     return (
         <>
             <SEOHead
-                title="Real Estate Guides | The Real Estate Realist"
-                description="Comprehensive guides for buying and selling homes in Airdrie. Essential reading for first-time clients."
+                title="Airdrie Buyer & Seller Guides | Realtor Parth"
+                description="Buyer and seller guides for Airdrie and Calgary from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd."
+                url={absoluteUrl('/resources/guides')}
+                breadcrumbs={[
+                    { name: 'Home', url: absoluteUrl('/') },
+                    { name: 'Guides', url: absoluteUrl('/resources/guides') },
+                ]}
             />
             <main className="pt-48 pb-20 px-4 max-w-7xl mx-auto min-h-[60vh] bg-gray-50/50">
                 <div className="text-center mb-16">

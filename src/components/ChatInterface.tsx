@@ -38,7 +38,7 @@ export default function ChatInterface() {
 
     try {
       await supabase.from('leads').insert({
-        email: 'website-visitor@realestate-realist.com',
+        email: 'website-visitor@realtorparth.ca',
         chat_summary: input,
         classification_tag: 'unclassified',
       });

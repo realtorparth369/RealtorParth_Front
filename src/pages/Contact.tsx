@@ -2,6 +2,15 @@ import { useState } from 'react';
 import SEOHead from '../components/SEOHead';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import axios from 'axios';
+import {
+  BROKERAGE_NAME,
+  EMAIL,
+  LOCATION_LABEL,
+  PERSON_NAME,
+  PERSON_TITLE,
+  PHONE_DISPLAY,
+  absoluteUrl,
+} from '../constants/site';
 
 const API_URL = 'https://realtorparth.ca';
 
@@ -83,17 +92,22 @@ export default function Contact() {
   return (
     <>
       <SEOHead
-        title="Contact Us | The Real Estate Realist"
-        description="Get in touch with Parth Brahmbhatt for expert real estate advice in Airdrie."
+        title="Contact Parth Brahmbhatt | Airdrie Realtor & Calgary Agent"
+        description="Contact Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. Call (403) 439-1555 or email hello@realtorparth.ca for Airdrie and Calgary real estate help."
+        url={absoluteUrl('/contact')}
+        breadcrumbs={[
+          { name: 'Home', url: absoluteUrl('/') },
+          { name: 'Contact', url: absoluteUrl('/contact') },
+        ]}
       />
 
       <main className="pt-48 pb-20 px-4 max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-charcoal-dark mb-4">
-            Get in Touch
+            Contact an Airdrie realtor
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Ready to make your move? Let's start a conversation.
+            Reach {PERSON_NAME}, {PERSON_TITLE} with {BROKERAGE_NAME}, for buying or selling in Airdrie and Calgary.
           </p>
         </div>
 
@@ -103,6 +117,10 @@ export default function Contact() {
           <div className="bg-charcoal-dark text-white p-10 flex flex-col justify-between">
             <div>
               <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
+              <p className="text-white font-semibold mb-2">
+                {PERSON_NAME}, {PERSON_TITLE}
+              </p>
+              <p className="text-white/80 mb-4">{BROKERAGE_NAME}</p>
               <p className="text-white/70 mb-8">
                 Fill out the form and I will get back to you within 24 hours.
               </p>
@@ -112,21 +130,21 @@ export default function Contact() {
                   <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                     <Phone className="w-5 h-5 text-bronze" />
                   </div>
-                  <span>+1(403) 439-1555</span>
+                  <a href="tel:+14034391555">{PHONE_DISPLAY}</a>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                     <Mail className="w-5 h-5 text-bronze" />
                   </div>
-                  <span>hello@realtorparth.ca</span>
+                  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                     <MapPin className="w-5 h-5 text-bronze" />
                   </div>
-                  <span>Airdrie, Alberta</span>
+                  <span>{LOCATION_LABEL} · Airdrie and Calgary</span>
                 </div>
               </div>
             </div>

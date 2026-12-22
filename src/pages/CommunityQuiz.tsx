@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 
 import SEOHead from '../components/SEOHead';
+import { absoluteUrl } from '../constants/site';
 
 const API_URL = import.meta.env.VITE_API_URL || "https://realtorparth.ca";
 
@@ -693,7 +694,9 @@ export default function CommunityQuiz() {
             <>
                 <SEOHead
                     title="Community Quiz Result | Airdrie Real Estate"
-                    description="Your perfect Airdrie community match."
+                    description="Your Airdrie community match from Realtor Parth."
+                    url={absoluteUrl('/resources/community-quiz')}
+                    robots="noindex, follow"
                 />
                 <div className="min-h-screen pt-48 pb-20 px-4 bg-cream">
                     <div className="max-w-6xl mx-auto">
@@ -827,8 +830,9 @@ export default function CommunityQuiz() {
     return (
         <>
             <SEOHead
-                title="Find Your Perfect Community | Airdrie Real Estate Quiz"
-                description="Take our quiz to find your ideal Airdrie home and community."
+                title="Airdrie Community Match Quiz | Realtor Parth"
+                description="Take a short quiz to compare Airdrie communities with Parth Brahmbhatt, REALTOR® serving Airdrie and Calgary."
+                url={absoluteUrl('/resources/community-quiz')}
             />
             <div className="min-h-screen pt-48 pb-20 px-4 bg-charcoal-dark flex items-center justify-center relative overflow-hidden">
                 {/* BACKGROUND */}

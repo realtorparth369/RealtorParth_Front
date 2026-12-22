@@ -6,6 +6,7 @@ import MortgageCalculatorModal from '../components/MortgageCalculatorModal';
 import AffordabilityCalculatorModal from '../components/AffordabilityCalculatorModal';
 import InvestmentPropertyCalculatorModal from '../components/InvestmentPropertyCalculatorModal';
 import ClosingCostCalculatorModal from '../components/ClosingCostCalculatorModal';
+import { absoluteUrl } from '../constants/site';
 
 export default function Calculators() {
     const [mortgageModalOpen, setMortgageModalOpen] = useState(false);
@@ -16,8 +17,9 @@ export default function Calculators() {
     return (
         <>
             <SEOHead
-                title="Real Estate Calculators | The Real Estate Realist"
-                description="Calculate mortgage payments, affordability, investment returns, and closing costs."
+                title="Mortgage & Affordability Calculators | Realtor Parth"
+                description="Estimate mortgage payments, affordability, investment returns, and closing costs for Airdrie and Calgary home purchases."
+                url={absoluteUrl('/resources/calculators')}
             />
 
             <main className="pt-48 pb-20 px-4 max-w-7xl mx-auto min-h-[60vh]">

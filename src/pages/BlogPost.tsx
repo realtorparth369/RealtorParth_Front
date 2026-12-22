@@ -4,16 +4,18 @@ import axios from 'axios';
 import SEOHead from '../components/SEOHead';
 import Breadcrumb from '../components/Breadcrumb';
 import { Calendar, ArrowLeft, User } from 'lucide-react';
-import DOMPurify from "dompurify";
 
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeRaw from "rehype-raw";
-import rehypeSanitize from "rehype-sanitize";
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
+import {
+  SITE_URL,
+  absoluteUrl,
+  asSiteOrigin,
+  plainTextExcerpt,
+} from '../constants/site';
 
-/* =========================
-   INTERFACE (API SHAPE)
-========================= */
 interface Blog {
   _id: string;
   title: string;
@@ -29,8 +31,23 @@ interface Blog {
   schema_answer?: string;
 }
 
-const BASE_URL = 'https://realestate-realist.com';
-const API_URL = 'https://realtorparth.ca';
+const API_ORIGIN = asSiteOrigin(SITE_URL);
+
+function isBlogRecord(value: unknown): value is Blog {
+  if (!value || typeof value !== 'object') return false;
+  const record = value as Record<string, unknown>;
+  return typeof record.title === 'string' && typeof record._id === 'string';
+}
+
+function unwrapBlogPayload(payload: unknown): Blog | null {
+  if (isBlogRecord(payload)) return payload;
+  if (payload && typeof payload === 'object') {
+    const record = payload as Record<string, unknown>;
+    if (isBlogRecord(record.blog)) return record.blog;
+    if (isBlogRecord(record.data)) return record.data;
+  }
+  return null;
+}
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
@@ -38,26 +55,30 @@ export default function BlogPost() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  /* =========================
-     FETCH BLOG FROM API
-  ========================= */
   useEffect(() => {
     if (!slug) return;
 
     (async () => {
       setLoading(true);
+      setError(null);
       try {
         const res = await axios.get(
-          `${API_URL}/api/blogging/blogdetail/${slug}`
+          `${API_ORIGIN}/api/blogging/blogdetail/${encodeURIComponent(slug)}`
         );
 
-        if (!res.data) {
+        const record = unwrapBlogPayload(res.data);
+        if (!record) {
+          setBlog(null);
           setError('Article not found');
         } else {
-          setBlog(res.data);
+          setBlog({
+            ...record,
+            content: typeof record.content === 'string' ? record.content : '',
+          });
         }
       } catch (err) {
         console.error('Error fetching blog:', err);
+        setBlog(null);
         setError('Failed to load article');
       } finally {
         setLoading(false);
@@ -65,12 +86,15 @@ export default function BlogPost() {
     })();
   }, [slug]);
 
-  /* =========================
-     LOADING / ERROR STATES
-  ========================= */
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
+        <SEOHead
+          title="Loading article | Realtor Parth"
+          description="Loading an Airdrie and Calgary real estate article from Realtor Parth."
+          url={slug ? absoluteUrl(`/blog/${slug}`) : absoluteUrl('/blog')}
+          robots="noindex, follow"
+        />
         <p className="text-charcoal-light">Loading article…</p>
       </div>
     );
@@ -79,6 +103,12 @@ export default function BlogPost() {
   if (error || !blog) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+        <SEOHead
+          title="Article not found | Realtor Parth"
+          description="This blog article is not available. Browse other Airdrie and Calgary real estate posts."
+          url={slug ? absoluteUrl(`/blog/${slug}`) : absoluteUrl('/blog')}
+          robots="noindex, follow"
+        />
         <p className="text-charcoal-dark text-lg">
           {error || 'Article not found'}
         </p>
@@ -89,14 +119,11 @@ export default function BlogPost() {
     );
   }
 
-  /* =========================
-     NORMALIZE IMAGE + DATE
-  ========================= */
   const imageSrc =
     blog.imageURL ||
     (blog.image
-      ? `${API_URL}/api/blogging/uploads/${blog.image}`
-      : `${BASE_URL}/og-image.jpg`);
+      ? `${API_ORIGIN}/api/blogging/uploads/${blog.image}`
+      : `${SITE_URL}/og-image.webp`);
 
   const publishedDate =
     blog.publishDate ||
@@ -105,29 +132,28 @@ export default function BlogPost() {
       return isNaN(d.getTime()) ? '' : d.toISOString();
     })();
 
-  const sanitizedContent = DOMPurify.sanitize(blog.content);
+  const excerpt = plainTextExcerpt(blog.content, 160) || blog.title;
+  const postPath = `/blog/${blog.slug || blog._id}`;
 
-  /* =========================
-     SEO SCHEMA
-  ========================= */
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: blog.title,
-    description: blog.content.slice(0, 160),
+    description: excerpt,
     image: imageSrc,
-    url: `${BASE_URL}/blog/${blog.slug || blog._id}`,
+    url: absoluteUrl(postPath),
     datePublished: publishedDate,
     author: {
       '@type': 'Person',
       name: blog.author || 'Parth Brahmbhatt',
+      url: absoluteUrl('/about'),
     },
     publisher: {
       '@type': 'Organization',
       name: 'The Real Estate Realist',
       logo: {
         '@type': 'ImageObject',
-        url: `${BASE_URL}/parth_black_suite-removebg-preview.png`,
+        url: `${SITE_URL}/parth_black_suite-removebg-preview.png`,
       },
     },
     ...(blog.schema_question &&
@@ -149,25 +175,23 @@ export default function BlogPost() {
   ];
 
   const breadcrumbSchema = [
-    { name: 'Home', url: BASE_URL },
-    { name: 'Blog', url: `${BASE_URL}/blog` },
-    { name: blog.title, url: `${BASE_URL}/blog/${blog.slug || blog._id}` },
+    { name: 'Home', url: absoluteUrl('/') },
+    { name: 'Blog', url: absoluteUrl('/blog') },
+    { name: blog.title, url: absoluteUrl(postPath) },
   ];
 
-  /* =========================
-     RENDER
-  ========================= */
   return (
     <>
       <SEOHead
-        title={`${blog.title} | The Real Estate Realist`}
-        description={blog.content.slice(0, 160)}
-        url={`${BASE_URL}/blog/${blog.slug || blog._id}`}
+        title={`${blog.title} | Realtor Parth`}
+        description={excerpt}
+        image={imageSrc}
+        url={absoluteUrl(postPath)}
         type="article"
         schema={articleSchema}
         breadcrumbs={breadcrumbSchema}
         publishedTime={publishedDate}
-        author={blog.author || "Parth Brahmbhatt"}
+        author={blog.author || 'Parth Brahmbhatt'}
       />
 
       <main className="min-h-screen pt-40 pb-16 px-4 bg-gray-50/30">
@@ -186,7 +210,6 @@ export default function BlogPost() {
             Back to all articles
           </Link>
 
-          {/* FEATURE IMAGE */}
           {imageSrc && (
             <div className="mb-10 bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
               <img
@@ -197,19 +220,18 @@ export default function BlogPost() {
             </div>
           )}
 
-          {/* HEADER */}
           <header className="mb-12 text-center">
             <h1
-  className="text-3xl md:text-5xl font-bold text-charcoal-dark mb-6 leading-tight"
-  itemProp="headline"
->
-  {blog.title.replace(/\b\w/g, (char) => char.toUpperCase())}
-</h1>
+              className="text-3xl md:text-5xl font-bold text-charcoal-dark mb-6 leading-tight"
+              itemProp="headline"
+            >
+              {blog.title.replace(/\b\w/g, (char) => char.toUpperCase())}
+            </h1>
 
             <div className="flex flex-wrap items-center justify-center gap-6 text-charcoal-light">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4" />
-                <span>{blog.author || "Parth Brahmbhatt"}</span>
+                <span>{blog.author || 'Parth Brahmbhatt'}</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -220,35 +242,36 @@ export default function BlogPost() {
                   itemProp="datePublished"
                 >
                   {(() => {
-                    if (!publishedDate) return "";
+                    if (!publishedDate) return '';
 
-                    const [day, month, year] =
-                      publishedDate.split("/");
-
-                    const parsedDate =
-                      new Date(
-                        `${year}-${month}-${day}`
-                      );
-
-                    return parsedDate.toLocaleDateString(
-                      "en-US",
-                      {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
+                    if (publishedDate.includes('/')) {
+                      const [day, month, year] = publishedDate.split('/');
+                      const parsedDate = new Date(`${year}-${month}-${day}`);
+                      if (!isNaN(parsedDate.getTime())) {
+                        return parsedDate.toLocaleDateString('en-CA', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        });
                       }
-                    );
+                    }
+
+                    const parsed = new Date(publishedDate);
+                    if (isNaN(parsed.getTime())) return publishedDate;
+                    return parsed.toLocaleDateString('en-CA', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    });
                   })()}
                 </time>
               </div>
             </div>
           </header>
 
-          {/* FAQ BOX */}
-          {blog.schema_question &&
-            blog.schema_answer && (
-              <aside
-                className="
+          {blog.schema_question && blog.schema_answer && (
+            <aside
+              className="
               mb-10
               p-8
               bg-bronze/10
@@ -256,18 +279,17 @@ export default function BlogPost() {
               border-bronze
               rounded-r-2xl
             "
-              >
-                <h2 className="text-xl font-bold text-bronze-dark mb-4">
-                  {blog.schema_question}
-                </h2>
+            >
+              <h2 className="text-xl font-bold text-bronze-dark mb-4">
+                {blog.schema_question}
+              </h2>
 
-                <p className="text-charcoal-dark leading-relaxed">
-                  {blog.schema_answer}
-                </p>
-              </aside>
-            )}
+              <p className="text-charcoal-dark leading-relaxed">
+                {blog.schema_answer}
+              </p>
+            </aside>
+          )}
 
-          {/* ARTICLE CONTENT */}
           <div
             className="
           bg-white
@@ -281,28 +303,8 @@ export default function BlogPost() {
         "
             itemProp="articleBody"
           >
-            {/* <div
-  className="
-    prose
-    prose-lg
-    max-w-none
-    prose-headings:text-charcoal-dark
-    prose-p:text-charcoal
-    prose-p:leading-8
-    prose-strong:text-charcoal-dark
-    prose-a:text-bronze
-    prose-a:no-underline
-    hover:prose-a:underline
-    prose-ul:list-disc
-    prose-ol:list-decimal
-    prose-img:rounded-xl
-    prose-img:shadow-md
-  "
-  dangerouslySetInnerHTML={{ __html: sanitizedContent }}
-/> */}
-
             <div
-  className="
+              className="
     prose
     prose-lg
     max-w-none
@@ -333,7 +335,7 @@ export default function BlogPost() {
     prose-strong:text-charcoal-dark
     prose-a:text-bronze
   "
->
+            >
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeRaw, rehypeSanitize]}
@@ -341,22 +343,6 @@ export default function BlogPost() {
                 {blog.content}
               </ReactMarkdown>
             </div>
-
-            {/* <div
-              className="
-            prose
-            prose-lg
-            max-w-none
-            prose-headings:text-charcoal-dark
-            prose-p:text-charcoal
-            prose-p:leading-8
-            prose-strong:text-charcoal-dark
-          "
-            >
-              <p className="whitespace-pre-line text-lg leading-8">
-                {blog.content}
-              </p>
-            </div> */}
           </div>
         </article>
       </main>

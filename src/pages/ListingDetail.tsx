@@ -22,7 +22,6 @@ import ListingSpecs from '../components/ListingSpecs';
 /* ================= CONSTANTS ================= */
 const API_URL = 'https://realtorparth.ca';
 const BASE_URL = 'https://realtorparth.ca';
-// const BASE_URL = 'https://realestate-realist.com';
 
 /* ================= MLS RAW ================= */
 interface MLSListing {
@@ -272,8 +271,8 @@ export default function ListingDetail() {
     <ErrorBoundary>
       <div className="min-h-screen pb-20 bg-gray-50">
         <SEOHead
-          title={`${listing.title} | ${formatPrice(listing.price)} | Calgary Real Estate`}
-          description={`${listing.description.slice(0, 150)}...`}
+          title={`${listing.title} | ${formatPrice(listing.price)} | Airdrie & Calgary Real Estate`}
+          description={`${(listing.description || listing.title).slice(0, 150)}`}
           image={listing.image_url}
           url={`${BASE_URL}/listings/${listing.id}`}
           type="website"
