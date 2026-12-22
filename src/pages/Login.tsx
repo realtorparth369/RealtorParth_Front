@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { LogIn, Eye, EyeOff } from 'lucide-react';
 import axios from 'axios';
+import SEOHead from '../components/SEOHead';
+import { absoluteUrl } from '../constants/site';
 
 const API_URL = 'https://realtorparth.ca';
 
@@ -41,6 +43,12 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-charcoal-dark to-charcoal flex items-center justify-center px-4">
+      <SEOHead
+        title="Admin Login | Realtor Parth"
+        description="Admin login for realtorparth.ca."
+        url={absoluteUrl('/login')}
+        robots="noindex, nofollow"
+      />
       <div className="w-full max-w-md glass-card rounded-lg p-8">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center w-12 h-12 bg-bronze rounded-lg mx-auto mb-4">

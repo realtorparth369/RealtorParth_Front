@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { TrendingUp, AlertTriangle, Clock, ArrowRight } from "lucide-react";
+import { isPlaceholderCommunity, publicCommunitySlug } from "../constants/site";
 
 /* ================== TYPES ================== */
 
@@ -51,7 +52,10 @@ export default function CommunityGrid() {
           `${API_URL}/api/communityDetails/public`
         );
 
-        setCommunities(res.data);
+        const publicCommunities = (Array.isArray(res.data) ? res.data : []).filter(
+          (community) => !isPlaceholderCommunity(community)
+        );
+        setCommunities(publicCommunities);
       } catch (error) {
         console.error("Failed to fetch communities", error);
       } finally {
@@ -143,7 +147,7 @@ export default function CommunityGrid() {
               </p>
 
               <Link
-                to={`/communities/${community.slug}`}
+                to={`/communities/${publicCommunitySlug(community)}`}
                 onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center px-6 py-3 bg-white text-bronze font-bold rounded-full hover:bg-gray-100 transition shadow-md"
               >

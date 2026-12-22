@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import SEOHead from '../components/SEOHead';
 import { ChevronDown, ChevronUp, MessageCircleQuestion } from 'lucide-react';
+import { absoluteUrl } from '../constants/site';
+import { generateFAQ } from '../utils/schema';
 
 interface FAQ {
   _id: string;
@@ -45,26 +47,22 @@ const FAQPage: React.FC = () => {
   );
 
   /* ================= DYNAMIC FAQ SCHEMA ================= */
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
+  const faqSchema = generateFAQ(
+    faqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
+    absoluteUrl('/faq')
+  );
 
   return (
     <>
       <SEOHead
-        title="Real Estate FAQs | Airdrie & Calgary Expert Advice"
-        description="Answers to common questions about buying, selling, and investing in Airdrie real estate."
-        url="https://realtorparth.ca/faq"
-        schema={faqSchema}
+        title="Airdrie & Calgary Real Estate FAQ | Realtor Parth"
+        description="Answers about buying and selling in Airdrie and Calgary, including red flags, secondary suites, FHSA basics, and working with Parth Brahmbhatt."
+        url={absoluteUrl('/faq')}
+        schema={faqs.length ? faqSchema : undefined}
+        breadcrumbs={[
+          { name: 'Home', url: absoluteUrl('/') },
+          { name: 'FAQ', url: absoluteUrl('/faq') },
+        ]}
       />
 
       <main className="pt-40 pb-20 px-4 max-w-4xl mx-auto min-h-screen">
@@ -73,10 +71,10 @@ const FAQPage: React.FC = () => {
             <MessageCircleQuestion className="w-8 h-8 text-bronze" />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-charcoal-dark mb-6">
-            Frequently Asked Questions
+            Airdrie & Calgary real estate FAQ
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Honest, data-driven answers to your most pressing real estate questions.
+            Direct answers for buyers and sellers working with Parth Brahmbhatt, REALTOR® at Diamond Realty & Associates Ltd.
           </p>
         </div>
 
@@ -117,13 +115,13 @@ const FAQPage: React.FC = () => {
                           )}
                         </button>
 
-                        {openIndex === faq._id && (
-                          <div className="px-6 pb-6 pt-2 animate-in slide-in-from-top-2 duration-200">
-                            <div className="text-gray-600 leading-relaxed whitespace-pre-line pl-4 border-l-2 border-bronze/20">
-                              {faq.answer}
-                            </div>
+                        <div
+                          className={`px-6 pb-6 pt-2 ${openIndex === faq._id ? 'animate-in slide-in-from-top-2 duration-200' : 'hidden'}`}
+                        >
+                          <div className="text-gray-600 leading-relaxed whitespace-pre-line pl-4 border-l-2 border-bronze/20">
+                            {faq.answer}
                           </div>
-                        )}
+                        </div>
                       </div>
                     ))}
                 </div>

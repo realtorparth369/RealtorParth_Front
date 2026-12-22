@@ -79,6 +79,7 @@ const Unsubscribe = lazy(() => import('./components/Unsubscribe'));
 const TransactionLogin = lazy(() => import('./pages/transactions/TransactionLogin'));
 const TransactionRegister = lazy(() => import('./pages/transactions/TransactionRegister'));
 const ResourcesUser = lazy(() => import('./pages/ResourcesUser'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // ================= LOADING =================
 function LoadingPage() {
@@ -808,6 +809,15 @@ function AppContent() {
               }
             />
           </Route>
+
+          <Route
+            path="*"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <NotFound />
+              </Suspense>
+            }
+          />
 
         </Routes>
       </main>

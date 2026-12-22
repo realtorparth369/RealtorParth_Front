@@ -5,6 +5,8 @@ import { supabase } from '../lib/supabase';
 import { Listing } from '../types';
 import ListingCard from '../components/ListingCard';
 import { Heart } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+import { absoluteUrl } from '../constants/site';
 
 export default function Favorites() {
   const { user } = useAuth();
@@ -53,6 +55,12 @@ export default function Favorites() {
 
   return (
     <main className="min-h-screen py-12 px-4">
+      <SEOHead
+        title="My Favorites | Realtor Parth"
+        description="Saved property listings on realtorparth.ca."
+        url={absoluteUrl('/favorites')}
+        robots="noindex, nofollow"
+      />
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center gap-3 mb-8">
           <Heart className="w-8 h-8 text-bronze fill-bronze" />

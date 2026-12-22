@@ -1,71 +1,62 @@
 import { lazy, Suspense } from 'react';
 import { ArrowRight, MapPin, BarChart3, Phone, Shield, CheckCircle2 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { generateLocalBusiness } from '../utils/schema';
+import { generateFAQ, generateLocalBusiness } from '../utils/schema';
 import TestimonialsSection from '../components/TestimonialsSection';
+import { absoluteUrl, BROKERAGE_NAME, PERSON_NAME, PERSON_TITLE } from '../constants/site';
 
 const CommunityGrid = lazy(() => import('../components/CommunityGrid'));
 const FeaturedListings = lazy(() => import('../components/FeaturedListings'));
 const MarketPulse = lazy(() => import('../components/MarketPulse'));
 const localBusinessSchema = generateLocalBusiness();
+const homeFaqs = [
+  {
+    question: 'Who is an Airdrie realtor I can contact for buying or selling?',
+    answer:
+      'Parth Brahmbhatt is a REALTOR® with Diamond Realty & Associates Ltd. He works with buyers and sellers in Airdrie and Calgary, Alberta. Call (403) 439-1555 or email hello@realtorparth.ca.',
+  },
+  {
+    question: 'What does it mean to have a "Real Estate Auditor" on my side?',
+    answer:
+      'Most agents are focused on the "closing." As an auditor, I am focused on the "risk." I leverage my technical background to analyze the systems, structure, and market data of a property. My goal is to find the reasons you shouldn\'t buy a house, ensuring that when you finally say "yes," it’s to a sound investment, not a liability.',
+  },
+  {
+    question: 'What are the biggest "hidden traps" in the Airdrie market right now?',
+    answer:
+      'From Poly-B plumbing in older communities like Silver Creek to grading issues in newer developments, Airdrie has specific local nuances. I perform a preliminary "Red Flag Audit" on every home we tour to spot these issues before you even spend money on a formal home inspection. I protect you from the "lipstick-on-a-pig" renovations that hide costly defects.',
+  },
+  {
+    question: 'I’m a first-time seller; how do you protect my equity?',
+    answer:
+      'Selling your first home is a major financial decision. I provide a detailed Equity Audit that separates higher-ROI updates from wasted expenses. Staging and pricing are based on the home and current buyer demand, with the goal of helping you keep more of your equity for the next move.',
+  },
+  {
+    question: 'Do I have to pay for a "Protector" when buying my first home?',
+    answer:
+      'In the Alberta real estate model, the seller typically pays the commissions for both the listing agent and the buyer’s agent. Ask for the current representation agreement so you understand who pays what before you start touring homes.',
+  },
+];
 const homeSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     ...localBusinessSchema['@graph'],
-
     {
       '@type': 'FAQPage',
-      '@id': 'https://realestate-realist.com/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What does it mean to have a "Real Estate Auditor" on my side?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'Most agents are focused on the closing. As a Real Estate Auditor, I focus on risk—analyzing structure, systems, and market data so you avoid costly mistakes.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'What are the biggest hidden traps in the Airdrie market?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'From Poly-B plumbing to grading issues, Airdrie has unique local risks. I perform a Red Flag Audit before you even spend money on inspections.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'I’m a first-time seller—how do you protect my equity?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'I provide an Equity Audit to separate high-ROI improvements from wasted expenses, ensuring your home sells for maximum value.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Do I have to pay anything when buying my first home?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'No. In Alberta, the seller typically pays commissions for both agents, so you receive full representation at no out-of-pocket cost.'
-          }
-        }
-      ]
-    }
-  ]
+      '@id': 'https://realtorparth.ca/#faq',
+      url: 'https://realtorparth.ca/',
+      mainEntity: generateFAQ(homeFaqs, 'https://realtorparth.ca/').mainEntity,
+    },
+  ],
 };
 
 export default function Home() {
   return (
     <>
       <SEOHead
-        title="Realtor Parth | The Real Estate Realist | Calgary & Airdrie"
-        description="Clarity. Confidence. No bad decisions. Data-driven real estate guidance for Calgary & Airdrie buyers and sellers."
-        image="og-image.webp"
-        url="https://realestate-realist.com"
+        title="Airdrie Realtor & Calgary Real Estate Agent | Parth Brahmbhatt"
+        description="Parth Brahmbhatt is a REALTOR® with Diamond Realty & Associates Ltd. Search homes for sale in Airdrie and Calgary, and get clear buyer and seller guidance."
+        image="/og-image.webp"
+        url={absoluteUrl('/')}
         schema={homeSchema}
       />
       <main className="min-h-screen bg-white">
@@ -103,7 +94,7 @@ export default function Home() {
               </h1>
 
               <p className="text-lg sm:text-2xl text-white/80 max-w-3xl mx-auto">
-                Data-driven insights for Airdrie & Calgary buyers. Radical transparency in every transaction.
+                {PERSON_NAME}, {PERSON_TITLE} with {BROKERAGE_NAME}. An Airdrie realtor helping buyers and sellers in Airdrie and Calgary.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8">
@@ -124,6 +115,19 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl sm:text-4xl font-bold text-charcoal-dark mb-4">
+              Realtor in Airdrie and Calgary
+            </h2>
+            <p className="text-lg text-charcoal/80 leading-relaxed">
+              Looking for an Airdrie realtor or a Calgary real estate agent? Parth Brahmbhatt is a REALTOR®
+              with Diamond Realty & Associates Ltd. He helps buyers review homes for sale in Airdrie and
+              Calgary, and he helps sellers prepare a property with a clear pricing and repair plan.
+              Call (403) 439-1555 or use the contact page to start a conversation.
+            </p>
+          </div>
+        </section>
 
         <section id="guide" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-cream">
           <div className="max-w-6xl mx-auto">
@@ -254,7 +258,7 @@ export default function Home() {
                 Neighborhoods
               </h2>
               <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
-                Explore Calgary's most desirable communities with detailed insights.
+                Explore Airdrie communities with commute, school, and neighbourhood notes.
               </p>
             </div>
             <Suspense fallback={<div className="text-center py-12 text-charcoal">Loading communities...</div>}>
@@ -277,6 +281,16 @@ export default function Home() {
             </div>
 
             <dl className="space-y-6">
+              <div className="glass-card p-6">
+                <dt className="text-lg font-bold text-charcoal-dark mb-3 flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-bronze shrink-0 mt-1" />
+                  Who is an Airdrie realtor I can contact for buying or selling?
+                </dt>
+                <dd className="text-charcoal/80 leading-relaxed pl-8">
+                  Parth Brahmbhatt is a REALTOR® with Diamond Realty & Associates Ltd. He works with buyers and sellers in Airdrie and Calgary, Alberta. Call (403) 439-1555 or email hello@realtorparth.ca.
+                </dd>
+              </div>
+
               <div className="glass-card p-6">
                 <dt className="text-lg font-bold text-charcoal-dark mb-3 flex items-start gap-3">
                   <Shield className="w-5 h-5 text-bronze shrink-0 mt-1" />
@@ -303,7 +317,7 @@ export default function Home() {
                   I’m a first-time seller; how do you protect my equity?
                 </dt>
                 <dd className="text-charcoal/80 leading-relaxed pl-8">
-                  Selling your first home is your biggest financial "exit." I provide a detailed Equity Audit that separates high-ROI updates from wasted expenses. By using minimalist, modern staging and data-driven pricing, I ensure your home appeals to Airdrie’s specific demographic of young families, helping you capture the maximum amount of equity for your next move.
+                  Selling your first home is a major financial decision. I provide a detailed Equity Audit that separates higher-ROI updates from wasted expenses. Staging and pricing are based on the home and current buyer demand, with the goal of helping you keep more of your equity for the next move.
                 </dd>
               </div>
 
@@ -313,7 +327,7 @@ export default function Home() {
                   Do I have to pay for a "Protector" when buying my first home?
                 </dt>
                 <dd className="text-charcoal/80 leading-relaxed pl-8">
-                  No. In the Alberta real estate model, the seller typically pays the commissions for both the listing agent and the buyer’s agent. This means you get full "Protector" representation—including my technical audits, neighborhood data analysis, and contract negotiations—at no out-of-pocket cost to you.
+                  In the Alberta real estate model, the seller typically pays the commissions for both the listing agent and the buyer’s agent. Ask for the current representation agreement so you understand who pays what before you start touring homes.
                 </dd>
               </div>
             </dl>
@@ -327,7 +341,7 @@ export default function Home() {
             </h2>
             <p className="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
               Let's have a conversation about your goals. No pressure, no obligation
-              — just honest advice from someone who knows Calgary real estate.
+              — just honest advice for Airdrie and Calgary real estate.
             </p>
             <a
               href="/contact"

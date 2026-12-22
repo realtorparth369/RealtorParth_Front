@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { ArrowLeft, Calculator, CheckCircle2, ArrowRight } from 'lucide-react';
+import { absoluteUrl, BROKERAGE_NAME, PERSON_NAME, PERSON_TITLE } from '../constants/site';
 
 export default function HomeValuation() {
     const [step, setStep] = useState(1);
@@ -53,7 +54,12 @@ export default function HomeValuation() {
     if (submitted) {
         return (
             <div className="min-h-screen bg-charcoal-dark flex items-center justify-center p-4">
-                <SEOHead title="Valuation Request Received | Parth Brahmbhatt" description="We received your request." />
+                <SEOHead
+                    title="Valuation Request Received | Parth Brahmbhatt"
+                    description="We received your Airdrie or Calgary home valuation request."
+                    url={absoluteUrl('/valuation')}
+                    robots="noindex, follow"
+                />
                 <div className="bg-white rounded-3xl p-12 max-w-lg w-full text-center animate-fade-in-up">
                     <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <CheckCircle2 className="w-10 h-10 text-green-600" />
@@ -74,8 +80,13 @@ export default function HomeValuation() {
     return (
         <>
             <SEOHead
-                title="What's My Home Worth? | Airdrie Home Valuation"
-                description="Get a precise, manual home valuation and risk audit from Parth Brahmbhatt. No bots, just data-driven accuracy."
+                title="Airdrie & Calgary Home Valuation | Parth Brahmbhatt"
+                description="Request a manual home valuation from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for properties in Airdrie and Calgary."
+                url={absoluteUrl('/valuation')}
+                breadcrumbs={[
+                    { name: 'Home', url: absoluteUrl('/') },
+                    { name: 'Home valuation', url: absoluteUrl('/valuation') },
+                ]}
             />
 
             <div className="min-h-screen bg-gray-50 flex flex-col pt-32 pb-12 px-4 sm:px-6">
@@ -91,9 +102,9 @@ export default function HomeValuation() {
                                 <div className="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-1.5 rounded-full text-sm font-bold tracking-wide uppercase mb-6">
                                     <Calculator className="w-4 h-4 text-bronze" /> Evaluation Tool
                                 </div>
-                                <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">What's your {formData.address ? 'home' : 'home'} worth?</h1>
+                                <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">What&apos;s your Airdrie or Calgary home worth?</h1>
                                 <p className="text-white/70 text-lg max-w-xl mx-auto">
-                                    Most online estimators are off by 10-15%. I perform a manual, data-driven audit to give you the real number.
+                                    {PERSON_NAME}, {PERSON_TITLE} with {BROKERAGE_NAME}, reviews the property and recent comparable sales instead of relying only on an automated estimate.
                                 </p>
                             </div>
                         </div>

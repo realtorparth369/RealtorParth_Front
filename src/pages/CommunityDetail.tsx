@@ -4,6 +4,11 @@ import axios from "axios";
 import SEOHead from "../components/SEOHead";
 import CommunityListings from "../components/CommunityListings";
 import { ArrowLeft, CheckCircle2, Car } from "lucide-react";
+import {
+  absoluteUrl,
+  isPlaceholderCommunity,
+  publicCommunitySlug,
+} from "../constants/site";
 
 /* ================= TYPES ================= */
 
@@ -31,6 +36,7 @@ interface Community {
     metaTitle?: string;
     metaDescription?: string;
   };
+  tagline?: string;
 }
 
 /* ================= COMPONENT ================= */
@@ -46,13 +52,40 @@ export default function CommunityDetail() {
     if (!slug) return;
 
     const fetchCommunity = async () => {
+      setLoading(true);
       try {
-        const res = await axios.get<Community>(
-          `${API_URL}/api/communityDetails/community-pages/${slug}`
+        const decodedSlug = decodeURIComponent(slug);
+        const listRes = await axios.get<Community[]>(
+          `${API_URL}/api/communityDetails/public`
         );
+        const communities = (Array.isArray(listRes.data) ? listRes.data : []).filter(
+          (community) => !isPlaceholderCommunity(community)
+        );
+        const matched = communities.find((community) => {
+          const publicSlug = publicCommunitySlug(community);
+          return (
+            publicSlug === decodedSlug ||
+            community.slug === decodedSlug ||
+            community.seo?.metaTitle === decodedSlug
+          );
+        });
+
+        if (!matched) {
+          setData(null);
+          return;
+        }
+
+        const res = await axios.get<Community>(
+          `${API_URL}/api/communityDetails/community-pages/${encodeURIComponent(matched.slug)}`
+        );
+        if (!res.data || isPlaceholderCommunity(res.data)) {
+          setData(null);
+          return;
+        }
         setData(res.data);
       } catch (err) {
         console.error("Failed to load community", err);
+        setData(null);
       } finally {
         setLoading(false);
       }
@@ -71,23 +104,38 @@ export default function CommunityDetail() {
 
   if (!data) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-gray-500">
-        Community not found.
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-gray-500">
+        <SEOHead
+          title="Community not found | Realtor Parth"
+          description="This Airdrie community page is not available."
+          url={slug ? absoluteUrl(`/communities/${slug}`) : absoluteUrl('/')}
+          robots="noindex, follow"
+        />
+        <p>Community not found.</p>
+        <Link to="/" className="text-bronze hover:underline">Back to home</Link>
       </div>
     );
   }
+
+  const pageSlug = publicCommunitySlug(data);
 
   return (
     <>
       <SEOHead
         title={
-          data.seo?.metaTitle ||
-          `${data.community} Real Estate | Airdrie Communities`
+          data.seo?.metaTitle && data.seo.metaTitle.includes(' ')
+            ? data.seo.metaTitle
+            : `${data.community} Real Estate | Airdrie Communities`
         }
         description={
-          data.seo?.metaDescription ||
-          `Everything you need to know about living in ${data.community}, Airdrie.`
+          data.seo?.metaDescription?.trim() ||
+          `Learn about living in ${data.community}, Airdrie, with notes on commute, amenities, and homes for sale nearby.`
         }
+        url={absoluteUrl(`/communities/${pageSlug}`)}
+        breadcrumbs={[
+          { name: 'Home', url: absoluteUrl('/') },
+          { name: data.community, url: absoluteUrl(`/communities/${pageSlug}`) },
+        ]}
       />
 
       <main className="min-h-screen bg-white">
@@ -107,7 +155,7 @@ export default function CommunityDetail() {
               {data.community}
             </h1>
             <p className="text-xl text-white/90 max-w-2xl">
-              {data.slug}
+              {data.tagline || `Airdrie community guide for ${data.community}`}
             </p>
           </div>
         </div>

@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 
 import SEOHead from '../components/SEOHead';
+import { absoluteUrl } from '../constants/site';
 
 type Listing = {
     ListingId: string;
@@ -52,6 +53,8 @@ const {
             <SEOHead
                 title={`${matchedCommunity?.name} Quiz Results | Realtor Parth`}
                 description={`Discover homes and lifestyle matches in ${matchedCommunity?.name}.`}
+                url={absoluteUrl('/quiz-results')}
+                robots="noindex, follow"
             />
 
             <div className="min-h-screen bg-cream pt-40 pb-20 px-4">

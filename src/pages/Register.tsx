@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+import { absoluteUrl } from '../constants/site';
 
 export default function Register() {
   const [email, setEmail] = useState('');
@@ -40,6 +42,12 @@ export default function Register() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-charcoal-dark to-charcoal flex items-center justify-center px-4">
+      <SEOHead
+        title="Create Account | Realtor Parth"
+        description="Create an account on realtorparth.ca."
+        url={absoluteUrl('/register')}
+        robots="noindex, nofollow"
+      />
       <div className="w-full max-w-md glass-card rounded-lg p-8">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center w-12 h-12 bg-bronze rounded-lg mx-auto mb-4">

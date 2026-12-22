@@ -5,6 +5,7 @@ import SEOHead from '../components/SEOHead';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import OptimizedImage from '../components/OptimizedImage';
+import { absoluteUrl } from '../constants/site';
 
 const API_URL = 'https://realtorparth.ca';
 
@@ -65,8 +66,13 @@ const mappedBlogs: BlogType[] = res.data.map((post: any) => {
   return (
     <>
       <SEOHead
-        title="Real Estate Blog | The Real Estate Realist"
-        description="Insights, market updates, and advice for navigating the Airdrie and Calgary real estate markets."
+        title="Airdrie & Calgary Real Estate Blog | Realtor Parth"
+        description="Read Airdrie and Calgary real estate articles from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd."
+        url={absoluteUrl('/blog')}
+        breadcrumbs={[
+          { name: 'Home', url: absoluteUrl('/') },
+          { name: 'Blog', url: absoluteUrl('/blog') },
+        ]}
       />
 
       <main className="pt-48 pb-20 px-4 max-w-7xl mx-auto min-h-[60vh] bg-gray-50/30">
