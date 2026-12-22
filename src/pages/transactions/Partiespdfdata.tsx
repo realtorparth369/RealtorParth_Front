@@ -44,7 +44,7 @@ import Portal from "../../components/Portal";
 //     import.meta.env.VITE_API_URL ||
 //     window.location.origin
 // ).replace(/\/+$/, "");
-const API_BASE_URL = "https://www.realtorparth.ca"
+const API_BASE_URL = "https://realtorparth.ca"
 
 /* ============================================================
    TYPES
@@ -178,15 +178,6 @@ interface IdentityVerification {
 interface PartyIdentityData {
     license?: ExtractedDocumentData;
     passport?: ExtractedDocumentData;
-}
-
-interface PartyData {
-    licenseImage?: string;
-    passportImage?: string;
-
-    identityData?: PartyIdentityData;
-
-    identityVerification?: IdentityVerification;
 }
 
 /* ============================================================
@@ -455,10 +446,6 @@ const SignatureStatus = ({
             left: 0,
         });
 
-    if (!signingStatus) {
-        return null;
-    }
-
     const showPopup = () => {
         cancelClose();
         setOpen(true);
@@ -604,6 +591,10 @@ const SignatureStatus = ({
             );
         }
     };
+
+    if (!signingStatus) {
+        return null;
+    }
 
     return (
         <div
@@ -1695,61 +1686,6 @@ const SelfieVerificationPanel = ({
             </div>
         </VerificationSection>
     );
-};
-
-/* ============================================================
-   SAFE API HELPER
-============================================================ */
-
-const fetchJson = async (
-    endpoint: string,
-    options?: RequestInit
-): Promise<any> => {
-    const response = await fetch(
-        endpoint,
-        options
-    );
-
-    const contentType =
-        response.headers.get("content-type") || "";
-
-    const text = await response.text();
-
-    let data: any = null;
-
-    if (text.trim()) {
-        try {
-            data = JSON.parse(text);
-        } catch {
-            if (!response.ok) {
-                throw new Error(
-                    `${endpoint} returned HTTP ${response.status}`
-                );
-            }
-
-            throw new Error(
-                `${endpoint} returned a non-JSON response`
-            );
-        }
-    }
-
-    if (!response.ok) {
-        throw new Error(
-            data?.message ||
-                `Request failed with HTTP ${response.status}`
-        );
-    }
-
-    if (
-        !contentType.includes("application/json") &&
-        data === null
-    ) {
-        throw new Error(
-            `${endpoint} returned an empty/non-JSON response`
-        );
-    }
-
-    return data;
 };
 
 const getFintracAmlTriggers = (
@@ -3244,7 +3180,7 @@ export default function Partiespdfdata() {
                     const [
                         fintracData,
                         pepData,
-                        crgData,
+                        ,
                         docsData,
                         clientFintracJson,
                         partyData,

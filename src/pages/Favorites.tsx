@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { Listing } from '../types';
 import ListingCard from '../components/ListingCard';
 import { Heart } from 'lucide-react';
@@ -21,6 +21,11 @@ export default function Favorites() {
     }
 
     (async () => {
+      if (!isSupabaseConfigured) {
+        setLoading(false);
+        return;
+      }
+
       const { data: favorites, error: favError } = await supabase
         .from('favorites')
         .select('listing_id')

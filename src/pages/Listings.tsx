@@ -53,7 +53,7 @@ export default function Listings() {
         }));
 
         setAllListings(
-          mapped.filter(l => l.status.toLowerCase() !== 'sold')
+          mapped.filter(l => String(l.status || '').toLowerCase() !== 'sold')
         );
       } catch (err) {
         console.error(err);
@@ -68,8 +68,8 @@ export default function Listings() {
   const filteredListings = useMemo(() => {
     return allListings.filter(listing => {
       const matchesSearch =
-        listing.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        listing.community.toLowerCase().includes(searchTerm.toLowerCase());
+        String(listing.title || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+        String(listing.community || '').toLowerCase().includes(searchTerm.toLowerCase());
 
       const matchesMin =
         minPrice === '' || listing.price >= Number(minPrice);

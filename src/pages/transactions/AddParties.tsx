@@ -53,7 +53,7 @@ const CREATE_TRANSACTION_ROUTE =
   "/admin/transactions/create";
 
 const API_BASE_URL =
-  "https://www.realtorparth.ca";
+  "https://realtorparth.ca";
 
 /* =========================================================================
    API HELPERS
@@ -292,7 +292,7 @@ export default function AddParties() {
   ] = useState(false);
 
   const [
-    refreshingProgress,
+    ,
     setRefreshingProgress,
   ] = useState(false);
 
@@ -1235,6 +1235,16 @@ export default function AddParties() {
      REFRESH PROGRESS
      ========================================================================= */
 
+  const partyIdsKey =
+    parties
+      .map(
+        (
+          party
+        ) =>
+          party._id
+      )
+      .join(",");
+
   useEffect(() => {
     if (
       !parties.length
@@ -1259,16 +1269,7 @@ export default function AddParties() {
     loadAllProgress();
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    parties
-      .map(
-        (
-          party
-        ) =>
-          party._id
-      )
-      .join(","),
-  ]);
+  }, [partyIdsKey]);
 
   /* =========================================================================
      EMAIL

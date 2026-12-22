@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { MessageCircle, ChevronDown, ChevronUp, RefreshCw, } from "lucide-react";
-import { UserCircle2, ThumbsUp, ChevronRight, SendHorizontal } from "lucide-react";
+import { ThumbsUp, ChevronRight, SendHorizontal } from "lucide-react";
 const API_URL = "https://realtorparth.ca";
 // ===============================
 // TYPES
@@ -159,6 +159,7 @@ const ScheduledPosts: React.FC = () => {
     // SHORT CAPTION
     // ===============================
     const shortCaption = (text: string): string => {
+        if (!text) return "";
         if (text.length <= 90)
             return text;
         return (text.slice(0, 90) + "...");

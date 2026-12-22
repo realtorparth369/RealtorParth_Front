@@ -13,7 +13,13 @@ interface Transaction {
 export default function ArchivedTransactions() {
     const navigate = useNavigate();
     const [transactions, setTransactions] = useState<Transaction[]>([]);
-    const user = JSON.parse(localStorage.getItem("transactionUser") || "{}");
+    const user = (() => {
+        try {
+            return JSON.parse(localStorage.getItem("transactionUser") || "{}");
+        } catch {
+            return {};
+        }
+    })();
     useEffect(() => {
         if (!user?.id) {
             toast.error("User not found. Please login again.");
@@ -65,7 +71,7 @@ export default function ArchivedTransactions() {
             }
         };
         fetchArchived();
-    }, []);
+    }, [user?.id]);
 
     // ✅ RESTORE FUNCTION
     const restoreTransaction = async (id: string) => {

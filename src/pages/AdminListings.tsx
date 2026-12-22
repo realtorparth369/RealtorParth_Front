@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import axios from 'axios';
-import { Plus, Edit2, Trash2, QrCode } from 'lucide-react';
+import { Edit2, Trash2, QrCode } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PropertyModal from './admin/PropertyModal';
@@ -45,14 +45,22 @@ export default function AdminListings() {
   const API_URL = 'https://realtorparth.ca';
   const officeKey = '282923';
 
+  /* ================= TOAST ================= */
+  const showToast = (message: string, type: 'success' | 'error') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 2500);
+  };
+
   /* ================= FETCH ================= */
-  const fetchListings = async () => {
+  const fetchListings = useCallback(async () => {
     try {
       const res = await axios.get(
         `${API_URL}/api/properties/office/admin/${officeKey}`
       );
 
-      const props: Listing[] = res.data.properties || [];
+      const props: Listing[] = Array.isArray(res.data?.properties)
+        ? res.data.properties
+        : [];
       setListings(props);
 
       const preSelected = props
@@ -65,17 +73,11 @@ export default function AdminListings() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchListings();
-  }, []);
-
-  /* ================= TOAST ================= */
-  const showToast = (message: string, type: 'success' | 'error') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 2500);
-  };
+  }, [fetchListings]);
 
   /* ================= SELECTION ================= */
   const toggleSelect = (key: string) => {

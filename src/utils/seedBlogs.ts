@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 export const seedBlogs = async () => {
     const blogs = [
@@ -89,6 +89,11 @@ Don't just chase the hot headlines. Look for neighborhoods with "good bones"—a
             updated_at: new Date(Date.now() - 172800000).toISOString()
         }
     ];
+
+    if (!isSupabaseConfigured) {
+        console.warn('Skipping blog seed because Supabase is not configured.');
+        return;
+    }
 
     console.log('Seeding blogs...');
 

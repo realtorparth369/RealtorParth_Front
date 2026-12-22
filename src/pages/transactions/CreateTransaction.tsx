@@ -39,11 +39,17 @@ export default function CreateTransaction() {
   const [loadingTransaction, setLoadingTransaction] =
     useState(false);
 
-  const user = JSON.parse(
-    localStorage.getItem(
-      "transactionUser"
-    ) || "{}"
-  );
+  const user = (() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem(
+          "transactionUser"
+        ) || "{}"
+      );
+    } catch {
+      return {};
+    }
+  })();
 
   // ============================================================
   // CHECK WHETHER THIS IS NEW OR EDIT
@@ -176,7 +182,7 @@ export default function CreateTransaction() {
       };
 
     fetchTransaction();
-  }, []);
+  }, [user?.id]);
 
   // ============================================================
   // INPUT CHANGE

@@ -308,9 +308,8 @@ export default function CrgForm() {
       /* ===============================
          🟢 NORMAL SAVE
       =============================== */
-      let data;
       try {
-        data = await res.json();
+        await res.json();
       } catch {
         throw new Error("Invalid server response");
       }

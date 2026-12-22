@@ -25,10 +25,14 @@ const FAQPage: React.FC = () => {
     const fetchFAQs = async () => {
       try {
         const res = await fetch(`${API_URL}/api/faqs`);
-        const data: FAQ[] = await res.json();
-        setFaqs(data);
+        if (!res.ok) {
+          throw new Error(`Failed to fetch FAQs (${res.status})`);
+        }
+        const data = await res.json();
+        setFaqs(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Failed to fetch FAQs", error);
+        setFaqs([]);
       } finally {
         setLoading(false);
       }
@@ -81,6 +85,10 @@ const FAQPage: React.FC = () => {
         {loading ? (
           <div className="text-center text-gray-500 py-20">
             Loading FAQs...
+          </div>
+        ) : faqs.length === 0 ? (
+          <div className="text-center text-gray-500 py-20">
+            FAQs are unavailable right now. Please try again later or contact Parth directly.
           </div>
         ) : (
           <div className="space-y-12">

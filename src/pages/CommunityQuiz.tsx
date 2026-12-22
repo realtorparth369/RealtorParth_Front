@@ -609,7 +609,6 @@ export default function CommunityQuiz() {
                     answers: updatedAnswers,
                     scores: newScores,
                 };
-                console.log("QUIZ PAYLOAD:", payload);
                 // =================================
                 // API REQUEST
                 // =================================
@@ -617,7 +616,6 @@ export default function CommunityQuiz() {
                     `${API_URL}/api/community-quiz`,
                     payload
                 );
-                console.log("QUIZ RESPONSE:", res.data);
                 setResult(res.data.result || 'coopers-crossing');
                 setRecommendedListings(res.data.listings || []);
             } catch (err) {

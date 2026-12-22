@@ -21,10 +21,8 @@ export default function TestimonialsSection() {
 
             const res = await axios.get(API_URL);
 
-            // Works with both:
-            // { success:true, data:[...] }
-            // [...]
-            setTestimonials(res.data.data || res.data);
+            const payload = res.data?.data ?? res.data;
+            setTestimonials(Array.isArray(payload) ? payload : []);
         } catch (err: any) {
             console.error(err);
 
@@ -86,7 +84,12 @@ export default function TestimonialsSection() {
                                 <Quote className="absolute top-6 right-6 w-8 h-8 text-bronze/20 group-hover:text-bronze/40 transition-colors" />
 
                                 <div className="flex gap-1 mb-6">
-                                    {[...Array(testimonial.rating)].map(
+                                    {Array.from({
+                                        length: Math.max(
+                                            0,
+                                            Math.min(5, Number(testimonial.rating) || 0)
+                                        ),
+                                    }).map(
                                         (_, i) => (
                                             <Star
                                                 key={i}

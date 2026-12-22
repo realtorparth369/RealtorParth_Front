@@ -36,7 +36,12 @@ export default function HomeValuation() {
             body: JSON.stringify(formData),
         });
 
-        const data = await res.json();
+        let data: { error?: string } = {};
+        try {
+            data = await res.json();
+        } catch {
+            throw new Error('Invalid server response');
+        }
 
         if (!res.ok) throw new Error(data.error);
 

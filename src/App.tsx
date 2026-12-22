@@ -12,6 +12,7 @@ import Footer from './components/Footer';
 import Subscribe from './components/Subscribe';
 import ScrollToTop from './components/ScrollToTop';
 import ChatWidget from './components/ChatWidget';
+import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 import SharedRedirect from './pages/SharedRedirect';
 import QuizResults from './pages/QuizResults';
@@ -836,12 +837,14 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
-      <AuthProvider>
-        <ScrollToTop />
-        <AppContent />
-      </AuthProvider>
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <AuthProvider>
+          <ScrollToTop />
+          <AppContent />
+        </AuthProvider>
+      </Router>
+    </ErrorBoundary>
   );
 }
 
