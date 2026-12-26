@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { ArrowLeft, Calculator, CheckCircle2, ArrowRight } from 'lucide-react';
 import { absoluteUrl, BROKERAGE_NAME, PERSON_NAME, PERSON_TITLE } from '../constants/site';
+import ReadablePackPage from '../components/ReadablePackPage';
 
 export default function HomeValuation() {
     const [step, setStep] = useState(1);
@@ -83,18 +84,8 @@ export default function HomeValuation() {
     }
 
     return (
-        <>
-            <SEOHead
-                title="Airdrie & Calgary Home Valuation | Parth Brahmbhatt"
-                description="Request a manual home valuation from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for properties in Airdrie and Calgary."
-                url={absoluteUrl('/valuation')}
-                breadcrumbs={[
-                    { name: 'Home', url: absoluteUrl('/') },
-                    { name: 'Home valuation', url: absoluteUrl('/valuation') },
-                ]}
-            />
-
-            <div className="min-h-screen bg-gray-50 flex flex-col pt-32 pb-12 px-4 sm:px-6">
+        <ReadablePackPage path="/valuation">
+            <div className="min-h-screen bg-gray-50 flex flex-col pb-12 px-4 sm:px-6">
                 <div className="max-w-3xl mx-auto w-full">
                     <Link to="/" className="inline-flex items-center text-gray-500 hover:text-bronze mb-8 transition-colors font-medium">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
@@ -107,7 +98,7 @@ export default function HomeValuation() {
                                 <div className="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-1.5 rounded-full text-sm font-bold tracking-wide uppercase mb-6">
                                     <Calculator className="w-4 h-4 text-bronze" /> Evaluation Tool
                                 </div>
-                                <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">What&apos;s your Airdrie or Calgary home worth?</h1>
+                                <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">What&apos;s your Airdrie or Calgary home worth?</h2>
                                 <p className="text-white/70 text-lg max-w-xl mx-auto">
                                     {PERSON_NAME}, {PERSON_TITLE} with {BROKERAGE_NAME}, reviews the property and recent comparable sales instead of relying only on an automated estimate.
                                 </p>
@@ -250,6 +241,6 @@ export default function HomeValuation() {
                     </div>
                 </div>
             </div>
-        </>
+        </ReadablePackPage>
     );
 }

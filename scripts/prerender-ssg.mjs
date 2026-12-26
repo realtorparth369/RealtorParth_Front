@@ -1,0 +1,402 @@
+#!/usr/bin/env node
+/**
+ * Route B SSG: bake approved readable-layer HTML into the Vite production build.
+ * Pack copy, titles, meta, canonicals, and schema are used verbatim.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const PACK = path.join(ROOT, 'readable-layer', 'html');
+const SITE = 'https://realtorparth.ca';
+const API = 'https://realtorparth.ca';
+
+const PACK_ROUTES = [
+  '/',
+  '/about',
+  '/faq',
+  '/listings',
+  '/blog',
+  '/contact',
+  '/valuation',
+  '/resources/guides',
+  '/resources/calculators',
+  '/resources/community-quiz',
+  '/first-time-home-buyer-calgary',
+  '/first-time-home-buyer-airdrie',
+  '/gst-on-new-homes-alberta',
+  '/freehold-vs-condo-townhome-calgary',
+  '/buying-a-new-build-in-calgary',
+];
+
+function packFile(route) {
+  return route === '/'
+    ? path.join(PACK, 'index.html')
+    : path.join(PACK, route.replace(/^\//, ''), 'index.html');
+}
+
+function distFile(route) {
+  return route === '/'
+    ? path.join(DIST, 'index.html')
+    : path.join(DIST, route.replace(/^\//, ''), 'index.html');
+}
+
+function extractViteAssets(viteHtml) {
+  const tags = [];
+  for (const match of viteHtml.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)) {
+    if (/type=["']module["']/.test(match[0]) || /\/assets\//.test(match[0])) tags.push(match[0]);
+  }
+  for (const match of viteHtml.matchAll(/<link\b[^>]*>/gi)) {
+    if (/rel=["']stylesheet["']/.test(match[0]) || /rel=["']modulepreload["']/.test(match[0])) {
+      tags.push(match[0]);
+    }
+  }
+  return tags;
+}
+
+function mergePackPage(packHtml, assetTags) {
+  const headAssets = assetTags.filter((tag) => tag.startsWith('<link'));
+  const bodyAssets = assetTags.filter((tag) => tag.startsWith('<script'));
+  let html = packHtml;
+  if (headAssets.length) {
+    html = html.replace('</head>', `${headAssets.join('\n')}\n</head>`);
+  }
+  html = html.replace(/<body>([\s\S]*)<\/body>/i, (_, body) => {
+    const cleaned = body.replace(/<div id="root"><\/div>/g, '');
+    return `<body><div id="root">${cleaned}</div>\n${bodyAssets.join('\n')}\n</body>`;
+  });
+  return html;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function extraPage({ title, description, canonical, h1, body, schemas = [], robots = 'index, follow' }) {
+  const schemaHtml = schemas
+    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
+    .join('\n');
+  return `<!doctype html>
+<html lang="en-CA"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(title)}</title>
+<meta name="description" content="${escapeHtml(description)}">
+<link rel="canonical" href="${canonical}">
+<meta name="robots" content="${robots}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Real Estate Realist">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${escapeHtml(description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${SITE}/og-image.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeHtml(title)}">
+<meta name="twitter:description" content="${escapeHtml(description)}">
+<meta name="twitter:image" content="${SITE}/og-image.webp">
+<link rel="icon" href="/logo_blck.jpeg">
+${schemaHtml}
+</head>
+<body>
+<header><strong>Parth Brahmbhatt — The Real Estate Realist</strong>
+<nav>
+<a href="/">Home</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/listings">Listings</a>
+<a href="/communities">Communities</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
+</nav></header>
+<main>
+<h1>${escapeHtml(h1)}</h1>
+${body}
+</main>
+<footer>
+<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
+Call or text <a href="tel:+14034391555">(403) 439-1555</a> · <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a> ·
+<a href="https://www.instagram.com/realtorparthca">Instagram @realtorparthca</a></p>
+</footer>
+</body></html>`;
+}
+
+const AGENT = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: 'Parth Brahmbhatt',
+  alternateName: 'Realtor Parth, The Real Estate Realist',
+  description:
+    'Parth Brahmbhatt is a REALTOR® with Diamond Realty & Associates Ltd., serving Airdrie and Calgary, Alberta.',
+  url: SITE,
+  telephone: '+1-403-439-1555',
+  email: 'hello@realtorparth.ca',
+  address: { '@type': 'PostalAddress', addressLocality: 'Airdrie', addressRegion: 'AB', addressCountry: 'CA' },
+  areaServed: [
+    { '@type': 'City', name: 'Airdrie, Alberta' },
+    { '@type': 'City', name: 'Calgary, Alberta' },
+  ],
+  memberOf: { '@type': 'Organization', name: 'Diamond Realty & Associates Ltd.', url: 'https://diamondre.ca/' },
+  sameAs: [
+    'https://www.instagram.com/realtorparthca',
+    'https://www.facebook.com/profile.php?id=61580347083811',
+    'https://share.google/BJbl7lSr7soTK3u6i',
+  ],
+};
+
+function breadcrumb(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+async function fetchJson(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+function slugify(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function publicCommunitySlug(community) {
+  const metaTitle = community?.seo?.metaTitle?.trim() ?? '';
+  if (metaTitle && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metaTitle) && !metaTitle.startsWith('demo')) {
+    return metaTitle;
+  }
+  return slugify(community?.community) || slugify(community?.slug) || 'community';
+}
+
+function isPlaceholder(community) {
+  const haystack = `${community.community ?? ''} ${community.slug ?? ''} ${community.description ?? ''}`.toLowerCase();
+  return haystack.includes('demo');
+}
+
+function stripHtml(value) {
+  return String(value || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function prerenderExtras(assetTags) {
+  const extras = [];
+
+  extras.push({
+    route: '/communities',
+    html: extraPage({
+      title: 'Airdrie Community Guides | Parth Brahmbhatt',
+      description:
+        "Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, King's Heights, Windsong, Reunion, Thorburn, and Baysprings.",
+      canonical: `${SITE}/communities`,
+      h1: 'Airdrie community guides',
+      body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., publishes community notes for Airdrie buyers. These pages describe location, commute, and neighbourhood features. Confirm current listings and fees on the <a href="/listings">listings page</a>.</p>
+<ul>
+<li><a href="/communities/coopers-crossing">Cooper's Crossing community guide</a></li>
+<li><a href="/communities/kings-heights">King's Heights community guide</a></li>
+<li><a href="/communities/windsong">Windsong community guide</a></li>
+<li><a href="/communities/reunion">Reunion community guide</a></li>
+<li><a href="/communities/thorburn">Thorburn community guide</a></li>
+<li><a href="/communities/baysprings">Baysprings community guide</a></li>
+</ul>`,
+      schemas: [
+        AGENT,
+        breadcrumb([
+          { name: 'Home', url: `${SITE}/` },
+          { name: 'Communities', url: `${SITE}/communities` },
+        ]),
+      ],
+    }),
+  });
+
+  extras.push({
+    route: '/resources',
+    html: extraPage({
+      title: 'Buyer Resources for Calgary and Airdrie | Parth Brahmbhatt',
+      description:
+        'Buyer resources from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd.: guides, GST calculator, community quiz, FAQs, and local articles.',
+      canonical: `${SITE}/resources`,
+      h1: 'Buyer resources',
+      body: `<p>These pages collect the buyer guides, calculators, and FAQs published on realtorparth.ca for people buying in Airdrie and Calgary.</p>
+<ul>
+<li><a href="/resources/guides">First-time home buyer guides</a></li>
+<li><a href="/first-time-home-buyer-calgary">First-time home buyer Calgary</a></li>
+<li><a href="/gst-on-new-homes-alberta">GST on new homes in Alberta</a></li>
+<li><a href="/resources/calculators">Calculators</a></li>
+<li><a href="/faq">FAQs</a></li>
+</ul>`,
+      schemas: [
+        AGENT,
+        breadcrumb([
+          { name: 'Home', url: `${SITE}/` },
+          { name: 'Resources', url: `${SITE}/resources` },
+        ]),
+      ],
+    }),
+  });
+
+  const communities = (await fetchJson(`${API}/api/communityDetails/public`)) || [];
+  for (const community of Array.isArray(communities) ? communities : []) {
+    if (isPlaceholder(community)) continue;
+    const slug = publicCommunitySlug(community);
+    const name = community.community || slug;
+    const description =
+      stripHtml(community.description).slice(0, 155) ||
+      `${name} community guide for Airdrie buyers from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd.`;
+    extras.push({
+      route: `/communities/${slug}`,
+      html: extraPage({
+        title: `${name} Real Estate | Airdrie Communities`,
+        description,
+        canonical: `${SITE}/communities/${slug}`,
+        h1: name,
+        body: `<p>${escapeHtml(community.description || `${name} is an Airdrie community.`)}</p>
+<p>Commute notes published on this page: downtown Calgary ${escapeHtml(community.commute?.downtown || 'not listed')}, Calgary airport ${escapeHtml(community.commute?.airport || 'not listed')}.</p>
+<p>Ask Parth Brahmbhatt to confirm current listings, GST basis, and whether a home is freehold or carries a condo fee. Unsourced market snapshots are omitted.</p>
+<p><a href="/communities">Back to Airdrie community guides</a> · <a href="/listings">Browse listings</a> · <a href="/contact">Contact Parth</a></p>`,
+        schemas: [
+          AGENT,
+          breadcrumb([
+            { name: 'Home', url: `${SITE}/` },
+            { name: 'Communities', url: `${SITE}/communities` },
+            { name, url: `${SITE}/communities/${slug}` },
+          ]),
+        ],
+      }),
+    });
+  }
+
+  const blogs = (await fetchJson(`${API}/api/blogging/blogs?status=published`)) || [];
+  for (const post of Array.isArray(blogs) ? blogs : []) {
+    const slug = post.slug || post._id;
+    if (!slug) continue;
+    const title = post.title || 'Article';
+    const text = stripHtml(post.content);
+    const description = text.slice(0, 155) || title;
+    extras.push({
+      route: `/blog/${slug}`,
+      html: extraPage({
+        title: `${title} | Realtor Parth`,
+        description,
+        canonical: `${SITE}/blog/${slug}`,
+        h1: title,
+        body: `<p>By ${escapeHtml(post.author || 'Parth Brahmbhatt')}, REALTOR® with Diamond Realty &amp; Associates Ltd.</p>
+<article>${escapeHtml(text)}</article>
+<p><a href="/blog">Back to the Calgary and Airdrie real estate blog</a></p>`,
+        schemas: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: title,
+            description,
+            datePublished: post.publishDate || post.createdAt,
+            author: { '@type': 'Person', name: 'Parth Brahmbhatt', url: `${SITE}/about` },
+            publisher: { '@type': 'Organization', name: 'Diamond Realty & Associates Ltd.' },
+            mainEntityOfPage: `${SITE}/blog/${slug}`,
+            url: `${SITE}/blog/${slug}`,
+          },
+          breadcrumb([
+            { name: 'Home', url: `${SITE}/` },
+            { name: 'Blog', url: `${SITE}/blog` },
+            { name: title, url: `${SITE}/blog/${slug}` },
+          ]),
+        ],
+      }),
+    });
+  }
+
+  const listingPayload = await fetchJson(`${API}/api/properties/office/282923`);
+  const listings = listingPayload?.properties || [];
+  for (const listing of listings) {
+    const id = listing.ListingKey;
+    if (!id) continue;
+    const address = listing.UnparsedAddress || 'Property listing';
+    const city = listing.City || '';
+    const price = listing.ListPrice ? `$${Number(listing.ListPrice).toLocaleString('en-CA')}` : 'price on request';
+    extras.push({
+      route: `/listings/${id}`,
+      html: extraPage({
+        title: `${address} | ${price} | Airdrie & Calgary Real Estate`,
+        description: stripHtml(listing.PublicRemarks).slice(0, 155) || `${address} listing in ${city}.`,
+        canonical: `${SITE}/listings/${id}`,
+        h1: address,
+        body: `<p>${escapeHtml(city)}${city ? ', ' : ''}Alberta · ${escapeHtml(price)}</p>
+<p>${escapeHtml(stripHtml(listing.PublicRemarks) || 'Contact Parth Brahmbhatt for current details on this listing.')}</p>
+<p>Confirm GST basis, condo fees, and availability in writing. <a href="/listings">Back to listings</a> · <a href="/contact">Contact Parth</a></p>`,
+        schemas: [
+          AGENT,
+          breadcrumb([
+            { name: 'Home', url: `${SITE}/` },
+            { name: 'Listings', url: `${SITE}/listings` },
+            { name: address, url: `${SITE}/listings/${id}` },
+          ]),
+        ],
+      }),
+    });
+  }
+
+  extras.push({
+    route: '/userresources',
+    html: extraPage({
+      title: 'Downloadable Buyer Resources | Parth Brahmbhatt',
+      description:
+        'Downloadable real estate resources from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for Airdrie and Calgary buyers and sellers.',
+      canonical: `${SITE}/userresources`,
+      h1: 'Downloadable buyer resources',
+      body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., shares downloadable guides for Airdrie and Calgary buyers and sellers. Files load from the site after this page opens.</p>
+<p><a href="/resources/guides">Read the buyer guides</a> or <a href="/contact">contact Parth</a>.</p>`,
+      schemas: [AGENT, breadcrumb([{ name: 'Home', url: `${SITE}/` }, { name: 'Resources', url: `${SITE}/userresources` }])],
+    }),
+  });
+
+  for (const extra of extras) {
+    const out = distFile(extra.route);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, mergePackPage(extra.html, assetTags));
+  }
+
+  return extras.map((item) => item.route);
+}
+
+async function main() {
+  const viteIndex = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  const assetTags = extractViteAssets(viteIndex);
+  if (!assetTags.some((tag) => tag.includes('/assets/'))) {
+    throw new Error('Vite asset tags were not found in dist/index.html');
+  }
+
+  for (const route of PACK_ROUTES) {
+    const html = mergePackPage(fs.readFileSync(packFile(route), 'utf8'), assetTags);
+    const out = distFile(route);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, html);
+  }
+
+  fs.copyFileSync(path.join(PACK, 'sitemap.xml'), path.join(DIST, 'sitemap.xml'));
+  fs.copyFileSync(path.join(PACK, 'llms.txt'), path.join(DIST, 'llms.txt'));
+  fs.copyFileSync(path.join(PACK, 'robots.txt'), path.join(DIST, 'robots.txt'));
+
+  const extraRoutes = await prerenderExtras(assetTags);
+  console.log(`Prerendered ${PACK_ROUTES.length} pack routes and ${extraRoutes.length} additional public routes.`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

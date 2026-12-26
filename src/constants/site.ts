@@ -19,7 +19,7 @@ export const PERSON_IMAGE = `${SITE_URL}/parth_black_suite-removebg-preview.png`
 
 export const SOCIAL_PROFILES = {
   facebook: 'https://www.facebook.com/profile.php?id=61580347083811',
-  instagram: 'https://www.instagram.com/realtorparth.ca',
+  instagram: 'https://www.instagram.com/realtorparthca',
   google: 'https://share.google/BJbl7lSr7soTK3u6i',
 } as const;
 

@@ -1,11 +1,40 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Home } from 'lucide-react';
-import { MOCK_LISTINGS } from '../data/mockListings';
+import axios from 'axios';
+import { Listing } from '../types';
+
+const API_URL = 'https://realtorparth.ca';
+const OFFICE_KEY = '282923';
 
 export default function CommunityListings({ slug }: { slug: string }) {
-    // Filter listings based on the community name (slug might match name or close enough)
-    // For mocks, we'll match by string inclusion
-    const listings = MOCK_LISTINGS.filter(l => l.community.toLowerCase().includes(slug.toLowerCase()) || slug.toLowerCase().includes(l.community.toLowerCase().split("'")[0].toLowerCase()));
+    const [listings, setListings] = useState<Listing[]>([]);
+
+    useEffect(() => {
+        axios
+            .get(`${API_URL}/api/properties/office/${OFFICE_KEY}`)
+            .then((res) => {
+                const raw = res.data?.properties || [];
+                const mapped: Listing[] = raw.map((item: any) => ({
+                    id: item.ListingKey,
+                    title: item.UnparsedAddress || 'Property Listing',
+                    price: Number(item.ListPrice) || 0,
+                    image_url: item.Media?.[0]?.MediaURL || 'https://via.placeholder.com/600x400',
+                    status: item.StandardStatus || 'active',
+                    community: [item.CityRegion, item.SubdivisionName, item.City].filter(Boolean).join(' '),
+                    specs: {
+                        bedrooms: Number(item.BedroomsTotal) || 0,
+                        bathrooms: Number(item.BathroomsTotalInteger) || 0,
+                        sqft: Number(item.LivingArea) || undefined,
+                    },
+                }));
+                const needle = slug.toLowerCase().replace(/-/g, ' ');
+                setListings(
+                    mapped.filter((listing) => listing.community.toLowerCase().includes(needle))
+                );
+            })
+            .catch(() => setListings([]));
+    }, [slug]);
 
     if (listings.length === 0) {
         return (
@@ -36,7 +65,7 @@ export default function CommunityListings({ slug }: { slug: string }) {
                                     ${listing.price.toLocaleString()}
                                 </span>
                             </div>
-                            <p className="text-sm text-gray-500 mb-4">{listing.specs.sqft} sqft • {listing.specs.year_built} Build</p>
+                            <p className="text-sm text-gray-500 mb-4">{listing.specs.sqft ? `${listing.specs.sqft} sqft` : 'Size confirmed on the listing page'}</p>
                             <div className="flex gap-4 text-xs text-gray-400">
                                 <span className="flex items-center gap-1"><Home className="w-3 h-3" /> {listing.specs.bedrooms} Beds</span>
                                 <span className="flex items-center gap-1"><Home className="w-3 h-3" /> {listing.specs.bathrooms} Baths</span>

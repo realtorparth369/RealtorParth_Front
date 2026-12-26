@@ -16,6 +16,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 import SharedRedirect from './pages/SharedRedirect';
 import QuizResults from './pages/QuizResults';
+import { isPackPath } from './readable/packHtml';
 
 // ================= LAZY LOADS =================
 const Listings = lazy(() => import('./pages/Listings'));
@@ -81,6 +82,9 @@ const TransactionLogin = lazy(() => import('./pages/transactions/TransactionLogi
 const TransactionRegister = lazy(() => import('./pages/transactions/TransactionRegister'));
 const ResourcesUser = lazy(() => import('./pages/ResourcesUser'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const PackGuidePage = lazy(() => import('./pages/PackGuidePage'));
+const CommunitiesIndex = lazy(() => import('./pages/CommunitiesIndex'));
+const ResourcesHub = lazy(() => import('./pages/ResourcesHub'));
 
 // ================= LOADING =================
 function LoadingPage() {
@@ -178,12 +182,13 @@ function AppContent() {
     location.pathname.startsWith('/signature-complete') ||
     location.pathname.startsWith('/admin/transactions/login') ||
     /^\/r\/[^/]+$/.test(location.pathname);
+  const packRoute = isPackPath(location.pathname);
 
   return (
     <div className="flex flex-col min-h-screen">
 
       {/* ================= HEADER ================= */}
-      {!isAdminPage && <Header />}
+      {!isAdminPage && !packRoute && <Header />}
 
       {/* ================= TOASTER ================= */}
       <Toaster
@@ -249,10 +254,73 @@ function AppContent() {
           />
 
           <Route
+            path="/resources"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <ResourcesHub />
+              </Suspense>
+            }
+          />
+
+          <Route
             path="/resources/calculators"
             element={
               <Suspense fallback={<LoadingPage />}>
                 <Calculators />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/communities"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <CommunitiesIndex />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/first-time-home-buyer-calgary"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/first-time-home-buyer-calgary" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/first-time-home-buyer-airdrie"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/first-time-home-buyer-airdrie" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/gst-on-new-homes-alberta"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/gst-on-new-homes-alberta" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/freehold-vs-condo-townhome-calgary"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/freehold-vs-condo-townhome-calgary" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/buying-a-new-build-in-calgary"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/buying-a-new-build-in-calgary" />
               </Suspense>
             }
           />
@@ -825,9 +893,9 @@ function AppContent() {
 
       {/* ================= FOOTER ================= */}
 
-      {!isAdminPage && <Subscribe />}
-      {!isAdminPage && <Footer />}
-      {!isAdminPage && <ChatWidget />}
+      {!isAdminPage && !packRoute && <Subscribe />}
+      {!isAdminPage && !packRoute && <Footer />}
+      {!isAdminPage && !packRoute && <ChatWidget />}
 
     </div>
   );

@@ -11,6 +11,7 @@ import {
 
 import SEOHead from '../components/SEOHead';
 import { absoluteUrl } from '../constants/site';
+import ReadablePackPage from '../components/ReadablePackPage';
 
 const API_URL = import.meta.env.VITE_API_URL || "https://realtorparth.ca";
 
@@ -826,13 +827,8 @@ export default function CommunityQuiz() {
     // =========================================
 
     return (
-        <>
-            <SEOHead
-                title="Airdrie Community Match Quiz | Realtor Parth"
-                description="Take a short quiz to compare Airdrie communities with Parth Brahmbhatt, REALTOR® serving Airdrie and Calgary."
-                url={absoluteUrl('/resources/community-quiz')}
-            />
-            <div className="min-h-screen pt-48 pb-20 px-4 bg-charcoal-dark flex items-center justify-center relative overflow-hidden">
+        <ReadablePackPage path="/resources/community-quiz">
+            <div className="min-h-screen pb-20 px-4 bg-charcoal-dark flex items-center justify-center relative overflow-hidden">
                 {/* BACKGROUND */}
                 <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
                     <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-bronze rounded-full blur-3xl animate-pulse" />
@@ -916,6 +912,6 @@ ${selectedAnswers[question.id] === option.label
                     </div>
                 </div>
             </div>
-        </>
+        </ReadablePackPage>
     );
 }

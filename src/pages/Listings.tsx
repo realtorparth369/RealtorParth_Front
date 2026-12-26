@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { Listing } from '../types';
 import ListingCard from '../components/ListingCard';
-import SEOHead from '../components/SEOHead';
 import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from 'lucide-react';
-import { absoluteUrl } from '../constants/site';
+import ReadablePackPage from '../components/ReadablePackPage';
 
 const API_URL = 'https://realtorparth.ca';
 const OFFICE_KEY = '282923';
@@ -109,26 +108,16 @@ export default function Listings() {
   }, [searchTerm, minPrice, maxPrice, bedrooms, bathrooms]);
 
   return (
-    <>
-      <SEOHead
-        title="Homes for Sale in Airdrie & Calgary | Realtor Parth"
-        description="Browse current homes for sale in Airdrie and Calgary with Parth Brahmbhatt, REALTOR® at Diamond Realty & Associates Ltd."
-        url={absoluteUrl('/listings')}
-        breadcrumbs={[
-          { name: 'Home', url: absoluteUrl('/') },
-          { name: 'Listings', url: absoluteUrl('/listings') },
-        ]}
-      />
-
-      <main className="min-h-screen pt-40 pb-12 px-4 relative overflow-hidden">
+    <ReadablePackPage path="/listings">
+      <main className="min-h-screen pb-12 px-4 relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
 
           {/* HEADER ROW */}
           <div className="flex items-center justify-between mb-10">
             <div className="text-left">
-              <h1 className="text-4xl font-bold text-charcoal-dark">
+              <h2 className="text-4xl font-bold text-charcoal-dark">
                 Homes for sale in Airdrie & Calgary
-              </h1>
+              </h2>
               <p className="text-charcoal mt-2">
                 {totalCount} Properties Available across Airdrie, Calgary, and nearby Alberta communities
               </p>
@@ -312,6 +301,6 @@ export default function Listings() {
           />
         )}
       </main>
-    </>
+    </ReadablePackPage>
   );
 }

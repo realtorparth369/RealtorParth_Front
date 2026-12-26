@@ -137,7 +137,7 @@ export default function BlogPost() {
 
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: blog.title,
     description: excerpt,
     image: imageSrc,
@@ -198,7 +198,7 @@ export default function BlogPost() {
         <article
           className="max-w-5xl mx-auto"
           itemScope
-          itemType="https://schema.org/Article"
+          itemType="https://schema.org/BlogPosting"
         >
           <Breadcrumb items={breadcrumbs} />
 

@@ -22,27 +22,13 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
   const [realtorCommission, setRealtorCommission] = useState(0);
 
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [landTransferTax, setLandTransferTax] = useState(0);
   const [totalCost, setTotalCost] = useState<number | null>(null);
-
-  /* =======================
-     LAND TRANSFER TAX (CANADA)
-  ======================= */
-  const calculateLandTransferTax = (price: number) => {
-    if (price <= 55_000) return price * 0.005;
-    if (price <= 250_000) return 275 + (price - 55_000) * 0.01;
-    if (price <= 400_000) return 1975 + (price - 250_000) * 0.015;
-    return 4225 + (price - 400_000) * 0.02;
-  };
 
   /* =======================
      AUTO CALCULATE
   ======================= */
   useEffect(() => {
     if (!isOpen) return;
-
-    const tax = calculateLandTransferTax(propertyPrice);
-    setLandTransferTax(tax);
 
     const total =
       legalFees +
@@ -51,8 +37,7 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
       titleInsurance +
       appraisalFee +
       mortgageInsurance +
-      realtorCommission +
-      tax;
+      realtorCommission;
 
     setTotalCost(total);
   }, [
@@ -80,7 +65,6 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
       setAppraisalFee(0);
       setMortgageInsurance(0);
       setRealtorCommission(0);
-      setLandTransferTax(0);
       setTotalCost(null);
       setShowAdvanced(false);
     }
@@ -158,7 +142,7 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
             {totalCost !== null && (
               <div className="space-y-4">
                 <div className="grid sm:grid-cols-3 gap-4">
-                  <ResultCard title="Land Transfer Tax" value={landTransferTax} />
+                  <ResultCard title="Alberta land transfer tax" value={0} />
                   <ResultCard title="Legal Fees" value={legalFees} />
                   <div className="bg-bronze/10 p-5 rounded-2xl text-center">
                     <p className="text-charcoal-light text-sm">Total Closing Cost</p>

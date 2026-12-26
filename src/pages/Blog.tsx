@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Blog as BlogType } from '../types';
-import SEOHead from '../components/SEOHead';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import OptimizedImage from '../components/OptimizedImage';
-import { absoluteUrl } from '../constants/site';
+import ReadablePackPage from '../components/ReadablePackPage';
 
 const API_URL = 'https://realtorparth.ca';
 
@@ -64,22 +63,12 @@ export default function Blog() {
   }, []);
 
   return (
-    <>
-      <SEOHead
-        title="Airdrie & Calgary Real Estate Blog | Realtor Parth"
-        description="Read Airdrie and Calgary real estate articles from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd."
-        url={absoluteUrl('/blog')}
-        breadcrumbs={[
-          { name: 'Home', url: absoluteUrl('/') },
-          { name: 'Blog', url: absoluteUrl('/blog') },
-        ]}
-      />
-
-      <main className="pt-48 pb-20 px-4 max-w-7xl mx-auto min-h-[60vh] bg-gray-50/30">
+    <ReadablePackPage path="/blog">
+      <main className="pb-20 px-4 max-w-7xl mx-auto min-h-[60vh] bg-gray-50/30">
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-charcoal-dark mb-4">
+          <h2 className="text-4xl font-bold text-charcoal-dark mb-4">
             Market Insights & Advice
-          </h1>
+          </h2>
 
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Stay informed with the latest trends and data-driven analysis.
@@ -187,6 +176,6 @@ export default function Blog() {
           </div>
         )}
       </main>
-    </>
+    </ReadablePackPage>
   );
 }

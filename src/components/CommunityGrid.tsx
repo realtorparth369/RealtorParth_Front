@@ -151,7 +151,7 @@ export default function CommunityGrid() {
                 onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center px-6 py-3 bg-white text-bronze font-bold rounded-full hover:bg-gray-100 transition shadow-md"
               >
-                Read More <ArrowRight className="ml-2 w-4 h-4" />
+                Read the {community.community} guide <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
             </div>
 
