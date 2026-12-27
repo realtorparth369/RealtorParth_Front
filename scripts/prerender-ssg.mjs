@@ -499,6 +499,26 @@ async function main() {
   fs.copyFileSync(path.join(PACK, 'robots.txt'), path.join(DIST, 'robots.txt'));
 
   const extraRoutes = await prerenderExtras(assetTags);
+  const { renderReviewPage } = await import('./reviewPage.mjs');
+  const review = await renderReviewPage();
+  const reviewHtml = extraPage({
+    title: review.title,
+    description: review.description,
+    canonical: review.canonical,
+    h1: '',
+    body: '',
+    schemas: [{
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: review.title,
+      description: review.description,
+      url: review.canonical,
+    }],
+  }).replace(/<body>[\s\S]*<\/body>/i, () => '<body>' + review.body + '</body>');
+  const reviewOut = distFile('/review');
+  fs.mkdirSync(path.dirname(reviewOut), { recursive: true });
+  fs.writeFileSync(reviewOut, mergePackPage(reviewHtml, assetTags));
+
   const listingsSnapshot = await applyListingsSnapshot();
   injectGtmIntoDistHtml(DIST);
   console.log(

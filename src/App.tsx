@@ -14,6 +14,7 @@ import ScrollToTop from './components/ScrollToTop';
 import ChatWidget from './components/ChatWidget';
 import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
+import Review from './pages/Review';
 import SharedRedirect from './pages/SharedRedirect';
 import QuizResults from './pages/QuizResults';
 import { isPackPath } from './readable/packHtml';
@@ -184,12 +185,13 @@ function AppContent() {
     location.pathname.startsWith('/admin/transactions/login') ||
     /^\/r\/[^/]+$/.test(location.pathname);
   const packRoute = isPackPath(location.pathname);
+  const isReviewPage = location.pathname === '/review' || location.pathname === '/review/';
 
   return (
     <div className="flex flex-col min-h-screen">
 
       {/* ================= HEADER ================= */}
-      {!isAdminPage && !packRoute && <Header />}
+      {!isAdminPage && !packRoute && !isReviewPage && <Header />}
 
       {/* ================= TOASTER ================= */}
       <Toaster
@@ -406,6 +408,8 @@ function AppContent() {
               </Suspense>
             }
           />
+
+          <Route path="/review" element={<Review />} />
 
           <Route
             path="/unsubscribe"
@@ -948,9 +952,9 @@ function AppContent() {
 
       {/* ================= FOOTER ================= */}
 
-      {!isAdminPage && !packRoute && <Subscribe />}
-      {!isAdminPage && !packRoute && <Footer />}
-      {!isAdminPage && !packRoute && <ChatWidget />}
+      {!isAdminPage && !packRoute && !isReviewPage && <Subscribe />}
+      {!isAdminPage && !packRoute && !isReviewPage && <Footer />}
+      {!isAdminPage && !packRoute && !isReviewPage && <ChatWidget />}
 
     </div>
   );
