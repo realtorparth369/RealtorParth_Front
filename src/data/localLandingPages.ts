@@ -46,7 +46,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
     eyebrow: 'Airdrie, Alberta',
     h1: 'Airdrie realtor for buyers and sellers',
     intro:
-      'Parth Brahmbhatt is a REALTOR® with Diamond Realty & Associates Ltd. He works with people buying and selling homes in Airdrie, Alberta, and he regularly compares Airdrie options with Calgary listings when a household is deciding between the two cities.',
+      'Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., helps people buy and sell homes in Airdrie, Alberta. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026. That benchmark is market context, not a price for a specific address. First-time buyers can start with down payment, closing costs, GST basis, and neighbourhood checks, then compare live listings.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Airdrie realtor', path: '/airdrie-realtor' },
@@ -75,8 +75,8 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       {
         heading: 'Airdrie market figures, with the month and source',
         paragraphs: [
-          'CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026. In October 2026, CREB® reported an Airdrie residential benchmark of $502,500, a detached benchmark of $587,300, and inventory of 461. A benchmark price describes a typical home. It is not an average of every sale, and it is not a valuation of a specific address.',
-          'These figures change. Ask Parth Brahmbhatt for a current CREB® snapshot and a comparative market analysis before you rely on any number for a buying or selling decision.',
+          'CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026, in the December 1, 2026 release. In October 2026, CREB® reported an Airdrie residential benchmark of $502,500, a detached benchmark of $587,300, and inventory of 461, in the CREB® November 2026 release. A benchmark price describes a typical home. It is not an average of every sale, and it is not a valuation of a specific address.',
+          'These figures change. This page does not publish a price forecast. Ask Parth Brahmbhatt for the latest dated CREB® monthly report and a comparative market analysis before you rely on any number for a buying or selling decision.',
         ],
       },
       {
@@ -103,7 +103,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       {
         question: 'What was the Airdrie benchmark price in November 2026?',
         answer:
-          'CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026. Ask for a current CREB® snapshot before you use any figure for a specific home.',
+          'CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026, in the December 1, 2026 release. Ask for the latest dated CREB® monthly report before you use any figure for a specific home.',
       },
       {
         question: 'Does Parth Brahmbhatt work with first-time buyers in Airdrie?',
@@ -143,6 +143,8 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       { to: '/communities/kings-heights', label: "King's Heights neighbourhood guide" },
       { to: '/communities/reunion', label: 'Reunion neighbourhood guide' },
       { to: '/valuation', label: 'Request a home valuation' },
+      { to: '/gst-on-new-homes-alberta', label: 'GST calculator and new-home GST guide' },
+      { to: '/resources/calculators', label: 'Buyer calculators and checklist' },
       { to: '/blog', label: 'Calgary and Airdrie real estate blog' },
       { to: '/contact', label: 'Contact Parth' },
     ],
@@ -155,7 +157,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
     eyebrow: 'Calgary, Alberta',
     h1: 'Calgary realtor for buyers and sellers',
     intro:
-      'Parth Brahmbhatt is a REALTOR® with Diamond Realty & Associates Ltd. He helps Calgary buyers and sellers, including people buying a first home, and he regularly compares Calgary neighbourhoods with Airdrie communities for households who travel between the two cities.',
+      'Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., helps Calgary buyers and sellers, including first-time buyers. A Calgary purchase starts with financing, down payment, closing costs, and, on a new build, a written GST basis. This page does not publish an unsourced Calgary average price or forecast. Compare live listings and the latest dated CREB® monthly report.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Calgary realtor', path: '/calgary-realtor' },
@@ -256,7 +258,12 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       { to: '/airdrie-realtor', label: 'Airdrie realtor page' },
       { to: '/first-time-home-buyer-calgary', label: 'First-time home buyer Calgary guide' },
       { to: '/gst-on-new-homes-alberta', label: 'GST on new homes in Alberta' },
+      { to: '/freehold-vs-condo-townhome-calgary', label: 'Freehold vs condo townhome' },
+      { to: '/buying-a-new-build-in-calgary', label: 'New-build deposits and quick possession' },
+      { to: '/airdrie-home-buying-faq', label: 'Airdrie home buying FAQ' },
+      { to: '/resources/calculators', label: 'Buyer calculators and checklist' },
       { to: '/valuation', label: 'Request a home valuation' },
+      { to: '/blog', label: 'Calgary and Airdrie real estate blog' },
       { to: '/contact', label: 'Contact Parth' },
     ],
   },

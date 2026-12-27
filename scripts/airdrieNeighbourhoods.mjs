@@ -13,7 +13,13 @@ const RELATED_LINKS = [
   { to: '/listings', label: 'Airdrie and Calgary listings' },
   { to: '/valuation', label: 'Request a home valuation' },
   { to: '/airdrie-realtor', label: 'Airdrie realtor page' },
+  { to: '/first-time-home-buyer-airdrie', label: 'First-time home buyer Airdrie guide' },
+  { to: '/gst-on-new-homes-alberta', label: 'GST calculator and new-home GST guide' },
+  { to: '/freehold-vs-condo-townhome-calgary', label: 'Freehold vs condo townhome' },
+  { to: '/airdrie-home-buying-faq', label: 'Airdrie home buying FAQ' },
+  { to: '/resources/calculators', label: 'Buyer calculators and checklist' },
   { to: '/blog', label: 'Calgary and Airdrie real estate blog' },
+  { to: '/contact', label: 'Contact Parth Brahmbhatt' },
 ];
 
 function escapeHtml(value) {
@@ -85,6 +91,10 @@ export function renderAirdrieNeighbourhoodHtml(page, { site, agent, breadcrumb }
 <meta name="twitter:description" content="${escapeHtml(page.description)}">
 <meta name="twitter:image" content="${site}/og-image.webp">
 <link rel="icon" href="/logo_blck.jpeg">
+<style>body{font-family:Inter,system-ui,sans-serif;background:rgb(250,247,239);color:rgb(17,24,39);line-height:1.65;margin:0}
+header,footer{background:rgb(17,24,39);color:rgb(250,247,239);padding:1rem}header a,footer a{color:rgb(250,247,239);margin-right:1rem}
+main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
+a{color:rgb(122,95,46)}.cta{border:2px solid rgb(169,138,86);padding:1rem;margin:2rem 0}</style>
 ${schemaHtml}
 </head>
 <body>
@@ -109,11 +119,13 @@ ${faqs}
 <p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. Serving Airdrie and Calgary, Alberta. Website: <a href="https://realtorparth.ca">https://realtorparth.ca</a></p>
 <p>${escapeHtml(AIRDRIE_NEIGHBOURHOOD_NON_SOLICITATION)}</p>
 <p>General information only. This is not legal, tax, mortgage, or insurance advice. Confirm current listing details, school boundaries, and commute times before you rely on them.</p>
+<div class="cta"><p>Next step: use the <a href="/first-time-home-buyer-airdrie">first-time buyer checklist</a>, the <a href="/gst-on-new-homes-alberta">GST calculator</a>, or <a href="/valuation">request a valuation</a>. Call or text <a href="tel:+14034391555">(403) 439-1555</a> or <a href="/contact">contact Parth</a>.</p></div>
 <p><a href="/contact">Contact Parth</a> · <a href="/listings">Browse listings</a> · <a href="/valuation">Home valuation</a></p>
 </main>
 <footer>
 <p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
-Call or text <a href="tel:+14034391555">(403) 439-1555</a> · <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a></p>
+Call or text <a href="tel:+14034391555">(403) 439-1555</a> · <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a> ·
+<a href="https://www.instagram.com/realtorparthca">Instagram @realtorparthca</a></p>
 </footer>
 </body></html>`;
 }

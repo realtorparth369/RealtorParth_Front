@@ -2,9 +2,9 @@
   "path": "/airdrie-home-buying-faq",
   "title": "Buying a Home in Airdrie, Alberta: Buyer FAQ | Parth Brahmbhatt",
   "description": "Answers for Airdrie home buyers on down payments, closing costs, neighbourhoods, townhomes, GST, Calgary commuting, and CREB® market reports.",
-  "eyebrow": "Airdrie, Alberta · Updated December 26, 2026",
+  "eyebrow": "Airdrie, Alberta · Updated December 27, 2026",
   "h1": "Buying a home in Airdrie, Alberta: frequently asked questions",
-  "intro": "This guide answers common questions about buying a home in Airdrie, Alberta, from saving for a down payment and comparing communities to making an offer and taking possession. Each answer starts with the main point and notes what to confirm for a specific property.",
+  "intro": "Buying a home in Airdrie starts with a down payment, closing costs, and, on a new build, a written GST basis. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026. That benchmark is market context, not a price for a specific address. Confirm FHSA and Home Buyers’ Plan rules with a mortgage professional, and confirm Land Titles and legal costs with your lawyer. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., answers the questions below.",
   "breadcrumbs": [
     {
       "name": "Home",
@@ -40,6 +40,24 @@
         }
       ],
       "fullAnswer": "Under general Canadian mortgage guidelines, the minimum down payment for an owner-occupied home is 5% of the first $500,000 of the purchase price, plus 10% of the portion from $500,000 up to $1.5 million. For a home priced at $1.5 million or more, the minimum is 20%. These are general Canadian mortgage guidelines, consistent with CMHC rules, and they apply in Alberta; consult a licensed mortgage broker about your own situation. Home priced at $500,000 or less: minimum 5% of the purchase price. Home priced above $500,000 and below $1.5 million: 5% of the first $500,000, plus 10% of the amount above $500,000. Home priced at $1.5 million or more: minimum 20% of the purchase price. Illustrative calculation: on a $600,000 home, the minimum is $25,000 (5% of $500,000) plus $10,000 (10% of $100,000), for a total of $35,000. If your down payment is less than 20%, the mortgage generally requires mortgage loan insurance, which adds to the cost of borrowing. Your lender will also look at income, debts, credit history, and where the down payment came from. Keep closing costs and moving expenses separate from the down payment when you plan your savings. Eligible first-time buyers can ask about the First Home Savings Account (FHSA) and the RRSP Home Buyers' Plan."
+    },
+    {
+      "question": "Can I use the FHSA and Home Buyers' Plan for an Airdrie purchase?",
+      "answer": "Yes, if you meet each program's rules. As of December 2026, CRA pages list FHSA participation room of $8,000 in the year you open the account and a $40,000 lifetime limit, and an HBP withdrawal limit of $60,000. CRA also states that both can be used for the same qualifying home if you meet each program's conditions.",
+      "after": [
+        "Confirm eligibility on the official CRA pages and with a mortgage broker or accountant before you count the money. Program rules can change."
+      ],
+      "links": [
+        {
+          "to": "/first-time-home-buyer-airdrie",
+          "label": "First-time home buyer Airdrie guide"
+        },
+        {
+          "to": "/resources/calculators",
+          "label": "Buyer calculators and checklist"
+        }
+      ],
+      "fullAnswer": "Yes, if you meet each program's rules. As of December 2026, CRA pages list FHSA participation room of $8,000 in the year you open the account and a $40,000 lifetime limit, and an HBP withdrawal limit of $60,000. CRA also states that both can be used for the same qualifying home if you meet each program's conditions. Confirm eligibility on the official CRA pages and with a mortgage broker or accountant before you count the money. Program rules can change."
     },
     {
       "question": "Which Airdrie neighbourhoods can families, commuters, and first-time buyers consider?",
@@ -160,7 +178,7 @@
     },
     {
       "question": "How is the Airdrie market tracked?",
-      "answer": "CREB® (Calgary Real Estate Board) publishes monthly reports covering Airdrie, including benchmark prices, sales, new listings, and inventory. In its December 1, 2026 release, CREB® reported Airdrie's total residential benchmark price at $492,900 for November 2026.",
+      "answer": "CREB® (Calgary Real Estate Board) publishes monthly reports covering Airdrie. In its December 1, 2026 release, CREB® reported Airdrie's total residential benchmark price at $492,900 for November 2026. In the CREB® November 2026 release, October 2026 figures included a residential benchmark of $502,500, a detached benchmark of $587,300, and inventory of 461.",
       "after": [
         "A benchmark price represents a typical home and is different from an average sale price. Inventory is the number of homes listed for sale at a given point. Reading benchmark prices together with sales and inventory helps describe overall conditions, and results can differ by property type.",
         "City-wide figures are not a valuation of a specific address. For an individual home, compare recent sales and competing listings for similar properties in the same area, and check the latest CREB® report because the figures change each month."
@@ -175,7 +193,7 @@
           "label": "Read the Calgary and Airdrie real estate blog"
         }
       ],
-      "fullAnswer": "CREB® (Calgary Real Estate Board) publishes monthly reports covering Airdrie, including benchmark prices, sales, new listings, and inventory. In its December 1, 2026 release, CREB® reported Airdrie's total residential benchmark price at $492,900 for November 2026. A benchmark price represents a typical home and is different from an average sale price. Inventory is the number of homes listed for sale at a given point. Reading benchmark prices together with sales and inventory helps describe overall conditions, and results can differ by property type. City-wide figures are not a valuation of a specific address. For an individual home, compare recent sales and competing listings for similar properties in the same area, and check the latest CREB® report because the figures change each month."
+      "fullAnswer": "CREB® (Calgary Real Estate Board) publishes monthly reports covering Airdrie. In its December 1, 2026 release, CREB® reported Airdrie's total residential benchmark price at $492,900 for November 2026. In the CREB® November 2026 release, October 2026 figures included a residential benchmark of $502,500, a detached benchmark of $587,300, and inventory of 461. A benchmark price represents a typical home and is different from an average sale price. City-wide figures are not a valuation of a specific address. For an individual home, compare recent sales and competing listings for similar properties in the same area, and check the latest dated CREB® monthly report because the figures change each month. This page does not publish a price forecast."
     },
     {
       "question": "How do I work with a REALTOR® in Airdrie?",
@@ -273,11 +291,43 @@
     {
       "to": "/contact",
       "label": "Contact Parth"
+    },
+    {
+      "to": "/first-time-home-buyer-airdrie",
+      "label": "First-time home buyer Airdrie guide"
+    },
+    {
+      "to": "/gst-on-new-homes-alberta",
+      "label": "GST calculator and new-home GST guide"
+    },
+    {
+      "to": "/communities/coopers-crossing",
+      "label": "Cooper's Crossing neighbourhood guide"
+    },
+    {
+      "to": "/communities/bayside",
+      "label": "Bayside neighbourhood guide"
+    },
+    {
+      "to": "/communities/windsong",
+      "label": "Windsong neighbourhood guide"
+    },
+    {
+      "to": "/communities/kings-heights",
+      "label": "King's Heights neighbourhood guide"
+    },
+    {
+      "to": "/communities/reunion",
+      "label": "Reunion neighbourhood guide"
+    },
+    {
+      "to": "/resources/calculators",
+      "label": "Buyer calculators and checklist"
     }
   ],
   "sources": [
     {
-      "to": "https://www.creb.com/News/CREBNow/2026/December/November_2026_Stats/",
+      "to": "https://www.creb.com/News/Media_Releases/2026/December/November_2026_Stats/",
       "label": "CREB® November 2026 housing statistics (December 1, 2026)"
     },
     {
@@ -289,8 +339,20 @@
       "label": "Government of Alberta: Land Titles registration"
     },
     {
-      "to": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses.html",
-      "label": "Canada Revenue Agency: GST/HST for businesses"
+      "to": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html",
+      "label": "Canada Revenue Agency: first-time home buyers' GST/HST rebate, checked December 2026"
+    },
+    {
+      "to": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html",
+      "label": "Canada Revenue Agency: First Home Savings Account, checked December 2026"
+    },
+    {
+      "to": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html",
+      "label": "Canada Revenue Agency: Home Buyers' Plan, checked December 2026"
+    },
+    {
+      "to": "https://www.creb.com/News/Media_Releases/2026/November/October_2026_Stats/",
+      "label": "CREB® October 2026 housing statistics (November 2026 release)"
     },
     {
       "to": "https://www.airdrie.ca/",
