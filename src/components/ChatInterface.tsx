@@ -13,7 +13,7 @@ export default function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: "Hi! I'm Parth's assistant. How can I help you today?",
+      text: "Hi! I'm the website assistant for Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. How can I help you today?",
       sender: 'agent',
       timestamp: new Date(),
     },

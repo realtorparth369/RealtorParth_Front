@@ -86,9 +86,19 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/#guide" className="hover:text-bronze transition-colors">
-                  Operating Manual
-                </a>
+                <Link to="/airdrie-realtor" className="hover:text-bronze transition-colors">
+                  Airdrie realtor
+                </Link>
+              </li>
+              <li>
+                <Link to="/calgary-realtor" className="hover:text-bronze transition-colors">
+                  Calgary realtor
+                </Link>
+              </li>
+              <li>
+                <Link to="/resources/guides" className="hover:text-bronze transition-colors">
+                  Buyer guides
+                </Link>
               </li>
               <li>
                 <Link to="/faq" className="hover:text-bronze transition-colors">
@@ -130,7 +140,7 @@ export default function Footer() {
         {/* Copyright & Admin Link */}
         <div className="border-t border-charcoal pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/60">
           <p>
-            &copy; {currentYear} {PERSON_NAME}, {PERSON_TITLE}. {BROKERAGE_NAME}. All rights reserved.
+            &copy; {currentYear} {PERSON_NAME}, {PERSON_TITLE}. {BROKERAGE_NAME} All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="https://www.paramsolutions.ca" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Developed and Designed by Param Solutions</a>

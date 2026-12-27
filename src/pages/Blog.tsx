@@ -71,7 +71,7 @@ export default function Blog() {
           </h2>
 
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Stay informed with the latest trends and data-driven analysis.
+            Articles from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for Airdrie and Calgary buyers and sellers.
           </p>
         </div>
 

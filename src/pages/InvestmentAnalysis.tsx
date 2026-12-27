@@ -295,16 +295,16 @@ const InvestmentAnalysis: React.FC = () => {
     const PRICE =
         Number(
             searchParams.get("askingPrice")
-        ) || 999999;
+        ) || 500000;
 
     const propertyAddress =
         searchParams.get(
             "propertyAddress"
-        ) || "47 Highlands Place W";
+        ) || "Airdrie property";
 
     const city =
         searchParams.get("city") ||
-        "Lethbridge";
+        "Airdrie";
 
     const province =
         searchParams.get("province") ||
@@ -316,7 +316,7 @@ const InvestmentAnalysis: React.FC = () => {
 
     const mls =
         searchParams.get("mls") ||
-        "A2302093";
+        "";
 
     const propertyType =
         searchParams.get(
@@ -1286,7 +1286,7 @@ const InvestmentAnalysis: React.FC = () => {
                         whitespace-nowrap
                     "
                             >
-                                The Real Estate Realist
+                                REALTOR® · Diamond Realty
                             </span>
                         </div>
                     </a>
@@ -2035,7 +2035,7 @@ const InvestmentAnalysis: React.FC = () => {
 
                                             {
                                                 label:
-                                                    "vs. renting a 3-bed in Lethbridge",
+                                                    "vs. renting a 3-bed in Airdrie",
 
                                                 val:
                                                     calculations.saving > 0
@@ -2752,7 +2752,7 @@ const InvestmentAnalysis: React.FC = () => {
                                 </div>
 
                                 <div className="text-[#b98a2f] text-[14px] mb-3">
-                                    The Real Estate Realist · Airdrie & Calgary
+                                    REALTOR® · Diamond Realty & Associates Ltd. · Airdrie & Calgary
                                 </div>
 
                                 <a

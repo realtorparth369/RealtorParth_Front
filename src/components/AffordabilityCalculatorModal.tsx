@@ -71,7 +71,10 @@ export default function AffordabilityCalculatorModal({ isOpen, onClose }: Props)
       <div className="bg-white rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="flex justify-between items-center p-6 border-b">
-          <h3 className="text-xl font-bold">Affordability Calculator</h3>
+          <div>
+            <h3 className="text-xl font-bold">Affordability Calculator</h3>
+            <p className="text-xs text-gray-500">Parth Brahmbhatt, REALTOR® · Diamond Realty & Associates Ltd.</p>
+          </div>
           <button onClick={onClose}>
             <X />
           </button>

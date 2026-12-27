@@ -11,6 +11,8 @@ export default function Sitemap() {
             links: [
                 { label: 'Home Page', path: '/' },
                 { label: 'About Parth', path: '/about' },
+                { label: 'Airdrie realtor', path: '/airdrie-realtor' },
+                { label: 'Calgary realtor', path: '/calgary-realtor' },
                 { label: 'Contact', path: '/contact' },
             ]
         },
@@ -28,9 +30,8 @@ export default function Sitemap() {
             icon: BookOpen,
             links: [
                 { label: 'Market Insights Blog', path: '/blog' },
-                { label: 'Neighborhood Guides', path: '/resources/guides' },
-                { label: 'Mortgage Calculators', path: '/resources/calculators' },
-                { label: 'Operating Manual', path: '/#guide' },
+                { label: 'Buyer and neighbourhood guides', path: '/resources/guides' },
+                { label: 'Mortgage calculators', path: '/resources/calculators' },
             ]
         },
         {

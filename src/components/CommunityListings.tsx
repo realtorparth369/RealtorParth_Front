@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+
 import { Home } from 'lucide-react';
 import axios from 'axios';
 import { Listing } from '../types';
@@ -40,7 +41,9 @@ export default function CommunityListings({ slug }: { slug: string }) {
         return (
             <div className="text-center py-8 bg-gray-50 rounded-xl border border-gray-100">
                 <p className="text-gray-500">No active listings in {slug} right now.</p>
-                <p className="text-sm text-bronze font-bold mt-2 cursor-pointer hover:underline">Get notified when one hits the market</p>
+                <Link to="/contact" className="text-sm text-bronze font-bold mt-2 inline-block hover:underline">
+                    Ask Parth Brahmbhatt to watch for a listing
+                </Link>
             </div>
         );
     }

@@ -6,6 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { injectGtm } from './gtm.mjs';
+import { LOCAL_LANDING_PAGES, renderLocalLandingHtml } from './localLandingPages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -105,7 +107,8 @@ ${schemaHtml}
 <body>
 <header><strong>Parth Brahmbhatt — The Real Estate Realist</strong>
 <nav>
-<a href="/">Home</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/listings">Listings</a>
+<a href="/">Home</a><a href="/about">About</a><a href="/airdrie-realtor">Airdrie realtor</a>
+<a href="/calgary-realtor">Calgary realtor</a><a href="/faq">FAQ</a><a href="/listings">Listings</a>
 <a href="/communities">Communities</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
 </nav></header>
 <main>
@@ -198,6 +201,13 @@ function stripHtml(value) {
 async function prerenderExtras(assetTags) {
   const extras = [];
 
+  for (const page of Object.values(LOCAL_LANDING_PAGES)) {
+    extras.push({
+      route: page.path,
+      html: renderLocalLandingHtml(page, { site: SITE, agent: AGENT, breadcrumb }),
+    });
+  }
+
   extras.push({
     route: '/communities',
     html: extraPage({
@@ -235,6 +245,8 @@ async function prerenderExtras(assetTags) {
       h1: 'Buyer resources',
       body: `<p>These pages collect the buyer guides, calculators, and FAQs published on realtorparth.ca for people buying in Airdrie and Calgary.</p>
 <ul>
+<li><a href="/airdrie-realtor">Airdrie realtor</a></li>
+<li><a href="/calgary-realtor">Calgary realtor</a></li>
 <li><a href="/resources/guides">First-time home buyer guides</a></li>
 <li><a href="/first-time-home-buyer-calgary">First-time home buyer Calgary</a></li>
 <li><a href="/gst-on-new-homes-alberta">GST on new homes in Alberta</a></li>
@@ -393,7 +405,21 @@ async function main() {
   fs.copyFileSync(path.join(PACK, 'robots.txt'), path.join(DIST, 'robots.txt'));
 
   const extraRoutes = await prerenderExtras(assetTags);
+  injectGtmIntoDistHtml(DIST);
   console.log(`Prerendered ${PACK_ROUTES.length} pack routes and ${extraRoutes.length} additional public routes.`);
+}
+
+function injectGtmIntoDistHtml(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      injectGtmIntoDistHtml(full);
+      continue;
+    }
+    if (!entry.name.endsWith('.html')) continue;
+    const html = fs.readFileSync(full, 'utf8');
+    fs.writeFileSync(full, injectGtm(html));
+  }
 }
 
 main().catch((error) => {

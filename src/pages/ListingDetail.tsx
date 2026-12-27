@@ -500,7 +500,7 @@ export default function ListingDetail() {
                 <section className="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-100">
                   <div className="flex items-start gap-4">
                     <div className="p-3 bg-green-100 text-green-700 rounded-lg"><Check className="w-8 h-8" /></div>
-                    <div><h3 className="text-xl font-bold text-green-900 mb-2">Parth's Verified Pick</h3><p className="text-green-800 leading-relaxed">I've personally vetted this property. It represents exceptional value in the current {listing.community} market. The layout, condition, and location fundamentals are strong.</p></div>
+                    <div><h3 className="text-xl font-bold text-green-900 mb-2">Notes from Parth Brahmbhatt, REALTOR®</h3><p className="text-green-800 leading-relaxed">This listing was flagged for a closer look. Confirm price, GST basis, fees, condition, and availability in writing before you rely on any summary. Diamond Realty & Associates Ltd.</p></div>
                   </div>
                 </section>
               )}
@@ -512,13 +512,14 @@ export default function ListingDetail() {
                 <div className="text-center mb-6">
                   <div className="w-20 h-20 mx-auto rounded-full overflow-hidden mb-4 border-2 border-bronze p-1"><img src="/parth_black_suite-removebg-preview.png" alt="Parth Brahmbhatt" className="w-full h-full object-cover bg-gray-100 rounded-full" /></div>
                   <h3 className="text-xl font-bold text-charcoal-dark">Interested in this Home?</h3>
-                  <p className="text-charcoal-light text-sm">Work directly with Parth Brahmbhatt</p>
+                  <p className="text-charcoal-light text-sm">Work directly with Parth Brahmbhatt, REALTOR®</p>
+                  <p className="text-charcoal-light text-xs mt-1">Diamond Realty & Associates Ltd.</p>
                 </div>
                 <div className="space-y-4">
                   <button onClick={() => setCalendlyOpen(true)} className="w-full btn-primary py-4 text-lg font-semibold flex items-center justify-center gap-2">Schedule Private Viewing</button>
                   <a href={`mailto:hello@realtorparth.ca?subject=Question about ${listing.title} (${listing.mls_number})`} className="w-full py-4 text-lg font-semibold border-2 border-charcoal/20 text-charcoal-dark rounded-xl hover:bg-charcoal/5 transition-colors flex items-center justify-center gap-2">Ask a Question</a>
                 </div>
-                <div className="mt-6 pt-6 border-t border-gray-100 text-center"><p className="text-xs text-gray-400 mb-2">Fast response guaranteed</p><div className="flex justify-center gap-4 text-charcoal-light"><span className="flex items-center gap-1 text-sm"><Check className="w-3 h-3 text-bronze" /> No Pressure</span><span className="flex items-center gap-1 text-sm"><Check className="w-3 h-3 text-bronze" /> Honest Advice</span></div></div>
+                <div className="mt-6 pt-6 border-t border-gray-100 text-center"><p className="text-xs text-gray-400 mb-2">Parth Brahmbhatt, REALTOR® · Diamond Realty & Associates Ltd.</p><div className="flex justify-center gap-4 text-charcoal-light"><span className="flex items-center gap-1 text-sm"><Check className="w-3 h-3 text-bronze" /> No Pressure</span><span className="flex items-center gap-1 text-sm"><Check className="w-3 h-3 text-bronze" /> Clear information</span></div></div>
               </div>
             </aside>
           </div>
