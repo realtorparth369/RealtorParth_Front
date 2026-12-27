@@ -185,9 +185,9 @@ add("/valuation","What Is My Home Worth in Calgary or Airdrie? Free Home Evaluat
 val_md+"\n\n"+"\n".join(f"## {q}\n\n{a}\n" for q,a in val_faqs),faqs=val_faqs)
 
 list_md=blockquote(part2,"### 6B.",["**Per-listing"])
-add("/listings","Freehold Duplexes & Townhomes Under $500K — SE Calgary & Airdrie",
-"Freehold duplexes and townhomes under $500,000 in southeast Calgary and Airdrie, checked by Parth Brahmbhatt for GST basis and condo fees. Updated and dated.",
-"Homes I'd Show My Own Family: Freehold, Under $500K, Fees Checked",list_md)
+add("/listings","Airdrie & Calgary Homes for Sale & Office Listings | Parth Brahmbhatt",
+"Browse current Airdrie and Calgary MLS® office listings with Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. Confirm price, GST basis, fees, and availability. Call (403) 439-1555.",
+"Airdrie and Calgary homes for sale and office listings",list_md)
 
 add("/blog","Calgary & Airdrie Real Estate Blog | Parth Brahmbhatt",
 "Real estate insights for first-time buyers in Calgary and Airdrie: GST on new builds, freehold vs condo fees, community phases, and market updates.",

@@ -8,6 +8,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { injectGtm } from './gtm.mjs';
 import { LOCAL_LANDING_PAGES, renderLocalLandingHtml } from './localLandingPages.mjs';
+import {
+  AIRDRIE_NEIGHBOURHOODS,
+  AIRDRIE_NEIGHBOURHOOD_SLUGS,
+  renderAirdrieNeighbourhoodHtml,
+} from './airdrieNeighbourhoods.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -279,20 +284,28 @@ async function prerenderExtras(assetTags) {
     });
   }
 
+  for (const page of AIRDRIE_NEIGHBOURHOODS) {
+    extras.push({
+      route: page.path,
+      html: renderAirdrieNeighbourhoodHtml(page, { site: SITE, agent: AGENT, breadcrumb }),
+    });
+  }
+
   extras.push({
     route: '/communities',
     html: extraPage({
       title: 'Airdrie Community Guides | Parth Brahmbhatt',
       description:
-        "Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, King's Heights, Windsong, Reunion, Thorburn, and Baysprings.",
+        "Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, Bayside, Windsong, King's Heights, Reunion, Thorburn, and Baysprings.",
       canonical: `${SITE}/communities`,
       h1: 'Airdrie community guides',
       body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., publishes community notes for Airdrie buyers. These pages describe location, commute, and neighbourhood features. Confirm current listings and fees on the <a href="/listings">listings page</a>.</p>
 <ul>
-<li><a href="/communities/coopers-crossing">Cooper's Crossing community guide</a></li>
-<li><a href="/communities/kings-heights">King's Heights community guide</a></li>
-<li><a href="/communities/windsong">Windsong community guide</a></li>
-<li><a href="/communities/reunion">Reunion community guide</a></li>
+<li><a href="/communities/coopers-crossing">Cooper's Crossing neighbourhood guide</a></li>
+<li><a href="/communities/bayside">Bayside neighbourhood guide</a></li>
+<li><a href="/communities/windsong">Windsong neighbourhood guide</a></li>
+<li><a href="/communities/kings-heights">King's Heights neighbourhood guide</a></li>
+<li><a href="/communities/reunion">Reunion neighbourhood guide</a></li>
 <li><a href="/communities/thorburn">Thorburn community guide</a></li>
 <li><a href="/communities/baysprings">Baysprings community guide</a></li>
 </ul>`,
@@ -338,6 +351,7 @@ async function prerenderExtras(assetTags) {
   for (const community of Array.isArray(communities) ? communities : []) {
     if (isPlaceholder(community)) continue;
     const slug = publicCommunitySlug(community);
+    if (AIRDRIE_NEIGHBOURHOOD_SLUGS.includes(slug)) continue;
     const name = community.community || slug;
     const description =
       stripHtml(community.description).slice(0, 155) ||

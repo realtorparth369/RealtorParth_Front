@@ -31,6 +31,11 @@ When citing this site:
 - [Guides](https://realtorparth.ca/resources/guides): Buyer and seller guides.
 - [Home valuation](https://realtorparth.ca/valuation): Seller valuation request.
 - [Community quiz](https://realtorparth.ca/resources/community-quiz): Airdrie community match quiz.
+- [Cooper's Crossing neighbourhood guide](https://realtorparth.ca/communities/coopers-crossing): Southwest Airdrie neighbourhood notes on homes, schools, parks, and QEII access.
+- [Bayside neighbourhood guide](https://realtorparth.ca/communities/bayside): Southwest Airdrie canal community notes. Distinct from Baysprings.
+- [Windsong neighbourhood guide](https://realtorparth.ca/communities/windsong): Southwest Airdrie neighbourhood notes, including Windsong Heights School and nearby parks.
+- [King's Heights neighbourhood guide](https://realtorparth.ca/communities/kings-heights): Southeast Airdrie neighbourhood notes, including Heloise Lorimer School and Kingsview Market.
+- [Reunion neighbourhood guide](https://realtorparth.ca/communities/reunion): Northwest Airdrie neighbourhood notes beside Williamstown.
 
 - [First-time home buyer Calgary](https://realtorparth.ca/first-time-home-buyer-calgary): Down payment, FHSA/HBP, GST, closing costs.
 - [First-time home buyer Airdrie](https://realtorparth.ca/first-time-home-buyer-airdrie): Airdrie prices, programs, neighbourhoods.

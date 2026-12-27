@@ -8,6 +8,7 @@ import {
   publicCommunitySlug,
 } from '../constants/site';
 import { generateLocalBusiness } from '../utils/schema';
+import { AIRDRIE_NEIGHBOURHOODS } from '../data/airdrieNeighbourhoods';
 
 interface Community {
   _id: string;
@@ -38,7 +39,7 @@ export default function CommunitiesIndex() {
     <>
       <SEOHead
         title="Airdrie Community Guides | Parth Brahmbhatt"
-        description="Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, King's Heights, Windsong, Reunion, Thorburn, and Baysprings."
+        description="Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, Bayside, Windsong, King's Heights, Reunion, Thorburn, and Baysprings."
         url={absoluteUrl('/communities')}
         schema={generateLocalBusiness()}
         breadcrumbs={[
@@ -52,8 +53,21 @@ export default function CommunitiesIndex() {
           Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., publishes community notes for Airdrie buyers.
           These pages describe location, commute, and neighbourhood features. Confirm current listings and fees on the listings page.
         </p>
+        <ul className="grid md:grid-cols-2 gap-6 mb-10">
+          {AIRDRIE_NEIGHBOURHOODS.map((page) => (
+            <li key={page.slug} className="bg-white border rounded-2xl p-6 shadow-sm">
+              <h2 className="text-2xl font-bold mb-3">{page.name}</h2>
+              <p className="text-gray-600 mb-4">{page.intro}</p>
+              <Link to={page.path} className="text-bronze font-semibold hover:underline">
+                Read the {page.name} neighbourhood guide
+              </Link>
+            </li>
+          ))}
+        </ul>
         <ul className="grid md:grid-cols-2 gap-6">
-          {communities.map((community) => (
+          {communities
+            .filter((community) => !AIRDRIE_NEIGHBOURHOODS.some((page) => page.slug === publicCommunitySlug(community)))
+            .map((community) => (
             <li key={community._id} className="bg-white border rounded-2xl p-6 shadow-sm">
               <h2 className="text-2xl font-bold mb-3">{community.community}</h2>
               <p className="text-gray-600 mb-4 line-clamp-4">{community.description}</p>
