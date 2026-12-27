@@ -129,7 +129,7 @@ export default function Header() {
               id='mobilemenu'
               aria-label='mobilemenu'
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 hover:bg-white/10 rounded-full transition-colors"
+              className="lg:hidden min-w-11 min-h-11 p-2 hover:bg-white/10 rounded-full transition-colors inline-flex items-center justify-center"
             >
               {mobileMenuOpen ? <X className="w-6 h-6 text-[#FAF7EF]" /> : <Menu className="w-6 h-6 text-[#FAF7EF]" />}
             </button>

@@ -30,35 +30,35 @@ export default function GstRebateCalculator() {
         GST rebate calculator
       </h2>
       <label className="block my-3">
-        Quoted price ($){' '}
+        Quoted price ($)
         <input
           id="price"
           type="number"
           min="0"
           value={price}
           onChange={(event) => setPrice(Number(event.target.value) || 0)}
-          className="ml-2 border rounded px-2 py-1 max-w-full box-border"
+          className="mt-1 w-full border rounded px-3 py-2 min-h-11 max-w-full box-border"
         />
       </label>
       <label className="block my-3">
-        Quoted price is{' '}
+        Quoted price is
         <select
           id="basis"
           value={basis}
           onChange={(event) => setBasis(event.target.value as GstBasis)}
-          className="ml-2 border rounded px-2 py-1 max-w-full box-border"
+          className="mt-1 w-full border rounded px-3 py-2 min-h-11 max-w-full box-border"
         >
           <option value="before">before GST</option>
           <option value="including">including GST</option>
         </select>
       </label>
       <label className="block my-3">
-        Eligible first-time buyer?{' '}
+        Eligible first-time buyer?
         <select
           id="elig"
           value={eligible}
           onChange={(event) => setEligible(event.target.value as GstEligibility)}
-          className="ml-2 border rounded px-2 py-1 max-w-full box-border"
+          className="mt-1 w-full border rounded px-3 py-2 min-h-11 max-w-full box-border"
         >
           <option value="yes">Yes</option>
           <option value="no">No</option>
@@ -66,12 +66,12 @@ export default function GstRebateCalculator() {
         </select>
       </label>
       <label className="block my-3">
-        Builder credits rebate at closing?{' '}
+        Builder credits rebate at closing?
         <select
           id="credit"
           value={credit}
           onChange={(event) => setCredit(event.target.value as GstCredit)}
-          className="ml-2 border rounded px-2 py-1 max-w-full box-border"
+          className="mt-1 w-full border rounded px-3 py-2 min-h-11 max-w-full box-border"
         >
           <option value="yes">Yes</option>
           <option value="no">No — I claim it</option>

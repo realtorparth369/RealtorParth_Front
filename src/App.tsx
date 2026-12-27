@@ -188,7 +188,7 @@ function AppContent() {
   const isReviewPage = location.pathname === '/review' || location.pathname === '/review/';
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className={`flex flex-col min-h-screen ${!isAdminPage && !packRoute && !isReviewPage ? 'has-site-chrome' : ''}`}>
 
       {/* ================= HEADER ================= */}
       {!isAdminPage && !packRoute && !isReviewPage && <Header />}

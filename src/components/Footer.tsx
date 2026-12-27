@@ -144,12 +144,12 @@ export default function Footer() {
 
         {/* Copyright & Admin Link */}
         <div className="border-t border-charcoal pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/60">
-          <p>
+          <p className="text-center md:text-left">
             &copy; {currentYear} {PERSON_NAME}, {PERSON_TITLE}. {BROKERAGE_NAME} All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <a href="https://www.paramsolutions.ca" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Developed and Designed by Param Solutions</a>
-            <Link to="/admin" className="text-white/40 hover:text-white transition-colors text-xs">Admin</Link>
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
+            <a href="https://www.paramsolutions.ca" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors min-h-11 inline-flex items-center">Developed and Designed by Param Solutions</a>
+            <Link to="/admin" className="text-white/40 hover:text-white transition-colors text-xs min-h-11 inline-flex items-center">Admin</Link>
           </div>
         </div>
 

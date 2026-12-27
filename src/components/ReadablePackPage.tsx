@@ -37,6 +37,16 @@ export default function ReadablePackPage({ path, children }: ReadablePackPagePro
           .readable-pack th, .readable-pack td { border:1px solid #A98A56; padding:.5rem; text-align:left; }
           .readable-pack .cta { border:2px solid #A98A56; padding:1rem; margin:2rem 0; }
           .readable-pack input, .readable-pack select { max-width:100%; box-sizing:border-box; }
+          @media (max-width:760px) {
+            .readable-pack header { padding:1rem 1rem .85rem; }
+            .readable-pack .pack-brand { margin-bottom:.75rem; min-height:44px; }
+            .readable-pack .pack-brand span { font-size:.78rem; letter-spacing:.03em; line-height:1.25; white-space:nowrap; }
+            .readable-pack header nav, .readable-pack footer p { gap:.45rem .55rem; }
+            .readable-pack header nav a, .readable-pack footer a { display:inline-flex; align-items:center; min-height:44px; padding:.35rem .2rem; white-space:nowrap; }
+            .readable-pack main p a, .readable-pack main li a, .readable-pack .cta a { white-space:nowrap; }
+            .readable-pack input, .readable-pack select { display:block; width:100%; min-height:44px; margin-top:.35rem; }
+            .readable-pack h1 { font-size:1.7rem; }
+          }
         `}</style>
         <div
           dangerouslySetInnerHTML={{

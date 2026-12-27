@@ -41,7 +41,7 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
         ]}
       />
       <main className="pt-36 pb-20 px-4">
-        <article className="max-w-3xl mx-auto">
+        <article className="max-w-3xl mx-auto min-w-0">
           <p className="text-bronze font-semibold tracking-wide uppercase text-sm mb-3">{page.eyebrow}</p>
           <h1 className="text-4xl font-bold text-charcoal-dark mb-4">{page.h1}</h1>
           <p className="text-lg text-gray-700 mb-4">{page.intro}</p>
@@ -92,7 +92,7 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
             <ul className="space-y-2">
               {AIRDRIE_NEIGHBOURHOOD_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-bronze font-semibold hover:underline">
+                  <Link to={link.to} className="text-bronze font-semibold hover:underline inline-flex items-center min-h-11 max-w-full">
                     {link.label}
                   </Link>
                 </li>
@@ -105,13 +105,13 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
             <ul className="space-y-2">
               {others.map((other) => (
                 <li key={other.slug}>
-                  <Link to={other.path} className="text-bronze font-semibold hover:underline">
+                  <Link to={other.path} className="text-bronze font-semibold hover:underline inline-flex items-center min-h-11 max-w-full">
                     {other.name} neighbourhood guide
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/communities" className="text-bronze font-semibold hover:underline">
+                <Link to="/communities" className="text-bronze font-semibold hover:underline inline-flex items-center min-h-11 max-w-full">
                   All Airdrie community guides
                 </Link>
               </li>
@@ -135,22 +135,22 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
               General information only. This is not legal, tax, mortgage, or insurance advice. Confirm current
               listing details, school boundaries, and commute times before you rely on them.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="px-5 py-2.5 rounded-full bg-bronze text-white font-semibold hover:bg-bronze-dark"
+                className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full bg-bronze text-white font-semibold hover:bg-bronze-dark"
               >
                 Contact Parth
               </Link>
               <Link
                 to="/gst-on-new-homes-alberta"
-                className="px-5 py-2.5 rounded-full border border-charcoal-dark text-charcoal-dark font-semibold hover:bg-charcoal-dark hover:text-white"
+                className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full border border-charcoal-dark text-charcoal-dark font-semibold hover:bg-charcoal-dark hover:text-white"
               >
                 GST calculator
               </Link>
               <Link
                 to="/valuation"
-                className="px-5 py-2.5 rounded-full border border-charcoal-dark text-charcoal-dark font-semibold hover:bg-charcoal-dark hover:text-white"
+                className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full border border-charcoal-dark text-charcoal-dark font-semibold hover:bg-charcoal-dark hover:text-white"
               >
                 Home valuation
               </Link>

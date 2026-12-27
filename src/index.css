@@ -329,3 +329,25 @@ main.flex-1 {
   width: 100%;
   box-sizing: border-box;
 }
+
+@media (max-width: 760px) {
+  .has-site-chrome .chat-fab {
+    display: none;
+  }
+
+  .has-site-chrome #mobilemenu {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .has-site-chrome footer a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .has-site-chrome main li a,
+  .has-site-chrome main p a {
+    white-space: nowrap;
+  }
+}
