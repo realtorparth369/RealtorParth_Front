@@ -23,6 +23,11 @@ export default function Sitemap() {
                 { label: 'All Listings', path: '/listings' },
                 { label: 'Home Valuation', path: '/valuation' },
                 { label: 'Community Match Quiz', path: '/resources/community-quiz' },
+                { label: "Cooper's Crossing neighbourhood guide", path: '/communities/coopers-crossing' },
+                { label: 'Bayside neighbourhood guide', path: '/communities/bayside' },
+                { label: 'Windsong neighbourhood guide', path: '/communities/windsong' },
+                { label: "King's Heights neighbourhood guide", path: '/communities/kings-heights' },
+                { label: 'Reunion neighbourhood guide', path: '/communities/reunion' },
             ]
         },
         {

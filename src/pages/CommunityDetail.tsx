@@ -9,6 +9,8 @@ import {
   isPlaceholderCommunity,
   publicCommunitySlug,
 } from "../constants/site";
+import { getAirdrieNeighbourhood } from "../data/airdrieNeighbourhoods";
+import AirdrieNeighbourhoodPage from "./AirdrieNeighbourhoodPage";
 
 /* ================= TYPES ================= */
 
@@ -45,11 +47,12 @@ const API_URL = 'https://realtorparth.ca';
 
 export default function CommunityDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const dedicated = getAirdrieNeighbourhood(slug);
   const [data, setData] = useState<Community | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!slug) return;
+    if (!slug || dedicated) return;
 
     const fetchCommunity = async () => {
       setLoading(true);
@@ -92,7 +95,12 @@ export default function CommunityDetail() {
     };
 
     fetchCommunity();
-  }, [slug]);
+  }, [slug, dedicated]);
+
+
+  if (dedicated) {
+    return <AirdrieNeighbourhoodPage slug={dedicated.slug} />;
+  }
 
   if (loading) {
     return (

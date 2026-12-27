@@ -205,6 +205,17 @@ check('sitemap.xml keeps 17+ clean URLs', locs.length >= 17, `count=${locs.lengt
 check('sitemap lastmod is 2026-12-26', lastmods.every((value) => value === '2026-12-26'), lastmods.join(', '));
 check('sitemap has airdrie-realtor and calgary-realtor', sitemap.includes('https://realtorparth.ca/airdrie-realtor') && sitemap.includes('https://realtorparth.ca/calgary-realtor'), locs.join(', '));
 check('sitemap has dated blog posts', sitemap.includes('/blog/gst-new-homes-alberta-notes') && sitemap.includes('/blog/first-time-buying-airdrie-calgary') && sitemap.includes('/blog/freehold-condo-townhomes-calgary-airdrie'), locs.join(', '));
+check(
+  'sitemap has five Airdrie neighbourhood guides',
+  [
+    'https://realtorparth.ca/communities/coopers-crossing',
+    'https://realtorparth.ca/communities/bayside',
+    'https://realtorparth.ca/communities/windsong',
+    'https://realtorparth.ca/communities/kings-heights',
+    'https://realtorparth.ca/communities/reunion',
+  ].every((loc) => sitemap.includes(loc)),
+  locs.join(', ')
+);
 check('sitemap has no /sitemap or /favorites', !sitemap.includes('/sitemap</loc>') && !sitemap.includes('/favorites'), locs.join(', '));
 
 const htmlFiles = distFiles.filter((file) => file.endsWith('.html'));
@@ -332,6 +343,58 @@ for (const route of ['/blog/gst-new-homes-alberta-notes', '/blog/first-time-buyi
 }
 
 const listingsHtml = read('dist/listings/index.html');
+const listingsTitle = titles(listingsHtml)[0] || '';
+const listingsDesc = metas(listingsHtml, 'description');
+check(
+  '/listings title and description are evergreen Airdrie and Calgary office listings',
+  listingsTitle === 'Airdrie &amp; Calgary Homes for Sale &amp; Office Listings | Parth Brahmbhatt' &&
+    listingsDesc.includes('Airdrie and Calgary MLS') &&
+    !listingsHtml.includes('Under $500K') &&
+    !listingsHtml.includes('under $500,000') &&
+    !listingsHtml.includes('Under $500,000'),
+  `title=${listingsTitle}`
+);
+
+const neighbourhoodRoutes = [
+  '/communities/coopers-crossing',
+  '/communities/bayside',
+  '/communities/windsong',
+  '/communities/kings-heights',
+  '/communities/reunion',
+];
+const airdrieRealtorHtml = read('dist/airdrie-realtor/index.html');
+for (const route of neighbourhoodRoutes) {
+  const html = read(`dist${route}/index.html`);
+  const title = titles(html)[0] || '';
+  const desc = metas(html, 'description');
+  const canon = canonical(html);
+  const others = neighbourhoodRoutes.filter((other) => other !== route);
+  check(
+    `${route} neighbourhood guide SEO, schema, RECA, and internal links`,
+    Boolean(title) &&
+      Boolean(desc) &&
+      canon === `https://realtorparth.ca${route}` &&
+      html.includes('FAQPage') &&
+      html.includes('BreadcrumbList') &&
+      html.includes('RealEstateAgent') &&
+      html.includes('Parth Brahmbhatt, REALTOR®') &&
+      html.includes('Diamond Realty') &&
+      html.includes('(403) 439-1555') &&
+      html.includes('/listings') &&
+      html.includes('/valuation') &&
+      html.includes('/airdrie-realtor') &&
+      html.includes('/blog') &&
+      others.every((other) => html.includes(other)) &&
+      !/#1|top producer|\bbest\b/i.test(html),
+    `title=${title} canon=${canon}`
+  );
+  check(
+    `/airdrie-realtor links to ${route}`,
+    airdrieRealtorHtml.includes(route),
+    airdrieRealtorHtml.includes(route) ? 'linked' : 'missing link'
+  );
+  check(`llms.txt lists ${route}`, llms.includes(`https://realtorparth.ca${route}`), route);
+}
 const listingsInSitemap = sitemap.includes('https://realtorparth.ca/listings</loc>');
 const listingsDated = /Listed <time datetime="\d{4}-\d{2}-\d{2}">/.test(listingsHtml) || /Updated <time datetime="\d{4}-\d{2}-\d{2}">/.test(listingsHtml);
 check(
