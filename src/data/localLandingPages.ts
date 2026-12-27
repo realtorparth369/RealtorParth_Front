@@ -69,7 +69,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
           'Confirm financing and monthly carrying costs before touring seriously',
           'Compare Airdrie communities such as Cooper’s Crossing, Bayside, Windsong, King’s Heights, Reunion, Cobblestone Creek, Lanark Landing, Chinook Gate, and Wildflower using the neighbourhood guides on this site',
           'Review listing details against current CREB® MLS® data',
-          'Keep inspection, financing, and insurance conditions clear in writing',
+          'Keep inspection, financing, and insurance conditions clear, checked and verified',
         ],
       },
       {
@@ -180,7 +180,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
         heading: 'Buying in Calgary',
         paragraphs: [
           'A Calgary purchase usually starts with financing, a neighbourhood short list, and a review of current CREB® MLS® listings. Condo purchases add document review, including the condominium plan, bylaws, insurance, and reserve fund information. Detached and attached homes still need a condition review and a professional inspection.',
-          'On a new build, confirm whether the quoted price is before GST or including GST, and confirm possession timing in writing. The GST guide on this site walks through the 5% GST and the first-time buyer rebate rules that applied as of December 2026. Program rules change, so confirm your situation before you sign.',
+          'On a new build, confirm whether the quoted price is before GST or including GST, and confirm possession timing, checked and verified. The GST guide on this site walks through the 5% GST and the first-time buyer rebate rules that applied as of December 2026. Program rules change, so confirm your situation before you sign.',
         ],
         bullets: [
           'Match quadrant and commute to the household’s weekly routine',

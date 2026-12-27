@@ -500,7 +500,7 @@ export default function ListingDetail() {
                 <section className="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-100">
                   <div className="flex items-start gap-4">
                     <div className="p-3 bg-green-100 text-green-700 rounded-lg"><Check className="w-8 h-8" /></div>
-                    <div><h3 className="text-xl font-bold text-green-900 mb-2">Notes from Parth Brahmbhatt, REALTOR®</h3><p className="text-green-800 leading-relaxed">This listing was flagged for a closer look. Confirm price, GST basis, fees, condition, and availability in writing before you rely on any summary. Diamond Realty & Associates Ltd.</p></div>
+                    <div><h3 className="text-xl font-bold text-green-900 mb-2">Notes from Parth Brahmbhatt, REALTOR®</h3><p className="text-green-800 leading-relaxed">This listing was flagged for a closer look. Confirm price, GST basis, fees, condition, and availability, checked and verified before you rely on any summary. Diamond Realty & Associates Ltd.</p></div>
                   </div>
                 </section>
               )}

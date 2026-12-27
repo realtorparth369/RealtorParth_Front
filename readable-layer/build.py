@@ -110,7 +110,7 @@ add("/","Airdrie & Calgary Realtor for First-Time Buyers | Parth Brahmbhatt",
 "REALTOR® for first-time home buyers in Airdrie & Calgary",
 """The Real Estate Realist — Clarity. Confidence. No Bad Decisions.
 
-I am Parth Brahmbhatt, a REALTOR® with Diamond Realty & Associates Ltd. and a **first-time buyer realtor in Airdrie** also serving Calgary. I show my work on every home: the GST basis stated with both numbers, freehold vs condo fee confirmed, the community's age and phase checked, and the builder's claims in writing.
+I am Parth Brahmbhatt, a REALTOR® with Diamond Realty & Associates Ltd. and a **first-time buyer realtor in Airdrie** also serving Calgary. I show my work on every home: the GST basis stated with both numbers, freehold vs condo fee confirmed, the community's age and phase checked, and the builder's claims checked.
 
 Start with the [first-time home buyer Calgary guide](/first-time-home-buyer-calgary), the [first-time home buyer Airdrie guide](/first-time-home-buyer-airdrie), the [GST on new homes in Alberta guide](/gst-on-new-homes-alberta), or [freehold vs condo townhome](/freehold-vs-condo-townhome-calgary). Read [about me](/about), the [FAQs](/faq), browse [listings](/listings), or [contact me](/contact).""",
 schema_extra=AGENT)
@@ -137,7 +137,7 @@ guide_specs=[
 "Freehold or condo townhome in Calgary? Parth Brahmbhatt explains how to tell, what condo fees really cost, and the catches on both sides. No surprises.",
 "Freehold or Condo Townhouse? How to Tell — and What It Costs You"),
 ("/buying-a-new-build-in-calgary","PAGE 5 —","## SECTION 6","Buying a New-Build Home in Calgary: Deposits, GST, Possession & Warranty",
-"Buying new in Calgary or Airdrie? Parth Brahmbhatt walks through deposits, GST basis, possession dates, warranty, and builder registration — in writing.",
+"Buying new in Calgary or Airdrie? Parth Brahmbhatt walks through deposits, GST basis, possession dates, warranty, and builder registration —, checked and verified.",
 "Buying New in Calgary Without the Surprises"),
 ]
 for path,start,end,title,meta,h1 in guide_specs:
@@ -177,7 +177,7 @@ for p in pages:
 
 val_md=blockquote(part2,"### 6A.",["Add FAQ block"])
 val_faqs=[("What is my home worth in Calgary or Airdrie?","It depends on recent comparable sales on your street and in your community, your home's condition and renovations, and current supply. In November 2026, benchmark prices were $559,500 in Calgary and $492,900 in Airdrie (CREB®), but your home is not a benchmark. I provide a free comparative market analysis with the comparable sales shown."),
-("How much commission does a realtor charge in Alberta, and who pays it?","There is no set rate in Alberta; commission is negotiable and agreed in writing, as RECA confirms. A common structure is 7% on the first $100,000 plus 3% on the balance, plus 5% GST on the commission, typically paid by the seller from proceeds at closing and shared between brokerages. On a $500,000 sale that is $19,950 including GST."),
+("How much commission does a realtor charge in Alberta, and who pays it?","There is no set rate in Alberta; commission is negotiable and agreed in a signed contract, as RECA confirms. A common structure is 7% on the first $100,000 plus 3% on the balance, plus 5% GST on the commission, typically paid by the seller from proceeds at closing and shared between brokerages. On a $500,000 sale that is $19,950 including GST."),
 ("Is a free home evaluation really free?","Yes. I will show you the comparable sales and the supported price range with no obligation to list. If selling does not make sense for you right now, I will say so and show you why.")]
 add("/valuation","What Is My Home Worth in Calgary or Airdrie? Free Home Evaluation",
 "What is your home worth in Calgary or Airdrie? Parth Brahmbhatt shows the comparable sales and the commission math plainly. Free evaluation, no pressure.",
@@ -200,7 +200,7 @@ add("/contact","Contact Parth Brahmbhatt | Airdrie & Calgary REALTOR®",
 
 Before your first builder showhome visit, call me — registering alone first can cost you representation. Read the [FAQs](/faq) or the [first-time home buyer Airdrie guide](/first-time-home-buyer-airdrie) first if you like.""")
 add("/resources/guides","First-Time Home Buyer Guides | Calgary & Airdrie",
-"Free buyer guides from Parth Brahmbhatt: GST on new construction, freehold vs condo fees, community phase checks, and builder claims in writing.",
+"Free buyer guides from Parth Brahmbhatt: GST on new construction, freehold vs condo fees, community phase checks, and builder claims checked.",
 "First-Time Home Buyer Guides",
 """- [First-time home buyer Calgary](/first-time-home-buyer-calgary)
 - [First-time home buyer Airdrie](/first-time-home-buyer-airdrie)

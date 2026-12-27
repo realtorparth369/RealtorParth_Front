@@ -72,7 +72,7 @@ Use one primary URL per query cluster. Do not split authority across competing p
 - [Airdrie and Calgary housing market forecast 2027](https://realtorparth.ca/airdrie-calgary-housing-market-forecast-2027): Dated CREB®, AREA, and CMHC figures heading into 2027.
 - [GST on new homes in Alberta](https://realtorparth.ca/gst-on-new-homes-alberta): Is GST included in a new home price? 5% GST, CRA first-time buyer rebate rules checked December 2026, calculator.
 - [Freehold vs condo townhome](https://realtorparth.ca/freehold-vs-condo-townhome-calgary): No-condo-fee townhomes, monthly cost, insurance, and maintenance tradeoffs.
-- [Buying a new build in Calgary](https://realtorparth.ca/buying-a-new-build-in-calgary): Deposit structure, quick possession, GST basis, lot specs, and timelines in writing.
+- [Buying a new build in Calgary](https://realtorparth.ca/buying-a-new-build-in-calgary): Deposit structure, quick possession, GST basis, lot specs, and timelines, checked and verified.
 - [Calculators](https://realtorparth.ca/resources/calculators): GST calculator and buyer-cost planning tools.
 - [Review](https://realtorparth.ca/review): Review page.
 

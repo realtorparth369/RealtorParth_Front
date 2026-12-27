@@ -35,7 +35,7 @@ export const LOCAL_LANDING_PAGES = {
           'Confirm financing and monthly carrying costs before touring seriously',
           'Compare Airdrie communities such as Cooper’s Crossing, Bayside, Windsong, King’s Heights, Reunion, Cobblestone Creek, Lanark Landing, Chinook Gate, and Wildflower using the neighbourhood guides on this site',
           'Review listing details against current CREB® MLS® data',
-          'Keep inspection, financing, and insurance conditions clear in writing',
+          'Keep inspection, financing, and insurance conditions clear, checked and verified',
         ],
       },
       {
@@ -146,7 +146,7 @@ export const LOCAL_LANDING_PAGES = {
         heading: 'Buying in Calgary',
         paragraphs: [
           'A Calgary purchase usually starts with financing, a neighbourhood short list, and a review of current CREB® MLS® listings. Condo purchases add document review, including the condominium plan, bylaws, insurance, and reserve fund information. Detached and attached homes still need a condition review and a professional inspection.',
-          'On a new build, confirm whether the quoted price is before GST or including GST, and confirm possession timing in writing. The GST guide on this site walks through the 5% GST and the first-time buyer rebate rules that applied as of December 2026. Program rules change, so confirm your situation before you sign.',
+          'On a new build, confirm whether the quoted price is before GST or including GST, and confirm possession timing, checked and verified. The GST guide on this site walks through the 5% GST and the first-time buyer rebate rules that applied as of December 2026. Program rules change, so confirm your situation before you sign.',
         ],
         bullets: [
           'Match quadrant and commute to the household’s weekly routine',
@@ -320,15 +320,16 @@ export function renderLocalLandingHtml(page, { site, agent, breadcrumb }) {
 <meta name="twitter:title" content="${escapeHtml(page.title)}">
 <meta name="twitter:description" content="${escapeHtml(page.description)}">
 <meta name="twitter:image" content="${site}/og-image.webp">
-<link rel="icon" href="/logo_blck.jpeg">
+<link rel="icon" href="/realtor-parth-logo-gold.svg">
 <style>body{font-family:Inter,system-ui,sans-serif;background:rgb(250,247,239);color:rgb(17,24,39);line-height:1.65;margin:0}
 header,footer{background:rgb(17,24,39);color:rgb(250,247,239);padding:1rem}header a,footer a{color:rgb(250,247,239);margin-right:1rem}
+.pack-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-bottom:.6rem}.pack-brand img{height:42px;width:auto}.pack-brand span{color:rgb(250,247,239);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
 a{color:rgb(122,95,46)}.cta{border:2px solid rgb(169,138,86);padding:1rem;margin:2rem 0}</style>
 ${schemaHtml}
 </head>
 <body>
-<header><strong>Parth Brahmbhatt — The Real Estate Realist</strong>
+<header><a class="pack-brand" href="/"><img src="/realtor-parth-logo-gold.svg" alt="RP logo" width="42" height="50"><span>Realtor Parth · The Real Estate Realist</span></a>
 <nav>
 <a href="/">Home</a><a href="/about">About</a><a href="/airdrie-realtor">Airdrie realtor</a>
 <a href="/calgary-realtor">Calgary realtor</a><a href="/listings">Listings</a>

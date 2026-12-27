@@ -7,17 +7,17 @@ export default {
       colors: {
         charcoal: {
           DEFAULT: '#334155',
-          dark: '#0f172a',
+          dark: '#111827',
           light: '#475569',
         },
         bronze: {
-          DEFAULT: '#B8860B',
-          light: '#DAA520',
-          dark: '#996515',
+          DEFAULT: '#A98A56',
+          light: '#C9AB72',
+          dark: '#8A7044',
         },
         cream: {
-          DEFAULT: '#FAF7F2',
-          dark: '#F5F0E8',
+          DEFAULT: '#FAF7EF',
+          dark: '#F3EEE3',
         },
         glass: {
           white: '#F9FAFB',

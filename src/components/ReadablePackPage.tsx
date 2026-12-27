@@ -21,9 +21,13 @@ export default function ReadablePackPage({ path, children }: ReadablePackPagePro
       <div className="readable-pack bg-[#FAF7EF] text-[#111827] min-w-0 max-w-full">
         <style>{`
           .readable-pack { max-width:100%; overflow-x:hidden; }
-          .readable-pack header, .readable-pack footer { background:#111827; color:#FAF7EF; padding:1rem; }
-          .readable-pack header nav, .readable-pack footer p { display:flex; flex-wrap:wrap; gap:.4rem .8rem; }
+          .readable-pack header, .readable-pack footer { background:#111827; color:#FAF7EF; padding:1.1rem 1rem; }
+          .readable-pack header nav, .readable-pack footer p { display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; }
           .readable-pack header a, .readable-pack footer a { color:#FAF7EF; margin-right:0; }
+          .readable-pack header a:hover, .readable-pack footer a:hover { color:#C9AB72; }
+          .readable-pack .pack-brand { display:flex; align-items:center; gap:.7rem; text-decoration:none; margin-bottom:.6rem; }
+          .readable-pack .pack-brand img { height:42px; width:auto; }
+          .readable-pack .pack-brand span { color:#FAF7EF; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
           .readable-pack main { max-width:820px; margin:0 auto; padding:2rem 1rem; box-sizing:border-box; }
           .readable-pack h1 { font-family:Manrope,sans-serif; line-height:1.2; font-size:2rem; font-weight:700; margin-bottom:1rem; }
           .readable-pack h2 { font-size:1.35rem; font-weight:700; margin:1.5rem 0 0.75rem; }
