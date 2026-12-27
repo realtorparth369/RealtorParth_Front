@@ -84,7 +84,7 @@ export default function Blog() {
         ) : blogs.length === 0 ? (
           <div className="text-center py-12 glass-card rounded-lg">
             <p className="text-charcoal">
-              No articles published yet. Check back soon!
+              The dated notes above are the current articles on this site. More posts will appear here when they are published.
             </p>
           </div>
         ) : (
@@ -148,6 +148,18 @@ export default function Blog() {
                     <div className="mb-4 text-xs font-semibold text-bronze uppercase tracking-wider">
                       {blog.schema_question}
                     </div>
+                  )}
+
+                  {blog.created_at && (
+                    <p className="text-xs text-charcoal-light mb-3">
+                      <time dateTime={blog.created_at}>
+                        {new Date(blog.created_at).toLocaleDateString('en-CA', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        })}
+                      </time>
+                    </p>
                   )}
 
                   <p className="text-charcoal text-sm leading-relaxed line-clamp-3 mb-6">

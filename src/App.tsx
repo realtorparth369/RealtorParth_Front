@@ -475,6 +475,33 @@ function AppContent() {
           />
 
           <Route
+            path="/blog/gst-new-homes-alberta-notes"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/blog/gst-new-homes-alberta-notes" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/blog/first-time-buying-airdrie-calgary"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/blog/first-time-buying-airdrie-calgary" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/blog/freehold-condo-townhomes-calgary-airdrie"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/blog/freehold-condo-townhomes-calgary-airdrie" />
+              </Suspense>
+            }
+          />
+
+          <Route
             path="/blog/:slug"
             element={
               <Suspense fallback={<LoadingPage />}>

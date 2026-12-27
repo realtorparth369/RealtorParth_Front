@@ -13,6 +13,9 @@ import airdrieHtml from '../../readable-layer/html/first-time-home-buyer-airdrie
 import gstHtml from '../../readable-layer/html/gst-on-new-homes-alberta/index.html?raw';
 import freeholdHtml from '../../readable-layer/html/freehold-vs-condo-townhome-calgary/index.html?raw';
 import newBuildHtml from '../../readable-layer/html/buying-a-new-build-in-calgary/index.html?raw';
+import gstBlogHtml from '../../readable-layer/html/blog/gst-new-homes-alberta-notes/index.html?raw';
+import firstTimeBlogHtml from '../../readable-layer/html/blog/first-time-buying-airdrie-calgary/index.html?raw';
+import freeholdBlogHtml from '../../readable-layer/html/blog/freehold-condo-townhomes-calgary-airdrie/index.html?raw';
 
 export const PACK_PATHS = [
   '/',
@@ -30,6 +33,9 @@ export const PACK_PATHS = [
   '/gst-on-new-homes-alberta',
   '/freehold-vs-condo-townhome-calgary',
   '/buying-a-new-build-in-calgary',
+  '/blog/gst-new-homes-alberta-notes',
+  '/blog/first-time-buying-airdrie-calgary',
+  '/blog/freehold-condo-townhomes-calgary-airdrie',
 ] as const;
 
 export type PackPath = (typeof PACK_PATHS)[number];
@@ -50,6 +56,9 @@ export const PACK_HTML: Record<PackPath, string> = {
   '/gst-on-new-homes-alberta': gstHtml,
   '/freehold-vs-condo-townhome-calgary': freeholdHtml,
   '/buying-a-new-build-in-calgary': newBuildHtml,
+  '/blog/gst-new-homes-alberta-notes': gstBlogHtml,
+  '/blog/first-time-buying-airdrie-calgary': firstTimeBlogHtml,
+  '/blog/freehold-condo-townhomes-calgary-airdrie': freeholdBlogHtml,
 };
 
 export function isPackPath(pathname: string): pathname is PackPath {
