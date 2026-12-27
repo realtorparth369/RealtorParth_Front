@@ -111,11 +111,16 @@ function extraPage({ title, description, canonical, h1, body, schemas = [], robo
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${SITE}/og-image.webp">
-<link rel="icon" href="/logo_blck.jpeg">
+<link rel="icon" href="/realtor-parth-logo-gold.svg">
+<style>body{font-family:Inter,system-ui,sans-serif;background:#FAF7EF;color:#111827;line-height:1.65;margin:0}
+header,footer{background:#111827;color:#FAF7EF;padding:1rem}header a,footer a{color:#FAF7EF;margin-right:1rem}
+.pack-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-bottom:.6rem}.pack-brand img{height:42px;width:auto}.pack-brand span{color:#FAF7EF;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
+a{color:#7a5f2e}</style>
 ${schemaHtml}
 </head>
 <body>
-<header><strong>Parth Brahmbhatt — The Real Estate Realist</strong>
+<header><a class="pack-brand" href="/"><img src="/realtor-parth-logo-gold.svg" alt="RP logo" width="42" height="50"><span>Realtor Parth · The Real Estate Realist</span></a>
 <nav>
 <a href="/">Home</a><a href="/about">About</a><a href="/airdrie-realtor">Airdrie realtor</a>
 <a href="/calgary-realtor">Calgary realtor</a><a href="/faq">FAQ</a><a href="/listings">Listings</a>
@@ -450,7 +455,7 @@ async function prerenderExtras(assetTags) {
         h1: address,
         body: `<p>${escapeHtml(city)}${city ? ', ' : ''}Alberta · ${escapeHtml(price)}</p>
 <p>${escapeHtml(stripHtml(listing.PublicRemarks) || 'Contact Parth Brahmbhatt for current details on this listing.')}</p>
-<p>Confirm GST basis, condo fees, and availability in writing. <a href="/listings">Back to listings</a> · <a href="/contact">Contact Parth</a></p>`,
+<p>Confirm GST basis, condo fees, and availability, checked and verified. <a href="/listings">Back to listings</a> · <a href="/contact">Contact Parth</a></p>`,
         schemas: [
           AGENT,
           breadcrumb([

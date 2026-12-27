@@ -100,9 +100,9 @@ export function parsePackHtml(html: string): ParsedPackPage {
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)].map(
     (match) => JSON.parse(match[1]) as Record<string, unknown>
   );
-  const headerHtml = html.match(/<header>[\s\S]*?<\/header>/i)?.[0] ?? '';
-  let mainHtml = html.match(/<main>[\s\S]*?<\/main>/i)?.[0] ?? '';
-  const footerHtml = html.match(/<footer>[\s\S]*?<\/footer>/i)?.[0] ?? '';
+  const headerHtml = html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] ?? '';
+  let mainHtml = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? '';
+  const footerHtml = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
 
   mainHtml = mainHtml
     .replace(/<section class="calc">[\s\S]*?<\/section>/i, '')

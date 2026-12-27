@@ -42,38 +42,36 @@ export default function Header() {
   const isResourceActive = () => ['/blog', '/resources/calculators', '/resources/guides'].some(p => location.pathname.startsWith(p));
 
   const linkClass = (path: string) => `px-4 py-2 rounded-full font-medium transition-all text-sm whitespace-nowrap ${isActive(path)
-    ? 'bg-charcoal-dark text-white shadow-md'
-    : 'text-charcoal-dark hover:text-bronze'
+    ? 'bg-[#A98A56] text-[#111827] shadow-md'
+    : 'text-[#FAF7EF] hover:text-[#C9AB72]'
     }`;
 
   const mobileLinkClass = (path: string) => `w-full text-center px-4 py-3 rounded-xl font-medium text-sm transition-colors ${isActive(path)
-    ? 'bg-charcoal-dark text-white'
-    : 'text-charcoal-dark hover:bg-black/5 hover:text-bronze'
+    ? 'bg-[#A98A56] text-[#111827]'
+    : 'text-[#111827] hover:bg-black/5 hover:text-[#A98A56]'
     }`;
 
   return (
     <>
-      <header className={`fixed left-1/2 -translate-x-1/2 w-[95%] max-w-[1100px] z-50 transition-all duration-300 ${hidden ? '-top-24' : 'top-6'}`}>
-        <nav className="bg-white/95 backdrop-blur-xl border border-white/40 shadow-2xl rounded-full px-6 py-3 flex items-center justify-between gap-4">
+      <header className={`fixed left-1/2 -translate-x-1/2 w-[95%] max-w-[1100px] z-50 transition-all duration-300 ${hidden ? '-top-24' : 'top-4'}`}>
+        <nav className="bg-[#111827]/95 backdrop-blur-xl border border-[#A98A56]/40 shadow-2xl rounded-full px-6 py-3 flex items-center justify-between gap-4">
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            {/* <img
-              src="/logo_black.png"
-              alt="RP Logo"
-              className="h-10 w-auto object-contain"
-              loading='lazy'
-            /> */}
             <img
-              src="/logo_black.png"
+              src="/realtor-parth-logo-gold.svg"
               alt="RP Logo"
-              width="120"
-              height="40"
+              width="42"
+              height="50"
               decoding="async"
-              // @ts-expect-error The Calendly widget accepts CSS custom properties.
+              // @ts-expect-error fetchpriority is valid on img
               fetchpriority="high"
               className="h-10 w-auto object-contain"
             />
+            <span className="hidden sm:block leading-tight">
+              <span className="block text-[#FAF7EF] text-sm font-bold tracking-wide uppercase">Realtor Parth</span>
+              <span className="block text-[#A98A56] text-[10px] tracking-[0.22em] uppercase">The Real Estate Realist</span>
+            </span>
           </Link>
 
           {/* Desktop Nav */}
@@ -88,7 +86,7 @@ export default function Header() {
               onMouseEnter={() => setResourcesOpen(true)}
               onMouseLeave={() => setResourcesOpen(false)}
             >
-              <button name='resources' className={`flex items-center gap-1 px-4 py-2 rounded-full font-medium transition-all text-sm ${isResourceActive() ? 'bg-charcoal-dark text-white shadow-md' : 'text-charcoal-dark hover:text-bronze'}`}>
+              <button name='resources' className={`flex items-center gap-1 px-4 py-2 rounded-full font-medium transition-all text-sm ${isResourceActive() ? 'bg-[#A98A56] text-[#111827] shadow-md' : 'text-[#FAF7EF] hover:text-[#C9AB72]'}`}>
                 Resources <ChevronDown className="w-4 h-4" />
               </button>
 
@@ -131,9 +129,9 @@ export default function Header() {
               id='mobilemenu'
               aria-label='mobilemenu'
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 hover:bg-black/5 rounded-full transition-colors"
+              className="lg:hidden p-2 hover:bg-white/10 rounded-full transition-colors"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-charcoal-dark" /> : <Menu className="w-6 h-6 text-charcoal-dark" />}
+              {mobileMenuOpen ? <X className="w-6 h-6 text-[#FAF7EF]" /> : <Menu className="w-6 h-6 text-[#FAF7EF]" />}
             </button>
           </div>
         </nav>

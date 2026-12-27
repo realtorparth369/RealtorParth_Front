@@ -92,15 +92,16 @@ export function renderAirdrieNeighbourhoodHtml(page, { site, agent, breadcrumb }
 <meta name="twitter:title" content="${escapeHtml(page.title)}">
 <meta name="twitter:description" content="${escapeHtml(page.description)}">
 <meta name="twitter:image" content="${site}/og-image.webp">
-<link rel="icon" href="/logo_blck.jpeg">
+<link rel="icon" href="/realtor-parth-logo-gold.svg">
 <style>html,body{max-width:100%;overflow-x:hidden}body{font-family:Inter,system-ui,sans-serif;background:rgb(250,247,239);color:rgb(17,24,39);line-height:1.65;margin:0}
 header,footer{background:rgb(17,24,39);color:rgb(250,247,239);padding:1rem}header nav,footer p{display:flex;flex-wrap:wrap;gap:.4rem .8rem}header a,footer a{color:rgb(250,247,239);margin-right:0}
+.pack-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-bottom:.6rem}.pack-brand img{height:42px;width:auto}.pack-brand span{color:rgb(250,247,239);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
 a{color:rgb(122,95,46)}.cta{border:2px solid rgb(169,138,86);padding:1rem;margin:2rem 0}</style>
 ${schemaHtml}
 </head>
 <body>
-<header><strong>Parth Brahmbhatt — The Real Estate Realist</strong>
+<header><a class="pack-brand" href="/"><img src="/realtor-parth-logo-gold.svg" alt="RP logo" width="42" height="50"><span>Realtor Parth · The Real Estate Realist</span></a>
 <nav>
 <a href="/">Home</a><a href="/about">About</a><a href="/airdrie-realtor">Airdrie realtor</a>
 <a href="/calgary-realtor">Calgary realtor</a><a href="/listings">Listings</a>

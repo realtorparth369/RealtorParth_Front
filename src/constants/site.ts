@@ -15,7 +15,7 @@ export const PHONE_E164 = '+14034391555';
 export const EMAIL = 'hello@realtorparth.ca';
 export const LOCATION_LABEL = 'Airdrie, Alberta';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.webp`;
-export const PERSON_IMAGE = `${SITE_URL}/parth_black_suite-removebg-preview.png`;
+export const PERSON_IMAGE = `${SITE_URL}/parth-headshot-2026.jpg`;
 
 export const SOCIAL_PROFILES = {
   facebook: 'https://www.facebook.com/profile.php?id=61580347083811',
