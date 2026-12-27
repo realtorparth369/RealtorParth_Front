@@ -234,14 +234,15 @@ export default function CommunityDetail() {
                 </button>
               </div>
 
-              {data.marketSnapshot && (
+              {data.marketSnapshot?.propertyType && (
                 <div className="bg-gray-50 p-8 rounded-3xl border">
-                  <h3 className="text-lg font-bold mb-4">Market Snapshot</h3>
+                  <h3 className="text-lg font-bold mb-4">Housing notes</h3>
                   <dl className="space-y-4 text-sm">
-                    <Stat label="Starting Price" value={data.marketSnapshot.startingPrice} />
-                    <Stat label="Avg. Days on Market" value={data.marketSnapshot.avgDaysOnMarket} />
                     <Stat label="Property Type" value={data.marketSnapshot.propertyType} />
                   </dl>
+                  <p className="text-sm text-gray-500 mt-4">
+                    Confirm current prices and days on market from live listings. Unsourced snapshot figures are not shown.
+                  </p>
                 </div>
               )}
             </div>

@@ -12,7 +12,6 @@ export default function Sitemap() {
                 { label: 'Home Page', path: '/' },
                 { label: 'About Parth', path: '/about' },
                 { label: 'Contact', path: '/contact' },
-                { label: 'Login', path: '/login' },
             ]
         },
         {
@@ -22,7 +21,6 @@ export default function Sitemap() {
                 { label: 'All Listings', path: '/listings' },
                 { label: 'Home Valuation', path: '/valuation' },
                 { label: 'Community Match Quiz', path: '/resources/community-quiz' },
-                { label: 'My Favorites', path: '/favorites' },
             ]
         },
         {

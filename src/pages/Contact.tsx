@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import SEOHead from '../components/SEOHead';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import axios from 'axios';
 import {
@@ -9,8 +8,8 @@ import {
   PERSON_NAME,
   PERSON_TITLE,
   PHONE_DISPLAY,
-  absoluteUrl,
 } from '../constants/site';
+import ReadablePackPage from '../components/ReadablePackPage';
 
 const API_URL = 'https://realtorparth.ca';
 
@@ -90,22 +89,12 @@ export default function Contact() {
   };
 
   return (
-    <>
-      <SEOHead
-        title="Contact Parth Brahmbhatt | Airdrie Realtor & Calgary Agent"
-        description="Contact Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. Call (403) 439-1555 or email hello@realtorparth.ca for Airdrie and Calgary real estate help."
-        url={absoluteUrl('/contact')}
-        breadcrumbs={[
-          { name: 'Home', url: absoluteUrl('/') },
-          { name: 'Contact', url: absoluteUrl('/contact') },
-        ]}
-      />
-
-      <main className="pt-48 pb-20 px-4 max-w-7xl mx-auto">
+    <ReadablePackPage path="/contact">
+      <main className="pb-20 px-4 max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-charcoal-dark mb-4">
+          <h2 className="text-4xl font-bold text-charcoal-dark mb-4">
             Contact an Airdrie realtor
-          </h1>
+          </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Reach {PERSON_NAME}, {PERSON_TITLE} with {BROKERAGE_NAME}, for buying or selling in Airdrie and Calgary.
           </p>
@@ -247,6 +236,6 @@ export default function Contact() {
           </div>
         </div>
       </main>
-    </>
+    </ReadablePackPage>
   );
 }

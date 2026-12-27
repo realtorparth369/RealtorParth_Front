@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import SEOHead from '../components/SEOHead';
 import { Calculator, TrendingUp, FileText } from 'lucide-react';
 
 import MortgageCalculatorModal from '../components/MortgageCalculatorModal';
 import AffordabilityCalculatorModal from '../components/AffordabilityCalculatorModal';
 import InvestmentPropertyCalculatorModal from '../components/InvestmentPropertyCalculatorModal';
 import ClosingCostCalculatorModal from '../components/ClosingCostCalculatorModal';
-import { absoluteUrl } from '../constants/site';
+import ReadablePackPage from '../components/ReadablePackPage';
+import GstRebateCalculator from '../components/GstRebateCalculator';
 
 export default function Calculators() {
     const [mortgageModalOpen, setMortgageModalOpen] = useState(false);
@@ -15,19 +15,13 @@ export default function Calculators() {
     const [closingCostModalOpen, setClosingCostModalOpen] = useState(false);
 
     return (
-        <>
-            <SEOHead
-                title="Mortgage & Affordability Calculators | Realtor Parth"
-                description="Estimate mortgage payments, affordability, investment returns, and closing costs for Airdrie and Calgary home purchases."
-                url={absoluteUrl('/resources/calculators')}
-            />
-
-            <main className="pt-48 pb-20 px-4 max-w-7xl mx-auto min-h-[60vh]">
-                {/* HEADER */}
+        <ReadablePackPage path="/resources/calculators">
+            <GstRebateCalculator />
+            <main className="pb-20 px-4 max-w-7xl mx-auto min-h-[60vh]">
                 <div className="text-center mb-16">
-                    <h1 className="text-4xl font-bold text-charcoal-dark mb-4">
+                    <h2 className="text-4xl font-bold text-charcoal-dark mb-4">
                         Real Estate Calculators
-                    </h1>
+                    </h2>
                     <p className="text-xl text-gray-600 max-w-2xl mx-auto">
                         Plan your purchase and investments with precision.
                     </p>
@@ -70,12 +64,11 @@ export default function Calculators() {
                 </div>
             </main>
 
-            {/* MODALS */}
             <MortgageCalculatorModal isOpen={mortgageModalOpen} onClose={() => setMortgageModalOpen(false)} />
             <AffordabilityCalculatorModal isOpen={affordabilityModalOpen} onClose={() => setAffordabilityModalOpen(false)} />
             <InvestmentPropertyCalculatorModal isOpen={investmentModalOpen} onClose={() => setInvestmentModalOpen(false)} />
             <ClosingCostCalculatorModal isOpen={closingCostModalOpen} onClose={() => setClosingCostModalOpen(false)} />
-        </>
+        </ReadablePackPage>
     );
 }
 

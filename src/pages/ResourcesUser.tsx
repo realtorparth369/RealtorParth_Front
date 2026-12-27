@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { FileText, Download } from "lucide-react";
+import SEOHead from "../components/SEOHead";
+import { absoluteUrl } from "../constants/site";
 
 interface Resource {
     _id: string;
@@ -36,12 +38,21 @@ export default function ResourcesUser() {
 
     return (
         <section className="pt-48 pb-20 px-4 max-w-7xl mx-auto min-h-[60vh] bg-gray-50/50">
+            <SEOHead
+                title="Downloadable Buyer Resources | Parth Brahmbhatt"
+                description="Downloadable real estate resources from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for Airdrie and Calgary buyers and sellers."
+                url={absoluteUrl('/userresources')}
+                breadcrumbs={[
+                    { name: 'Home', url: absoluteUrl('/') },
+                    { name: 'Resources', url: absoluteUrl('/userresources') },
+                ]}
+            />
             <div className="max-w-6xl mx-auto px-4">
 
                 <div className="text-center mb-12">
-                    <h2 className="text-4xl font-bold text-charcoal-dark">
+                    <h1 className="text-4xl font-bold text-charcoal-dark">
                         Free Resources
-                    </h2>
+                    </h1>
 
                     <p className="text-gray-600 mt-3">
                         Download helpful real estate guides and resources.

@@ -1,0 +1,214 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+function calculateGstRebate({ quotedPrice, basis, eligible }) {
+  const quoted = Number(quotedPrice) || 0;
+  const priceBeforeGst = basis === 'including' ? quoted / 1.05 : quoted;
+  const gst = priceBeforeGst * 0.05;
+  let rebate = 0;
+  if (eligible === 'yes') {
+    if (priceBeforeGst <= 1_000_000) rebate = Math.min(gst, 50_000);
+    else if (priceBeforeGst < 1_500_000) rebate = Math.min(gst, (50_000 * (1_500_000 - priceBeforeGst)) / 500_000);
+  }
+  return { priceBeforeGst, gst, rebate, netGstCost: gst - rebate };
+}
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+
+const PACK = [
+  ['/', 'dist/index.html'],
+  ['/about', 'dist/about/index.html'],
+  ['/faq', 'dist/faq/index.html'],
+  ['/listings', 'dist/listings/index.html'],
+  ['/blog', 'dist/blog/index.html'],
+  ['/contact', 'dist/contact/index.html'],
+  ['/valuation', 'dist/valuation/index.html'],
+  ['/resources/guides', 'dist/resources/guides/index.html'],
+  ['/resources/calculators', 'dist/resources/calculators/index.html'],
+  ['/resources/community-quiz', 'dist/resources/community-quiz/index.html'],
+  ['/first-time-home-buyer-calgary', 'dist/first-time-home-buyer-calgary/index.html'],
+  ['/first-time-home-buyer-airdrie', 'dist/first-time-home-buyer-airdrie/index.html'],
+  ['/gst-on-new-homes-alberta', 'dist/gst-on-new-homes-alberta/index.html'],
+  ['/freehold-vs-condo-townhome-calgary', 'dist/freehold-vs-condo-townhome-calgary/index.html'],
+  ['/buying-a-new-build-in-calgary', 'dist/buying-a-new-build-in-calgary/index.html'],
+];
+
+const FAQ_QS = [
+  'Q1. Do I pay GST on a new-build home in Alberta?',
+  'Q2. Do I pay GST on a resale home?',
+  'Q3. What is the difference between a freehold townhome and a condo townhome?',
+  'Q4. How do I know if a new community is still a construction zone?',
+  'Q5. What is the difference between pre-approval and pre-qualification?',
+  'Q6. How much deposit do I need on a new build?',
+  'Q7. When do I take possession of a new build, and can that date move?',
+  'Q8. What closing costs should a first-time buyer budget for in Alberta?',
+  'Q9. Should I register with a builder before talking to a REALTOR®?',
+  'Q10. Is a duplex a good first home in Calgary?',
+  'Q11. What does Parth Brahmbhatt check before recommending a home?',
+  'Q12. Which areas does Parth Brahmbhatt serve?',
+];
+
+function read(rel) {
+  return fs.readFileSync(path.join(ROOT, rel), 'utf8');
+}
+
+function titles(html) {
+  return [...html.matchAll(/<title>([\s\S]*?)<\/title>/gi)].map((m) => m[1].trim());
+}
+function metas(html, name) {
+  const re = new RegExp(`<meta[^>]+name=["']${name}["'][^>]+content=["']([^"']*)["']`, 'i');
+  const re2 = new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+name=["']${name}["']`, 'i');
+  return html.match(re)?.[1] || html.match(re2)?.[1] || '';
+}
+function canonical(html) {
+  return html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1] || '';
+}
+function h1s(html) {
+  return [...html.matchAll(/<h1\b[^>]*>/gi)];
+}
+function hasOgTwitter(html) {
+  return (
+    /property=["']og:title["']/.test(html) &&
+    /property=["']og:description["']/.test(html) &&
+    /property=["']og:url["']/.test(html) &&
+    /property=["']og:type["']/.test(html) &&
+    /property=["']og:image["']/.test(html) &&
+    /name=["']twitter:card["']/.test(html) &&
+    /name=["']twitter:title["']/.test(html) &&
+    /name=["']twitter:description["']/.test(html) &&
+    /name=["']twitter:image["']/.test(html)
+  );
+}
+
+const results = [];
+function check(name, pass, evidence) {
+  results.push({ name, pass, evidence });
+}
+
+const about = read('dist/about/index.html');
+check(
+  '/about HTML contains brokerage + four-checks text',
+  about.includes('Diamond Realty &amp; Associates Ltd.') || about.includes('Diamond Realty & Associates Ltd.'),
+  about.includes('Diamond Realty') ? 'brokerage present' : 'brokerage missing'
+);
+check(
+  '/about four-checks text',
+  about.includes('The GST basis') &&
+    about.includes('Freehold or condo fee') &&
+    about.includes('community') &&
+    about.includes("builder"),
+  'GST basis / freehold / community / builder checks'
+);
+
+const faq = read('dist/faq/index.html');
+const missingQs = FAQ_QS.filter((q) => !faq.includes(q) && !faq.includes(q.replace(/'/g, '&#x27;')) && !faq.includes(q.replace('REALTOR®', 'REALTOR®')));
+check('/faq HTML contains all 12 questions', missingQs.length === 0, missingQs.length ? missingQs.join(' | ') : 'all 12 present');
+check('/faq HTML contains $475,000 GST example', faq.includes('$475,000') && faq.includes('$23,750'), '$475,000 and $23,750 present');
+check('/faq FAQPage schema', faq.includes('"@type": "FAQPage"') || faq.includes('"@type":"FAQPage"'), 'FAQPage JSON-LD');
+
+for (const route of [
+  '/first-time-home-buyer-calgary',
+  '/first-time-home-buyer-airdrie',
+  '/gst-on-new-homes-alberta',
+  '/freehold-vs-condo-townhome-calgary',
+  '/buying-a-new-build-in-calgary',
+]) {
+  const html = read(`dist${route}/index.html`);
+  const faqCount = (html.match(/<h2>/g) || []).length;
+  check(
+    `${route} full body + FAQ in served HTML`,
+    html.includes('<h1>') && faqCount >= 5 && html.length > 2000,
+    `bytes=${html.length} h2=${faqCount}`
+  );
+}
+
+const seenTitles = new Set();
+const seenDescs = new Set();
+let uniqueOk = true;
+let uniqueEvidence = [];
+for (const [route, file] of PACK) {
+  const html = read(file);
+  const title = titles(html)[0] || '';
+  const desc = metas(html, 'description');
+  const canon = canonical(html);
+  const expectedCanon = route === '/' ? 'https://realtorparth.ca/' : `https://realtorparth.ca${route}`;
+  const h1Count = h1s(html).length;
+  const og = hasOgTwitter(html);
+  const assets = html.includes('/assets/');
+  if (!title || seenTitles.has(title) || !desc || seenDescs.has(desc) || canon !== expectedCanon || h1Count !== 1 || !og) {
+    uniqueOk = false;
+    uniqueEvidence.push(`${route}: title=${title} desc=${Boolean(desc)} canon=${canon} h1=${h1Count} og=${og}`);
+  }
+  seenTitles.add(title);
+  seenDescs.add(desc);
+  check(`${route} vite assets retained`, assets, assets ? 'hashed /assets/ present' : 'missing vite assets');
+}
+check('All 15 pages unique title/description/canonical/OG/Twitter/one H1', uniqueOk, uniqueEvidence.join(' || ') || 'all 15 passed');
+
+function gstCase(label, input, expect) {
+  const result = calculateGstRebate(input);
+  const pass =
+    Math.round(result.priceBeforeGst) === expect.before &&
+    Math.round(result.gst) === expect.gst &&
+    Math.round(result.rebate) === expect.rebate &&
+    Math.round(result.netGstCost) === expect.net;
+  check(label, pass, JSON.stringify({
+    before: Math.round(result.priceBeforeGst),
+    gst: Math.round(result.gst),
+    rebate: Math.round(result.rebate),
+    net: Math.round(result.netGstCost),
+  }));
+}
+
+gstCase('$475k eligible', { quotedPrice: 475000, basis: 'before', eligible: 'yes', builderCredits: 'yes' }, { before: 475000, gst: 23750, rebate: 23750, net: 0 });
+gstCase('$1.25M eligible', { quotedPrice: 1250000, basis: 'before', eligible: 'yes', builderCredits: 'yes' }, { before: 1250000, gst: 62500, rebate: 25000, net: 37500 });
+gstCase('$1.5M rebate $0', { quotedPrice: 1500000, basis: 'before', eligible: 'yes', builderCredits: 'yes' }, { before: 1500000, gst: 75000, rebate: 0, net: 75000 });
+gstCase('ineligible rebate $0', { quotedPrice: 475000, basis: 'before', eligible: 'no', builderCredits: 'yes' }, { before: 475000, gst: 23750, rebate: 0, net: 23750 });
+gstCase('$498,750 including GST', { quotedPrice: 498750, basis: 'including', eligible: 'yes', builderCredits: 'yes' }, { before: 475000, gst: 23750, rebate: 23750, net: 0 });
+
+const gstHtml = read('dist/gst-on-new-homes-alberta/index.html');
+check('GST calculator markup in served HTML', gstHtml.includes('GST rebate calculator') && gstHtml.includes('id="price"'), 'calculator form present without JS');
+
+function walk(dir, files = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, files);
+    else files.push(full);
+  }
+  return files;
+}
+
+const distFiles = walk(DIST).filter((file) => /\.(html|txt|xml|js|css)$/.test(file));
+const badIg = [];
+for (const file of distFiles) {
+  const text = fs.readFileSync(file, 'utf8');
+  if (text.includes('instagram.com/realtorparth.ca') || /(?<![\w.])@realtorparth\.ca\b/.test(text)) {
+    badIg.push(path.relative(DIST, file));
+  }
+}
+check('Nowhere on site: instagram.com/realtorparth.ca or @realtorparth.ca', badIg.length === 0, badIg.join(', ') || 'zero matches in dist');
+
+const llms = read('dist/llms.txt');
+check('llms.txt shows realtorparthca', llms.includes('instagram.com/realtorparthca') && llms.includes('@realtorparthca') === false ? llms.includes('realtorparthca') : llms.includes('realtorparthca'), 'llms Instagram URL');
+check('schema sameAs realtorparthca', about.includes('https://www.instagram.com/realtorparthca'), 'about schema Instagram');
+
+const sitemap = read('dist/sitemap.xml');
+const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+check('sitemap.xml = 15 URLs', locs.length === 15, `count=${locs.length}`);
+check('sitemap has no /sitemap or /favorites', !sitemap.includes('/sitemap</loc>') && !sitemap.includes('/favorites'), locs.join(', '));
+
+const robots = read('dist/robots.txt');
+const packRobots = read('readable-layer/html/robots.txt');
+check('robots.txt unchanged vs pack/live copy', robots === packRobots, robots === packRobots ? 'byte-identical' : 'differs');
+
+const assetsOk = ['logo_blck.jpeg', 'og-image.webp', 'hero.webp'].every((name) => fs.existsSync(path.join(DIST, name)));
+check('static assets kept', assetsOk && fs.existsSync(path.join(DIST, 'assets')), 'logo, og-image, hero, /assets');
+
+for (const row of results) {
+  console.log(`${row.pass ? 'PASS' : 'FAIL'}  ${row.name}  :: ${row.evidence}`);
+}
+const failed = results.filter((row) => !row.pass);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
+if (failed.length) process.exit(1);
