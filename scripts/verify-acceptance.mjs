@@ -214,7 +214,7 @@ const missingGtm = htmlFiles.filter((file) => {
 }).map((file) => path.relative(DIST, file));
 check('GTM-PLBPVZLX in every prerendered HTML file', missingGtm.length === 0, missingGtm.join(', ') || `${htmlFiles.length} HTML files`);
 
-for (const route of ['/airdrie-realtor', '/calgary-realtor']) {
+for (const route of ['/airdrie-realtor', '/calgary-realtor', '/airdrie-home-buying-faq']) {
   const html = read(`dist${route}/index.html`);
   const title = titles(html)[0] || '';
   const desc = metas(html, 'description');

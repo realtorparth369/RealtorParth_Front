@@ -101,6 +101,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/airdrie-home-buying-faq" className="hover:text-bronze transition-colors">
+                  Airdrie home buying FAQ
+                </Link>
+              </li>
+              <li>
                 <Link to="/faq" className="hover:text-bronze transition-colors">
                   FAQ
                 </Link>

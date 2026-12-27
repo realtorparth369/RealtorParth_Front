@@ -26,7 +26,7 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
         title={page.title}
         description={page.description}
         url={canonical}
-        schema={[generateLocalBusiness(), generateFAQ(page.faqs, canonical)]}
+        schema={[generateLocalBusiness(), generateFAQ(page.faqs.map((faq) => ({ question: faq.question, answer: faq.fullAnswer || faq.answer })), canonical)]}
         breadcrumbs={page.breadcrumbs.map((item) => ({
           name: item.name,
           url: absoluteUrl(item.path),
@@ -67,6 +67,57 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
             </section>
           ))}
 
+          {page.sources ? (
+            <>
+              <nav aria-label="On this page" className="mb-10">
+                <h2 className="text-2xl font-bold text-charcoal-dark mb-4">On this page</h2>
+                <ul className="list-disc pl-6 space-y-2">
+                  {page.faqs.map((faq, index) => (
+                    <li key={faq.question}>
+                      <a href={'#question-' + (index + 1)} className="text-bronze font-semibold hover:underline">
+                        {faq.question}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <div className="space-y-5 mb-10">
+                {page.faqs.map((faq, index) => (
+                  <section
+                    key={faq.question}
+                    id={'question-' + (index + 1)}
+                    className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm scroll-mt-32"
+                  >
+                    <h2 className="text-2xl font-bold text-charcoal-dark mb-3">{faq.question}</h2>
+                    <p className="text-gray-700 leading-relaxed mb-3">{faq.answer}</p>
+                    {faq.bullets && (
+                      <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-3">
+                        {faq.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {faq.after?.map((paragraph) => (
+                      <p key={paragraph} className="text-gray-700 leading-relaxed mb-3">
+                        {paragraph}
+                      </p>
+                    ))}
+                    {faq.links && (
+                      <ul className="space-y-2">
+                        {faq.links.map((item) => (
+                          <li key={item.to}>
+                            <Link to={item.to} className="text-bronze font-semibold hover:underline">
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+              </div>
+            </>
+          ) : (
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Questions people ask</h2>
             <div className="space-y-5">
@@ -78,6 +129,8 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
               ))}
             </div>
           </section>
+
+          )}
 
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Related pages</h2>
@@ -91,6 +144,21 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
               ))}
             </ul>
           </section>
+
+          {page.sources && (
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Sources</h2>
+              <ul className="space-y-2">
+                {page.sources.map((source) => (
+                  <li key={source.to}>
+                    <a href={source.to} className="text-bronze font-semibold hover:underline">
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <aside className="border-2 border-bronze/40 rounded-2xl p-6 bg-cream/40">
             <p className="font-semibold text-charcoal-dark mb-2">
