@@ -32,6 +32,9 @@ const PACK_ROUTES = [
   '/gst-on-new-homes-alberta',
   '/freehold-vs-condo-townhome-calgary',
   '/buying-a-new-build-in-calgary',
+  '/blog/gst-new-homes-alberta-notes',
+  '/blog/first-time-buying-airdrie-calgary',
+  '/blog/freehold-condo-townhomes-calgary-airdrie',
 ];
 
 function packFile(route) {
@@ -198,6 +201,74 @@ function stripHtml(value) {
     .trim();
 }
 
+function formatListingDate(value) {
+  if (!value) return '';
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return '';
+  return parsed.toISOString().slice(0, 10);
+}
+
+function renderListingsSnapshot(listings) {
+  if (!listings.length) {
+    return '<p>No dated office listings were available from the live MLS® feed when this page was built. Confirm current homes with Parth Brahmbhatt before you rely on any listing.</p>';
+  }
+  const items = listings
+    .map((listing) => {
+      const id = listing.ListingKey;
+      const address = escapeHtml(listing.UnparsedAddress || 'Property listing');
+      const city = escapeHtml(listing.City || '');
+      const price = listing.ListPrice
+        ? `$${Number(listing.ListPrice).toLocaleString('en-CA')}`
+        : 'price on request';
+      const listed = formatListingDate(listing.OriginalEntryTimestamp);
+      const updated = formatListingDate(listing.ModificationTimestamp);
+      const status = escapeHtml(listing.StandardStatus || 'status on request');
+      return `<li>
+<a href="/listings/${escapeHtml(id)}">${address}</a>${city ? ` · ${city}` : ''} · ${escapeHtml(price)} · ${status}
+${listed ? `<br>Listed <time datetime="${listed}">${listed}</time>` : ''}
+${updated ? ` · Updated <time datetime="${updated}">${updated}</time>` : ''}
+</li>`;
+    })
+    .join('\n');
+  return `<ul>\n${items}\n</ul>`;
+}
+
+async function applyListingsSnapshot() {
+  const listingsPath = distFile('/listings');
+  let html = fs.readFileSync(listingsPath, 'utf8');
+  const payload = await fetchJson(`${API}/api/properties/office/282923`);
+  const listings = (payload?.properties || []).filter(
+    (listing) => listing?.ListingKey && String(listing.StandardStatus || '').toLowerCase() !== 'sold'
+  );
+  if (listings.length) {
+    const snapshot = renderListingsSnapshot(listings);
+    if (html.includes('<!-- LISTINGS_SNAPSHOT -->')) {
+      html = html.replace('<!-- LISTINGS_SNAPSHOT -->', snapshot);
+    } else if (html.includes('id="dated-listings-snapshot"')) {
+      html = html.replace(
+        /(<section id="dated-listings-snapshot">[\s\S]*?)(?:<ul>[\s\S]*?<\/ul>|<p>No dated office listings[\s\S]*?<\/p>)/,
+        `$1${snapshot}`
+      );
+    } else {
+      html = html.replace('</main>', `<section id="dated-listings-snapshot">${snapshot}</section></main>`);
+    }
+  }
+  const hasDatedEntries =
+    /Listed <time datetime="\d{4}-\d{2}-\d{2}">/.test(html) ||
+    /Updated <time datetime="\d{4}-\d{2}-\d{2}">/.test(html);
+  if (!hasDatedEntries) {
+    html = html.replace(/<meta name="robots" content="index, follow">/i, '<meta name="robots" content="noindex, follow">');
+    const sitemapPath = path.join(DIST, 'sitemap.xml');
+    const sitemap = fs.readFileSync(sitemapPath, 'utf8').replace(
+      /\s*<url><loc>https:\/\/realtorparth\.ca\/listings<\/loc><lastmod>2026-12-26<\/lastmod><\/url>/,
+      ''
+    );
+    fs.writeFileSync(sitemapPath, sitemap);
+  }
+  fs.writeFileSync(listingsPath, html);
+  return { count: listings.length, dated: hasDatedEntries };
+}
+
 async function prerenderExtras(assetTags) {
   const extras = [];
 
@@ -298,6 +369,15 @@ async function prerenderExtras(assetTags) {
   for (const post of Array.isArray(blogs) ? blogs : []) {
     const slug = post.slug || post._id;
     if (!slug) continue;
+    if (
+      [
+        'gst-new-homes-alberta-notes',
+        'first-time-buying-airdrie-calgary',
+        'freehold-condo-townhomes-calgary-airdrie',
+      ].includes(slug)
+    ) {
+      continue;
+    }
     const title = post.title || 'Article';
     const text = stripHtml(post.content);
     const description = text.slice(0, 155) || title;
@@ -405,8 +485,11 @@ async function main() {
   fs.copyFileSync(path.join(PACK, 'robots.txt'), path.join(DIST, 'robots.txt'));
 
   const extraRoutes = await prerenderExtras(assetTags);
+  const listingsSnapshot = await applyListingsSnapshot();
   injectGtmIntoDistHtml(DIST);
-  console.log(`Prerendered ${PACK_ROUTES.length} pack routes and ${extraRoutes.length} additional public routes.`);
+  console.log(
+    `Prerendered ${PACK_ROUTES.length} pack routes and ${extraRoutes.length} additional public routes. Listings snapshot: ${listingsSnapshot.count} entries, dated=${listingsSnapshot.dated}.`
+  );
 }
 
 function injectGtmIntoDistHtml(dir) {

@@ -30,6 +30,9 @@ export default function Sitemap() {
             icon: BookOpen,
             links: [
                 { label: 'Market Insights Blog', path: '/blog' },
+                { label: 'GST on new homes notes (26 Dec 2026)', path: '/blog/gst-new-homes-alberta-notes' },
+                { label: 'First-time buying Airdrie and Calgary (26 Dec 2026)', path: '/blog/first-time-buying-airdrie-calgary' },
+                { label: 'Freehold vs condo townhomes (26 Dec 2026)', path: '/blog/freehold-condo-townhomes-calgary-airdrie' },
                 { label: 'Buyer and neighbourhood guides', path: '/resources/guides' },
                 { label: 'Mortgage calculators', path: '/resources/calculators' },
             ]

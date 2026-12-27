@@ -33,6 +33,9 @@ const PACK = [
   ['/gst-on-new-homes-alberta', 'dist/gst-on-new-homes-alberta/index.html'],
   ['/freehold-vs-condo-townhome-calgary', 'dist/freehold-vs-condo-townhome-calgary/index.html'],
   ['/buying-a-new-build-in-calgary', 'dist/buying-a-new-build-in-calgary/index.html'],
+  ['/blog/gst-new-homes-alberta-notes', 'dist/blog/gst-new-homes-alberta-notes/index.html'],
+  ['/blog/first-time-buying-airdrie-calgary', 'dist/blog/first-time-buying-airdrie-calgary/index.html'],
+  ['/blog/freehold-condo-townhomes-calgary-airdrie', 'dist/blog/freehold-condo-townhomes-calgary-airdrie/index.html'],
 ];
 
 const FAQ_QS = [
@@ -145,7 +148,7 @@ for (const [route, file] of PACK) {
   seenDescs.add(desc);
   check(`${route} vite assets retained`, assets, assets ? 'hashed /assets/ present' : 'missing vite assets');
 }
-check('All 15 pages unique title/description/canonical/OG/Twitter/one H1', uniqueOk, uniqueEvidence.join(' || ') || 'all 15 passed');
+check('Pack pages unique title/description/canonical/OG/Twitter/one H1', uniqueOk, uniqueEvidence.join(' || ') || 'all pack pages passed');
 
 function gstCase(label, input, expect) {
   const result = calculateGstRebate(input);
@@ -191,13 +194,17 @@ for (const file of distFiles) {
 check('Nowhere on site: instagram.com/realtorparth.ca or @realtorparth.ca', badIg.length === 0, badIg.join(', ') || 'zero matches in dist');
 
 const llms = read('dist/llms.txt');
-check('llms.txt shows realtorparthca', llms.includes('instagram.com/realtorparthca') && llms.includes('@realtorparthca') === false ? llms.includes('realtorparthca') : llms.includes('realtorparthca'), 'llms Instagram URL');
+check('llms.txt shows realtorparthca', llms.includes('instagram.com/realtorparthca') && llms.includes('@realtorparthca'), 'llms Instagram URL and @realtorparthca');
 check('schema sameAs realtorparthca', about.includes('https://www.instagram.com/realtorparthca'), 'about schema Instagram');
 
 const sitemap = read('dist/sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-check('sitemap.xml includes pack URLs plus local landing pages', locs.length === 17, `count=${locs.length}`);
+const lastmods = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
+check('sitemap.xml is valid urlset XML', sitemap.includes('<urlset') && sitemap.includes('</urlset>') && locs.length === lastmods.length, `urls=${locs.length}`);
+check('sitemap.xml keeps 17+ clean URLs', locs.length >= 17, `count=${locs.length}`);
+check('sitemap lastmod is 2026-12-26', lastmods.every((value) => value === '2026-12-26'), lastmods.join(', '));
 check('sitemap has airdrie-realtor and calgary-realtor', sitemap.includes('https://realtorparth.ca/airdrie-realtor') && sitemap.includes('https://realtorparth.ca/calgary-realtor'), locs.join(', '));
+check('sitemap has dated blog posts', sitemap.includes('/blog/gst-new-homes-alberta-notes') && sitemap.includes('/blog/first-time-buying-airdrie-calgary') && sitemap.includes('/blog/freehold-condo-townhomes-calgary-airdrie'), locs.join(', '));
 check('sitemap has no /sitemap or /favorites', !sitemap.includes('/sitemap</loc>') && !sitemap.includes('/favorites'), locs.join(', '));
 
 const htmlFiles = distFiles.filter((file) => file.endsWith('.html'));
@@ -231,6 +238,114 @@ check('No fabricated Market Pulse stats or banned specialist/guarantee phrases',
 const robots = read('dist/robots.txt');
 const packRobots = read('readable-layer/html/robots.txt');
 check('robots.txt unchanged vs pack/live copy', robots === packRobots, robots === packRobots ? 'byte-identical' : 'differs');
+const requiredBots = ['Googlebot', 'Google-Extended', 'GPTBot', 'PerplexityBot', 'ClaudeBot', 'OAI-SearchBot'];
+const missingBots = requiredBots.filter((bot) => !robots.includes(`User-agent: ${bot}`));
+check('robots.txt allows Googlebot and AI crawlers', missingBots.length === 0 && robots.includes('Allow: /llms.txt'), missingBots.join(', ') || 'required bots present');
+
+function htmlPathToRoute(file) {
+  const rel = path.relative(DIST, file).replace(/\\/g, '/');
+  if (rel === 'index.html') return '/';
+  return `/${rel.replace(/\/index\.html$/, '')}`;
+}
+
+function jsonLdBlocks(html) {
+  return [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]);
+}
+
+function collectTypes(node, types = []) {
+  if (!node || typeof node !== 'object') return types;
+  if (Array.isArray(node)) {
+    node.forEach((item) => collectTypes(item, types));
+    return types;
+  }
+  if (node['@type']) {
+    const value = node['@type'];
+    if (Array.isArray(value)) types.push(...value);
+    else types.push(value);
+  }
+  if (node['@graph']) collectTypes(node['@graph'], types);
+  return types;
+}
+
+const allHtmlFiles = walk(DIST).filter((file) => file.endsWith('.html'));
+const seenAllTitles = new Map();
+const seenAllDescs = new Map();
+const pageEvidence = [];
+let allPagesOk = true;
+for (const file of allHtmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  const route = htmlPathToRoute(file);
+  const title = titles(html)[0] || '';
+  const desc = metas(html, 'description');
+  const canon = canonical(html);
+  const expectedCanon = route === '/' ? 'https://realtorparth.ca/' : `https://realtorparth.ca${route}`;
+  const blocks = jsonLdBlocks(html);
+  let parsedTypes = [];
+  let parseOk = blocks.length > 0;
+  for (const block of blocks) {
+    try {
+      parsedTypes.push(...collectTypes(JSON.parse(block)));
+    } catch {
+      parseOk = false;
+    }
+  }
+  const gtm = html.includes('GTM-PLBPVZLX');
+  const titleDup = title && seenAllTitles.has(title);
+  const descDup = desc && seenAllDescs.has(desc);
+  if (!title || !desc || canon !== expectedCanon || !parseOk || !gtm || titleDup || descDup) {
+    allPagesOk = false;
+  }
+  if (title) seenAllTitles.set(title, route);
+  if (desc) seenAllDescs.set(desc, route);
+  pageEvidence.push(`${route} | ${title} | ${canon} | ${parsedTypes.join(',') || 'NO_SCHEMA'}`);
+}
+check('Every prerendered page has self-canonical, unique title/description, GTM, parseable JSON-LD', allPagesOk, allPagesOk ? `${allHtmlFiles.length} HTML files` : pageEvidence.join(' || '));
+console.log('\nPAGE EVIDENCE');
+for (const row of pageEvidence) console.log(row);
+
+const valuationHtml = read('dist/valuation/index.html');
+const faqHtml = read('dist/faq/index.html');
+const valuationQuestions = [...valuationHtml.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]);
+const otherFaqSources = [
+  faqHtml,
+  read('dist/airdrie-realtor/index.html'),
+  read('dist/calgary-realtor/index.html'),
+  read('dist/gst-on-new-homes-alberta/index.html'),
+  read('dist/first-time-home-buyer-calgary/index.html'),
+  read('dist/first-time-home-buyer-airdrie/index.html'),
+  read('dist/freehold-vs-condo-townhome-calgary/index.html'),
+  read('dist/buying-a-new-build-in-calgary/index.html'),
+];
+const duplicatedValuationQs = valuationQuestions.filter((question) => otherFaqSources.some((html) => html.includes(question)));
+check('/valuation FAQ is unique vs other pages', valuationQuestions.length >= 5 && duplicatedValuationQs.length === 0, duplicatedValuationQs.join(' | ') || valuationQuestions.join(' | '));
+check('/valuation FAQPage JSON-LD', valuationHtml.includes('"@type": "FAQPage"') || valuationHtml.includes('"@type":"FAQPage"'), 'FAQPage present');
+
+const blogHtml = read('dist/blog/index.html');
+check('/blog lists dated posts', blogHtml.includes('2026-12-26') && blogHtml.includes('/blog/gst-new-homes-alberta-notes') && blogHtml.includes('/blog/first-time-buying-airdrie-calgary') && blogHtml.includes('/blog/freehold-condo-townhomes-calgary-airdrie'), 'dated post links present');
+for (const route of ['/blog/gst-new-homes-alberta-notes', '/blog/first-time-buying-airdrie-calgary', '/blog/freehold-condo-townhomes-calgary-airdrie']) {
+  const html = read(`dist${route}/index.html`);
+  check(
+    `${route} dated BlogPosting with money-page links`,
+    html.includes('2026-12-26') && html.includes('BlogPosting') && html.includes('Parth Brahmbhatt, REALTOR®') && html.includes('Diamond Realty') && html.includes('/airdrie-realtor') && html.includes('/calgary-realtor') && html.includes('/valuation') && html.includes('/contact'),
+    titles(html)[0] || 'missing title'
+  );
+}
+
+const listingsHtml = read('dist/listings/index.html');
+const listingsInSitemap = sitemap.includes('https://realtorparth.ca/listings</loc>');
+const listingsDated = /Listed <time datetime="\d{4}-\d{2}-\d{2}">/.test(listingsHtml) || /Updated <time datetime="\d{4}-\d{2}-\d{2}">/.test(listingsHtml);
+check(
+  '/listings is either dated in static HTML or removed from sitemap',
+  listingsDated ? listingsInSitemap : !listingsInSitemap && /noindex,\s*follow/.test(listingsHtml),
+  listingsDated ? 'dated MLS entries present; listings kept in sitemap' : 'thin stub removed from sitemap and noindexed'
+);
+
+const sitemapRoutesOk = locs.every((loc) => {
+  const route = loc.replace('https://realtorparth.ca', '') || '/';
+  const file = route === '/' ? path.join(DIST, 'index.html') : path.join(DIST, route.replace(/^\//, ''), 'index.html');
+  return fs.existsSync(file);
+});
+check('sitemap URLs match prerendered routes', sitemapRoutesOk, locs.join(', '));
 
 const assetsOk = ['logo_blck.jpeg', 'og-image.webp', 'hero.webp'].every((name) => fs.existsSync(path.join(DIST, name)));
 check('static assets kept', assetsOk && fs.existsSync(path.join(DIST, 'assets')), 'logo, og-image, hero, /assets');
