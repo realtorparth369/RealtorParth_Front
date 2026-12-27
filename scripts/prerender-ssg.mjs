@@ -40,6 +40,8 @@ const PACK_ROUTES = [
   '/blog/gst-new-homes-alberta-notes',
   '/blog/first-time-buying-airdrie-calgary',
   '/blog/freehold-condo-townhomes-calgary-airdrie',
+  '/closing-costs-fhsa-hbp-alberta',
+  '/airdrie-calgary-housing-market-forecast-2027',
 ];
 
 function packFile(route) {
@@ -296,7 +298,7 @@ async function prerenderExtras(assetTags) {
     html: extraPage({
       title: 'Airdrie Community Guides | Parth Brahmbhatt',
       description:
-        "Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, Bayside, Windsong, King's Heights, Reunion, Thorburn, and Baysprings.",
+        "Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, Bayside, Windsong, King's Heights, Reunion, Cobblestone Creek, Lanark Landing, Chinook Gate, Wildflower, Thorburn, and Baysprings.",
       canonical: `${SITE}/communities`,
       h1: 'Airdrie community guides',
       body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., publishes community notes for Airdrie buyers. These pages describe location, commute, and neighbourhood features. Confirm current listings and fees on the <a href="/listings">listings page</a>.</p>
@@ -306,6 +308,10 @@ async function prerenderExtras(assetTags) {
 <li><a href="/communities/windsong">Windsong neighbourhood guide</a></li>
 <li><a href="/communities/kings-heights">King's Heights neighbourhood guide</a></li>
 <li><a href="/communities/reunion">Reunion neighbourhood guide</a></li>
+<li><a href="/communities/cobblestone-creek">Cobblestone Creek community guide</a></li>
+<li><a href="/communities/lanark">Lanark Landing community guide</a></li>
+<li><a href="/communities/chinook-gate">Chinook Gate community guide</a></li>
+<li><a href="/communities/wildflower">Wildflower community guide</a></li>
 <li><a href="/communities/thorburn">Thorburn community guide</a></li>
 <li><a href="/communities/baysprings">Baysprings community guide</a></li>
 </ul>`,

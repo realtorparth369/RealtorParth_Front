@@ -39,7 +39,7 @@ export default function CommunitiesIndex() {
     <>
       <SEOHead
         title="Airdrie Community Guides | Parth Brahmbhatt"
-        description="Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, Bayside, Windsong, King's Heights, Reunion, Thorburn, and Baysprings."
+        description="Browse Airdrie community guides from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., including Cooper's Crossing, Bayside, Windsong, King's Heights, Reunion, Cobblestone Creek, Lanark Landing, Chinook Gate, Wildflower, Thorburn, and Baysprings."
         url={absoluteUrl('/communities')}
         schema={generateLocalBusiness()}
         breadcrumbs={[

@@ -210,7 +210,7 @@ function AppContent() {
       />
 
       {/* ================= MAIN ================= */}
-      <main className="flex-1">
+      <main className="flex-1 min-w-0 overflow-x-hidden">
         <Routes>
 
           {/* ================= PUBLIC ================= */}
@@ -351,6 +351,24 @@ function AppContent() {
             element={
               <Suspense fallback={<LoadingPage />}>
                 <PackGuidePage path="/buying-a-new-build-in-calgary" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/closing-costs-fhsa-hbp-alberta"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/closing-costs-fhsa-hbp-alberta" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/airdrie-calgary-housing-market-forecast-2027"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <PackGuidePage path="/airdrie-calgary-housing-market-forecast-2027" />
               </Suspense>
             }
           />

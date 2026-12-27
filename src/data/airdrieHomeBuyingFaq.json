@@ -45,9 +45,13 @@
       "question": "Can I use the FHSA and Home Buyers' Plan for an Airdrie purchase?",
       "answer": "Yes, if you meet each program's rules. As of December 2026, CRA pages list FHSA participation room of $8,000 in the year you open the account and a $40,000 lifetime limit, and an HBP withdrawal limit of $60,000. CRA also states that both can be used for the same qualifying home if you meet each program's conditions.",
       "after": [
-        "Confirm eligibility on the official CRA pages and with a mortgage broker or accountant before you count the money. Program rules can change."
+        "Confirm eligibility on the official CRA pages and with a mortgage broker or accountant before you count the money. Program rules can change. The dedicated program page is the closing costs, FHSA, and HBP guide on this site."
       ],
       "links": [
+        {
+          "to": "/closing-costs-fhsa-hbp-alberta",
+          "label": "Closing costs, FHSA, and HBP in Alberta"
+        },
         {
           "to": "/first-time-home-buyer-airdrie",
           "label": "First-time home buyer Airdrie guide"
@@ -68,7 +72,7 @@
         "Windsong: A community in southern Airdrie near Chinook Winds Regional Park, which has a splash park, a skate park, and baseball diamonds.",
         "Reunion: A community laid out around parks and open spaces, with many homes featuring front porches.",
         "Midtown: A centrally located community beside Nose Creek Park, with housing that includes townhomes.",
-        "Chinook Gate: A Brookfield Residential community in southern Airdrie, next to Chinook Winds Park.",
+        "Chinook Gate: A Brookfield Residential community in southwest Airdrie, launched in 2018 next to Chinook Winds Park. Read the Chinook Gate community guide for remaining-lot versus resale checks.",
         "King's Heights (also written Kings Heights): A southeast Airdrie community with access to Highway 2, reflection ponds, an amphitheatre, and nearby commercial services.",
         "Ravenswood: An Airdrie residential community. As with any community, compare the specific street, home type, and title of each listing."
       ],
@@ -98,9 +102,13 @@
         "Other possible costs: Home insurance, condominium document fees, title insurance or survey-related items, lender fees, GST where applicable, and moving and utility setup costs."
       ],
       "after": [
-        "Your deposit is paid as part of the purchase process and is generally credited toward the purchase price; it is not an additional fee. Ask your lawyer for a statement of adjustments before possession so you know the final amount to bring."
+        "Your deposit is paid as part of the purchase process and is generally credited toward the purchase price; it is not an additional fee. Ask your lawyer for a statement of adjustments before possession so you know the final amount to bring. The dedicated closing-cost and first-time program page is /closing-costs-fhsa-hbp-alberta."
       ],
       "links": [
+        {
+          "to": "/closing-costs-fhsa-hbp-alberta",
+          "label": "Closing costs, FHSA, and HBP in Alberta"
+        },
         {
           "to": "/resources/calculators",
           "label": "Use the buyer cost calculators"
@@ -319,6 +327,30 @@
     {
       "to": "/communities/reunion",
       "label": "Reunion neighbourhood guide"
+    },
+    {
+      "to": "/communities/cobblestone-creek",
+      "label": "Cobblestone Creek community guide"
+    },
+    {
+      "to": "/communities/lanark",
+      "label": "Lanark Landing community guide"
+    },
+    {
+      "to": "/communities/chinook-gate",
+      "label": "Chinook Gate community guide"
+    },
+    {
+      "to": "/communities/wildflower",
+      "label": "Wildflower community guide"
+    },
+    {
+      "to": "/closing-costs-fhsa-hbp-alberta",
+      "label": "Closing costs, FHSA, and HBP in Alberta"
+    },
+    {
+      "to": "/airdrie-calgary-housing-market-forecast-2027",
+      "label": "Airdrie and Calgary housing market forecast for 2027"
     },
     {
       "to": "/resources/calculators",

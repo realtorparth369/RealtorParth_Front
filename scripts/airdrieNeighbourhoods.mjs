@@ -16,6 +16,8 @@ const RELATED_LINKS = [
   { to: '/first-time-home-buyer-airdrie', label: 'First-time home buyer Airdrie guide' },
   { to: '/gst-on-new-homes-alberta', label: 'GST calculator and new-home GST guide' },
   { to: '/freehold-vs-condo-townhome-calgary', label: 'Freehold vs condo townhome' },
+  { to: '/closing-costs-fhsa-hbp-alberta', label: 'Closing costs, FHSA, and HBP in Alberta' },
+  { to: '/buying-a-new-build-in-calgary', label: 'New-build deposits and quick possession' },
   { to: '/airdrie-home-buying-faq', label: 'Airdrie home buying FAQ' },
   { to: '/resources/calculators', label: 'Buyer calculators and checklist' },
   { to: '/blog', label: 'Calgary and Airdrie real estate blog' },
@@ -91,8 +93,8 @@ export function renderAirdrieNeighbourhoodHtml(page, { site, agent, breadcrumb }
 <meta name="twitter:description" content="${escapeHtml(page.description)}">
 <meta name="twitter:image" content="${site}/og-image.webp">
 <link rel="icon" href="/logo_blck.jpeg">
-<style>body{font-family:Inter,system-ui,sans-serif;background:rgb(250,247,239);color:rgb(17,24,39);line-height:1.65;margin:0}
-header,footer{background:rgb(17,24,39);color:rgb(250,247,239);padding:1rem}header a,footer a{color:rgb(250,247,239);margin-right:1rem}
+<style>html,body{max-width:100%;overflow-x:hidden}body{font-family:Inter,system-ui,sans-serif;background:rgb(250,247,239);color:rgb(17,24,39);line-height:1.65;margin:0}
+header,footer{background:rgb(17,24,39);color:rgb(250,247,239);padding:1rem}header nav,footer p{display:flex;flex-wrap:wrap;gap:.4rem .8rem}header a,footer a{color:rgb(250,247,239);margin-right:0}
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
 a{color:rgb(122,95,46)}.cta{border:2px solid rgb(169,138,86);padding:1rem;margin:2rem 0}</style>
 ${schemaHtml}

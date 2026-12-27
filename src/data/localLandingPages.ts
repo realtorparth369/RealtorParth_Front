@@ -67,7 +67,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
         ],
         bullets: [
           'Confirm financing and monthly carrying costs before touring seriously',
-          'Compare Airdrie communities such as Cooper’s Crossing, Bayside, Windsong, King’s Heights, and Reunion using the neighbourhood guides on this site',
+          'Compare Airdrie communities such as Cooper’s Crossing, Bayside, Windsong, King’s Heights, Reunion, Cobblestone Creek, Lanark Landing, Chinook Gate, and Wildflower using the neighbourhood guides on this site',
           'Review listing details against current CREB® MLS® data',
           'Keep inspection, financing, and insurance conditions clear in writing',
         ],
@@ -76,7 +76,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
         heading: 'Airdrie market figures, with the month and source',
         paragraphs: [
           'CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026, in the December 1, 2026 release. In October 2026, CREB® reported an Airdrie residential benchmark of $502,500, a detached benchmark of $587,300, and inventory of 461, in the CREB® November 2026 release. A benchmark price describes a typical home. It is not an average of every sale, and it is not a valuation of a specific address.',
-          'These figures change. This page does not publish a price forecast. Ask Parth Brahmbhatt for the latest dated CREB® monthly report and a comparative market analysis before you rely on any number for a buying or selling decision.',
+          'These figures change. Dated 2027 outlook figures from CREB®, AREA, and CMHC are collected on the Airdrie and Calgary housing market forecast for 2027. Ask Parth Brahmbhatt for the latest dated CREB® monthly report and a comparative market analysis before you rely on any number for a buying or selling decision.',
         ],
       },
       {
@@ -142,6 +142,12 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       { to: '/communities/windsong', label: 'Windsong neighbourhood guide' },
       { to: '/communities/kings-heights', label: "King's Heights neighbourhood guide" },
       { to: '/communities/reunion', label: 'Reunion neighbourhood guide' },
+      { to: '/communities/cobblestone-creek', label: 'Cobblestone Creek community guide' },
+      { to: '/communities/lanark', label: 'Lanark Landing community guide' },
+      { to: '/communities/chinook-gate', label: 'Chinook Gate community guide' },
+      { to: '/communities/wildflower', label: 'Wildflower community guide' },
+      { to: '/closing-costs-fhsa-hbp-alberta', label: 'Closing costs, FHSA, and HBP in Alberta' },
+      { to: '/airdrie-calgary-housing-market-forecast-2027', label: 'Airdrie and Calgary housing market forecast for 2027' },
       { to: '/valuation', label: 'Request a home valuation' },
       { to: '/gst-on-new-homes-alberta', label: 'GST calculator and new-home GST guide' },
       { to: '/resources/calculators', label: 'Buyer calculators and checklist' },
@@ -186,7 +192,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       {
         heading: 'Market figures for a Calgary search',
         paragraphs: [
-          'This Calgary page does not publish an unsourced average price, days-on-market figure, or inventory count. Ask Parth Brahmbhatt for a current CREB® snapshot and a comparative market analysis for the specific homes or the specific address you are considering.',
+          'This Calgary page does not publish an unsourced average price, days-on-market figure, or inventory count. Dated 2027 outlook figures from CREB®, AREA, and CMHC are collected on the Airdrie and Calgary housing market forecast for 2027. Ask Parth Brahmbhatt for a current CREB® snapshot and a comparative market analysis for the specific homes or the specific address you are considering.',
           'If you are also comparing Airdrie, the Airdrie realtor page cites CREB® November 2026 and October 2026 Airdrie figures with the month and source shown.',
         ],
       },
@@ -257,6 +263,8 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       { to: '/listings', label: 'View homes for sale' },
       { to: '/airdrie-realtor', label: 'Airdrie realtor page' },
       { to: '/first-time-home-buyer-calgary', label: 'First-time home buyer Calgary guide' },
+      { to: '/closing-costs-fhsa-hbp-alberta', label: 'Closing costs, FHSA, and HBP in Alberta' },
+      { to: '/airdrie-calgary-housing-market-forecast-2027', label: 'Airdrie and Calgary housing market forecast for 2027' },
       { to: '/gst-on-new-homes-alberta', label: 'GST on new homes in Alberta' },
       { to: '/freehold-vs-condo-townhome-calgary', label: 'Freehold vs condo townhome' },
       { to: '/buying-a-new-build-in-calgary', label: 'New-build deposits and quick possession' },
