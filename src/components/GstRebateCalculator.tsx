@@ -25,7 +25,7 @@ export default function GstRebateCalculator() {
   );
 
   return (
-    <section className="calc max-w-3xl mx-auto px-4 py-8" aria-labelledby="gst-calculator-heading">
+    <section className="calc max-w-3xl mx-auto px-4 py-8 overflow-x-hidden min-w-0 w-full" aria-labelledby="gst-calculator-heading">
       <h2 id="gst-calculator-heading" className="text-2xl font-bold text-charcoal-dark mb-4">
         GST rebate calculator
       </h2>
@@ -37,7 +37,7 @@ export default function GstRebateCalculator() {
           min="0"
           value={price}
           onChange={(event) => setPrice(Number(event.target.value) || 0)}
-          className="ml-2 border rounded px-2 py-1"
+          className="ml-2 border rounded px-2 py-1 max-w-full box-border"
         />
       </label>
       <label className="block my-3">
@@ -46,7 +46,7 @@ export default function GstRebateCalculator() {
           id="basis"
           value={basis}
           onChange={(event) => setBasis(event.target.value as GstBasis)}
-          className="ml-2 border rounded px-2 py-1"
+          className="ml-2 border rounded px-2 py-1 max-w-full box-border"
         >
           <option value="before">before GST</option>
           <option value="including">including GST</option>
@@ -58,7 +58,7 @@ export default function GstRebateCalculator() {
           id="elig"
           value={eligible}
           onChange={(event) => setEligible(event.target.value as GstEligibility)}
-          className="ml-2 border rounded px-2 py-1"
+          className="ml-2 border rounded px-2 py-1 max-w-full box-border"
         >
           <option value="yes">Yes</option>
           <option value="no">No</option>
@@ -71,14 +71,14 @@ export default function GstRebateCalculator() {
           id="credit"
           value={credit}
           onChange={(event) => setCredit(event.target.value as GstCredit)}
-          className="ml-2 border rounded px-2 py-1"
+          className="ml-2 border rounded px-2 py-1 max-w-full box-border"
         >
           <option value="yes">Yes</option>
           <option value="no">No — I claim it</option>
           <option value="unknown">Unknown</option>
         </select>
       </label>
-      <p id="result" aria-live="polite" className="mt-4 font-medium">
+      <p id="result" aria-live="polite" className="mt-4 font-medium break-words">
         Price before GST {formatCad(result.priceBeforeGst)} · GST {formatCad(result.gst)} · Estimated rebate{' '}
         {formatCad(result.rebate)} · Net GST cost {formatCad(result.netGstCost)} · GST cash needed at closing{' '}
         {formatCad(result.cashNeededAtClosing)} · Total including GST {formatCad(result.totalIncludingGst)}

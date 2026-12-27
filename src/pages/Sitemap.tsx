@@ -28,6 +28,10 @@ export default function Sitemap() {
                 { label: 'Windsong neighbourhood guide', path: '/communities/windsong' },
                 { label: "King's Heights neighbourhood guide", path: '/communities/kings-heights' },
                 { label: 'Reunion neighbourhood guide', path: '/communities/reunion' },
+                { label: 'Cobblestone Creek community guide', path: '/communities/cobblestone-creek' },
+                { label: 'Lanark Landing community guide', path: '/communities/lanark' },
+                { label: 'Chinook Gate community guide', path: '/communities/chinook-gate' },
+                { label: 'Wildflower community guide', path: '/communities/wildflower' },
             ]
         },
         {
@@ -40,6 +44,8 @@ export default function Sitemap() {
                 { label: 'Freehold vs condo townhomes (26 Dec 2026)', path: '/blog/freehold-condo-townhomes-calgary-airdrie' },
                 { label: 'Buyer and neighbourhood guides', path: '/resources/guides' },
                 { label: 'Mortgage calculators', path: '/resources/calculators' },
+                { label: 'Closing costs, FHSA, and HBP in Alberta', path: '/closing-costs-fhsa-hbp-alberta' },
+                { label: 'Airdrie and Calgary housing market forecast 2027', path: '/airdrie-calgary-housing-market-forecast-2027' },
             ]
         },
         {

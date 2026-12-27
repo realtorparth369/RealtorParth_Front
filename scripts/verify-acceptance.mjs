@@ -36,6 +36,8 @@ const PACK = [
   ['/blog/gst-new-homes-alberta-notes', 'dist/blog/gst-new-homes-alberta-notes/index.html'],
   ['/blog/first-time-buying-airdrie-calgary', 'dist/blog/first-time-buying-airdrie-calgary/index.html'],
   ['/blog/freehold-condo-townhomes-calgary-airdrie', 'dist/blog/freehold-condo-townhomes-calgary-airdrie/index.html'],
+  ['/closing-costs-fhsa-hbp-alberta', 'dist/closing-costs-fhsa-hbp-alberta/index.html'],
+  ['/airdrie-calgary-housing-market-forecast-2027', 'dist/airdrie-calgary-housing-market-forecast-2027/index.html'],
 ];
 
 const FAQ_QS = [
@@ -117,6 +119,8 @@ for (const route of [
   '/gst-on-new-homes-alberta',
   '/freehold-vs-condo-townhome-calgary',
   '/buying-a-new-build-in-calgary',
+  '/closing-costs-fhsa-hbp-alberta',
+  '/airdrie-calgary-housing-market-forecast-2027',
 ]) {
   const html = read(`dist${route}/index.html`);
   const faqCount = (html.match(/<h2>/g) || []).length;
@@ -201,19 +205,29 @@ const sitemap = read('dist/sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 const lastmods = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
 check('sitemap.xml is valid urlset XML', sitemap.includes('<urlset') && sitemap.includes('</urlset>') && locs.length === lastmods.length, `urls=${locs.length}`);
-check('sitemap.xml keeps 17+ clean URLs', locs.length >= 17, `count=${locs.length}`);
+check('sitemap.xml keeps 33 clean URLs', locs.length === 33, `count=${locs.length}`);
 check('sitemap lastmod is 2026-12-27', lastmods.every((value) => value === '2026-12-27'), lastmods.join(', '));
 check('sitemap has airdrie-realtor and calgary-realtor', sitemap.includes('https://realtorparth.ca/airdrie-realtor') && sitemap.includes('https://realtorparth.ca/calgary-realtor'), locs.join(', '));
 check('sitemap has dated blog posts', sitemap.includes('/blog/gst-new-homes-alberta-notes') && sitemap.includes('/blog/first-time-buying-airdrie-calgary') && sitemap.includes('/blog/freehold-condo-townhomes-calgary-airdrie'), locs.join(', '));
 check(
-  'sitemap has five Airdrie neighbourhood guides',
+  'sitemap has nine Airdrie neighbourhood guides',
   [
     'https://realtorparth.ca/communities/coopers-crossing',
     'https://realtorparth.ca/communities/bayside',
     'https://realtorparth.ca/communities/windsong',
     'https://realtorparth.ca/communities/kings-heights',
     'https://realtorparth.ca/communities/reunion',
+    'https://realtorparth.ca/communities/cobblestone-creek',
+    'https://realtorparth.ca/communities/lanark',
+    'https://realtorparth.ca/communities/chinook-gate',
+    'https://realtorparth.ca/communities/wildflower',
   ].every((loc) => sitemap.includes(loc)),
+  locs.join(', ')
+);
+check(
+  'sitemap has closing-costs and 2027 forecast pages',
+  sitemap.includes('https://realtorparth.ca/closing-costs-fhsa-hbp-alberta') &&
+    sitemap.includes('https://realtorparth.ca/airdrie-calgary-housing-market-forecast-2027'),
   locs.join(', ')
 );
 check('sitemap has no /sitemap or /favorites', !sitemap.includes('/sitemap</loc>') && !sitemap.includes('/favorites'), locs.join(', '));
@@ -326,6 +340,8 @@ const otherFaqSources = [
   read('dist/first-time-home-buyer-airdrie/index.html'),
   read('dist/freehold-vs-condo-townhome-calgary/index.html'),
   read('dist/buying-a-new-build-in-calgary/index.html'),
+  read('dist/closing-costs-fhsa-hbp-alberta/index.html'),
+  read('dist/airdrie-calgary-housing-market-forecast-2027/index.html'),
 ];
 const duplicatedValuationQs = valuationQuestions.filter((question) => otherFaqSources.some((html) => html.includes(question)));
 check('/valuation FAQ is unique vs other pages', valuationQuestions.length >= 5 && duplicatedValuationQs.length === 0, duplicatedValuationQs.join(' | ') || valuationQuestions.join(' | '));
@@ -361,6 +377,10 @@ const neighbourhoodRoutes = [
   '/communities/windsong',
   '/communities/kings-heights',
   '/communities/reunion',
+  '/communities/cobblestone-creek',
+  '/communities/lanark',
+  '/communities/chinook-gate',
+  '/communities/wildflower',
 ];
 const airdrieRealtorHtml = read('dist/airdrie-realtor/index.html');
 for (const route of neighbourhoodRoutes) {
@@ -395,6 +415,27 @@ for (const route of neighbourhoodRoutes) {
   );
   check(`llms.txt lists ${route}`, llms.includes(`https://realtorparth.ca${route}`), route);
 }
+
+for (const route of [
+  '/communities/cobblestone-creek',
+  '/communities/lanark',
+  '/communities/chinook-gate',
+  '/communities/wildflower',
+]) {
+  const html = read(`dist${route}/index.html`);
+  check(
+    `${route} includes history, freehold checklist, GST checklist, and required topic links`,
+    html.includes('Community history and current development phase') &&
+      html.includes('Freehold versus condo fee checklist') &&
+      html.includes('New-build GST math checklist') &&
+      html.includes('/airdrie-realtor') &&
+      html.includes('/gst-on-new-homes-alberta') &&
+      html.includes('/freehold-vs-condo-townhome-calgary') &&
+      html.includes('/contact') &&
+      html.includes('/communities/coopers-crossing'),
+    titles(html)[0] || 'missing title'
+  );
+}
 const listingsInSitemap = sitemap.includes('https://realtorparth.ca/listings</loc>');
 const listingsDated = /Listed <time datetime="\d{4}-\d{2}-\d{2}">/.test(listingsHtml) || /Updated <time datetime="\d{4}-\d{2}-\d{2}">/.test(listingsHtml);
 check(
@@ -403,11 +444,18 @@ check(
   listingsDated ? 'dated MLS entries present; listings kept in sitemap' : 'thin stub removed from sitemap and noindexed'
 );
 
+const allowedForecastFiles = new Set([
+  'airdrie-calgary-housing-market-forecast-2027/index.html',
+  'llms.txt',
+]);
 const bannedMarket = [];
 for (const file of distFiles) {
+  const rel = path.relative(DIST, file).replace(/\\/g, '/');
   const text = fs.readFileSync(file, 'utf8');
+  const forecastFigure = text.includes('$559,500');
+  const forecastFigureAllowed = allowedForecastFiles.has(rel) || rel.startsWith('assets/');
   if (
-    text.includes('$559,500') ||
+    (forecastFigure && !forecastFigureAllowed) ||
     text.includes('$576,900') ||
     text.includes('$383') ||
     text.includes('1 in 9') ||
@@ -418,7 +466,7 @@ for (const file of distFiles) {
     text.includes("don't buy") ||
     text.includes('hidden number')
   ) {
-    bannedMarket.push(path.relative(DIST, file));
+    bannedMarket.push(rel);
   }
 }
 check('No unverified market stats, $500K listing promises, or banned builder phrases', bannedMarket.length === 0, bannedMarket.join(', ') || 'clean');
@@ -435,6 +483,12 @@ const strengthened = [
   '/communities/windsong',
   '/communities/kings-heights',
   '/communities/reunion',
+  '/communities/cobblestone-creek',
+  '/communities/lanark',
+  '/communities/chinook-gate',
+  '/communities/wildflower',
+  '/closing-costs-fhsa-hbp-alberta',
+  '/airdrie-calgary-housing-market-forecast-2027',
 ];
 for (const route of strengthened) {
   const html = read(`dist${route}/index.html`);
@@ -466,6 +520,91 @@ const sitemapRoutesOk = locs.every((loc) => {
   return fs.existsSync(file);
 });
 check('sitemap URLs match prerendered routes', sitemapRoutesOk, locs.join(', '));
+
+const requiredNewRoutes = [
+  '/communities/cobblestone-creek',
+  '/communities/lanark',
+  '/communities/chinook-gate',
+  '/communities/wildflower',
+  '/closing-costs-fhsa-hbp-alberta',
+  '/airdrie-calgary-housing-market-forecast-2027',
+];
+for (const route of requiredNewRoutes) {
+  const file = path.join(DIST, route.replace(/^\//, ''), 'index.html');
+  check(`${route} prerendered HTML exists`, fs.existsSync(file), file);
+}
+
+const closingHtml = read('dist/closing-costs-fhsa-hbp-alberta/index.html');
+check(
+  'closing-costs page covers Alberta line items, no land transfer tax, CRA December 2026, and required links',
+  closingHtml.includes('no provincial land transfer tax') &&
+    closingHtml.includes('Land Titles') &&
+    closingHtml.includes('FHSA') &&
+    closingHtml.includes('Home Buyers') &&
+    closingHtml.includes('First-Time Home Buyers') &&
+    closingHtml.includes('December 2026') &&
+    closingHtml.includes('/first-time-home-buyer-airdrie') &&
+    closingHtml.includes('/first-time-home-buyer-calgary') &&
+    closingHtml.includes('/gst-on-new-homes-alberta') &&
+    closingHtml.includes('/contact'),
+  titles(closingHtml)[0] || 'missing title'
+);
+
+const forecastHtml = read('dist/airdrie-calgary-housing-market-forecast-2027/index.html');
+check(
+  '2027 forecast page cites dated CREB, AREA, and CMHC figures and required links',
+  forecastHtml.includes('$492,900') &&
+    forecastHtml.includes('$559,500') &&
+    forecastHtml.includes('January 2027') &&
+    forecastHtml.includes('69,200') &&
+    forecastHtml.includes('$839,000') &&
+    forecastHtml.includes('25,000 to 34,000') &&
+    forecastHtml.includes('$1,982') &&
+    forecastHtml.includes('/valuation') &&
+    forecastHtml.includes('/airdrie-realtor') &&
+    forecastHtml.includes('/calgary-realtor') &&
+    forecastHtml.includes('/first-time-home-buyer-airdrie') &&
+    forecastHtml.includes('/contact'),
+  titles(forecastHtml)[0] || 'missing title'
+);
+
+const freeholdHtml = read('dist/freehold-vs-condo-townhome-calgary/index.html');
+check(
+  'freehold page has illustrative monthly cost example',
+  freeholdHtml.includes('Illustrative Monthly Cost Example (Not a Live Listing or Quote)'),
+  'illustrative monthly table present'
+);
+const newBuildHtml = read('dist/buying-a-new-build-in-calgary/index.html');
+check(
+  'new-build page has illustrative deposit and possession walkthrough',
+  newBuildHtml.includes('Illustrative Deposit &amp; Possession Timeline Walkthrough') ||
+    newBuildHtml.includes('Illustrative Deposit & Possession Timeline Walkthrough'),
+  'illustrative deposit walkthrough present'
+);
+
+check(
+  'llms.txt declares primary URL per query cluster',
+  llms.includes('Primary URL per Query Cluster (Canonical Map)') &&
+    llms.includes('https://realtorparth.ca/closing-costs-fhsa-hbp-alberta') &&
+    llms.includes('https://realtorparth.ca/airdrie-calgary-housing-market-forecast-2027') &&
+    llms.includes('https://realtorparth.ca/gst-on-new-homes-alberta') &&
+    llms.includes('https://realtorparth.ca/communities/cobblestone-creek') &&
+    llms.includes('https://realtorparth.ca/communities/lanark') &&
+    llms.includes('https://realtorparth.ca/communities/chinook-gate') &&
+    llms.includes('https://realtorparth.ca/communities/wildflower'),
+  'canonical map present'
+);
+
+const airdrieFirst = read('dist/first-time-home-buyer-airdrie/index.html');
+const calgaryFirst = read('dist/first-time-home-buyer-calgary/index.html');
+check(
+  'first-time buyer pages link closing-cost and forecast primary URLs',
+  airdrieFirst.includes('/closing-costs-fhsa-hbp-alberta') &&
+    calgaryFirst.includes('/closing-costs-fhsa-hbp-alberta') &&
+    airdrieFirst.includes('/airdrie-calgary-housing-market-forecast-2027') &&
+    calgaryFirst.includes('/airdrie-calgary-housing-market-forecast-2027'),
+  'primary URLs linked from first-time buyer pages'
+);
 
 const assetsOk = ['logo_blck.jpeg', 'og-image.webp', 'hero.webp'].every((name) => fs.existsSync(path.join(DIST, name)));
 check('static assets kept', assetsOk && fs.existsSync(path.join(DIST, 'assets')), 'logo, og-image, hero, /assets');

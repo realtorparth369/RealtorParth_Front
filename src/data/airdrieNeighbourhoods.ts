@@ -37,6 +37,8 @@ export const AIRDRIE_NEIGHBOURHOOD_LINKS = [
   { to: '/first-time-home-buyer-airdrie', label: 'First-time home buyer Airdrie guide' },
   { to: '/gst-on-new-homes-alberta', label: 'GST calculator and new-home GST guide' },
   { to: '/freehold-vs-condo-townhome-calgary', label: 'Freehold vs condo townhome' },
+  { to: '/closing-costs-fhsa-hbp-alberta', label: 'Closing costs, FHSA, and HBP in Alberta' },
+  { to: '/buying-a-new-build-in-calgary', label: 'New-build deposits and quick possession' },
   { to: '/airdrie-home-buying-faq', label: 'Airdrie home buying FAQ' },
   { to: '/resources/calculators', label: 'Buyer calculators and checklist' },
   { to: '/blog', label: 'Calgary and Airdrie real estate blog' },
