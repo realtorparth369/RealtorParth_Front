@@ -77,7 +77,7 @@ export default function FeaturedListings() {
             Featured <span className="text-bronze">Properties</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto">
-            Discover exceptional properties across top neighborhoods
+            Current office listings in Airdrie and Calgary. Confirm price, fees, and availability before you rely on any figure.
           </p>
         </div>
 

@@ -113,9 +113,14 @@ export default function InvestmentCalculatorModal({ isOpen, onClose }: Props) {
         >
           {/* HEADER */}
           <div className="flex justify-between items-center px-6 py-4 border-b">
-            <h2 className="text-2xl font-bold text-charcoal-dark">
-              Investment Property Calculator
-            </h2>
+            <div>
+              <h2 className="text-2xl font-bold text-charcoal-dark">
+                Investment Property Calculator
+              </h2>
+              <p className="text-xs text-charcoal-light mt-1">
+                Parth Brahmbhatt, REALTOR® · Diamond Realty & Associates Ltd.
+              </p>
+            </div>
             <button onClick={onClose}>
               <X className="w-6 h-6 text-charcoal-light hover:text-charcoal-dark" />
             </button>

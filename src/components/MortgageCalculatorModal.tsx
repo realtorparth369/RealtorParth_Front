@@ -25,7 +25,10 @@ export default function MortgageCalculatorModal({ isOpen, onClose }: Props) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
             <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95">
                 <div className="flex items-center justify-between p-6 border-b border-gray-100">
-                    <h3 className="text-xl font-bold text-charcoal-dark">Mortgage Calculator</h3>
+                    <div>
+                        <h3 className="text-xl font-bold text-charcoal-dark">Mortgage Calculator</h3>
+                        <p className="text-xs text-gray-500">Parth Brahmbhatt, REALTOR® · Diamond Realty & Associates Ltd.</p>
+                    </div>
                     <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
                         <X className="w-5 h-5 text-gray-400" />
                     </button>

@@ -98,7 +98,7 @@ export default function Header() {
                 <Link to="/resources/community-quiz" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-bronze">Community Match Quiz</Link>
                 <Link to="/resources/calculators" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-bronze">Calculators</Link>
                 <Link to="/resources/guides" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-bronze">Guides</Link>
-                <Link to="/userresources" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-bronze">PDF'S</Link>
+                <Link to="/userresources" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-bronze">PDFs</Link>
                 <Link to="/faq" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-bronze">FAQ</Link>
                 <Link to="/valuation" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-bronze border-t border-gray-50">Free Home Valuation</Link>
                 {/* <Link to="/investmentanalysis" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-bronze border-t border-gray-50">Investment Analysis</Link> */}
@@ -161,7 +161,7 @@ export default function Header() {
                     <Link to="/resources/community-quiz" className={mobileLinkClass('/resources/community-quiz')} onClick={() => setMobileMenuOpen(false)}>Community Quiz</Link>
                     <Link to="/resources/calculators" className={mobileLinkClass('/resources/calculators')} onClick={() => setMobileMenuOpen(false)}>Calculators</Link>
                     <Link to="/resources/guides" className={mobileLinkClass('/resources/guides')} onClick={() => setMobileMenuOpen(false)}>Guides</Link>
-                    <Link to="/userresources" className={mobileLinkClass('/userresources')} onClick={() => setMobileMenuOpen(false)}>PDFS's</Link>
+                    <Link to="/userresources" className={mobileLinkClass('/userresources')} onClick={() => setMobileMenuOpen(false)}>PDFs</Link>
                     <Link to="/faq" className={mobileLinkClass('/faq')} onClick={() => setMobileMenuOpen(false)}>FAQ</Link>
                     <Link to="/valuation" className={mobileLinkClass('/valuation')} onClick={() => setMobileMenuOpen(false)}>Free Home Valuation</Link>
                     {/* <Link to="/investmentanalysis" className={mobileLinkClass('/investmentanalysis')} onClick={() => setMobileMenuOpen(false)}>Investment Analysis</Link> */}

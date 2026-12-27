@@ -15,6 +15,7 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
   const [legalFees, setLegalFees] = useState(1500);
   const [homeInspection, setHomeInspection] = useState(400);
   const [movingCosts, setMovingCosts] = useState(1000);
+  const [landTitleFees, setLandTitleFees] = useState(0);
 
   const [titleInsurance, setTitleInsurance] = useState(0);
   const [appraisalFee, setAppraisalFee] = useState(0);
@@ -34,6 +35,7 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
       legalFees +
       homeInspection +
       movingCosts +
+      landTitleFees +
       titleInsurance +
       appraisalFee +
       mortgageInsurance +
@@ -46,6 +48,7 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
     legalFees,
     homeInspection,
     movingCosts,
+    landTitleFees,
     titleInsurance,
     appraisalFee,
     mortgageInsurance,
@@ -61,6 +64,7 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
       setLegalFees(1500);
       setHomeInspection(400);
       setMovingCosts(1000);
+      setLandTitleFees(0);
       setTitleInsurance(0);
       setAppraisalFee(0);
       setMortgageInsurance(0);
@@ -95,9 +99,14 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
         >
           {/* HEADER */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 shrink-0">
-            <h2 className="text-2xl font-bold text-charcoal-dark">
-              Closing Cost Calculator
-            </h2>
+            <div>
+              <h2 className="text-2xl font-bold text-charcoal-dark">
+                Closing Cost Calculator
+              </h2>
+              <p className="text-xs text-charcoal-light mt-1">
+                Parth Brahmbhatt, REALTOR® · Diamond Realty & Associates Ltd.
+              </p>
+            </div>
             <button onClick={onClose}>
               <X className="w-6 h-6 text-charcoal-light hover:text-charcoal-dark" />
             </button>
@@ -111,7 +120,16 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
               <Input label="Legal Fees ($)" value={legalFees} setValue={setLegalFees} />
               <Input label="Home Inspection ($)" value={homeInspection} setValue={setHomeInspection} />
               <Input label="Moving Costs ($)" value={movingCosts} setValue={setMovingCosts} />
+              <Input
+                label="Alberta Land Title Registration Fees ($)"
+                value={landTitleFees}
+                setValue={setLandTitleFees}
+              />
             </div>
+            <p className="text-sm text-gray-500">
+              Alberta does not have a provincial land transfer tax. Buyers typically pay Alberta Land Title Registration Fees.
+              Enter the current Land Titles amount from your lawyer or the Alberta Land Titles fee schedule. This calculator does not invent that fee.
+            </p>
 
             {/* ADVANCED TOGGLE */}
             <button
@@ -142,7 +160,7 @@ export default function ClosingCostCalculatorModal({ isOpen, onClose }: Props) {
             {totalCost !== null && (
               <div className="space-y-4">
                 <div className="grid sm:grid-cols-3 gap-4">
-                  <ResultCard title="Alberta land transfer tax" value={0} />
+                  <ResultCard title="Alberta Land Title Registration Fees" value={landTitleFees} />
                   <ResultCard title="Legal Fees" value={legalFees} />
                   <div className="bg-bronze/10 p-5 rounded-2xl text-center">
                     <p className="text-charcoal-light text-sm">Total Closing Cost</p>

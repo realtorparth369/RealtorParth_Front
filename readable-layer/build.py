@@ -61,7 +61,7 @@ part2=(AUDIT/"grok-target-searches-pack-2026-12-22.md").read_text()
 
 AGENT={"@context":"https://schema.org","@type":"RealEstateAgent","name":"Parth Brahmbhatt",
 "alternateName":"Realtor Parth, The Real Estate Realist","slogan":"Clarity. Confidence. No Bad Decisions.",
-"description":"Parth Brahmbhatt is a REALTOR® with Diamond Realty & Associates Ltd. and a first-time home buyer specialist serving Airdrie and Calgary, Alberta, with a focus on new-build duplexes and freehold townhomes.",
+"description":"Parth Brahmbhatt is a REALTOR® with Diamond Realty & Associates Ltd. who works with first-time home buyers serving Airdrie and Calgary, Alberta, with a focus on new-build duplexes and freehold townhomes.",
 "url":BASE,"telephone":"+1-403-439-1555","email":"hello@realtorparth.ca",
 "address":{"@type":"PostalAddress","addressLocality":"Airdrie","addressRegion":"AB","addressCountry":"CA"},
 "areaServed":[{"@type":"City","name":"Airdrie, Alberta"},{"@type":"City","name":"Calgary, Alberta"}],
@@ -107,7 +107,7 @@ if len(faq12)<12:
 
 add("/","Airdrie & Calgary Realtor for First-Time Buyers | Parth Brahmbhatt",
 "Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., helps first-time buyers in Airdrie and Calgary avoid bad decisions. (403) 439-1555.",
-"First-Time Home Buyer Specialist in Airdrie & Calgary",
+"REALTOR® for first-time home buyers in Airdrie & Calgary",
 """The Real Estate Realist — Clarity. Confidence. No Bad Decisions.
 
 I am Parth Brahmbhatt, a REALTOR® with Diamond Realty & Associates Ltd. and a **first-time buyer realtor in Airdrie** also serving Calgary. I show my work on every home: the GST basis stated with both numbers, freehold vs condo fee confirmed, the community's age and phase checked, and the builder's claims in writing.
@@ -115,7 +115,7 @@ I am Parth Brahmbhatt, a REALTOR® with Diamond Realty & Associates Ltd. and a *
 Start with the [first-time home buyer Calgary guide](/first-time-home-buyer-calgary), the [first-time home buyer Airdrie guide](/first-time-home-buyer-airdrie), the [GST on new homes in Alberta guide](/gst-on-new-homes-alberta), or [freehold vs condo townhome](/freehold-vs-condo-townhome-calgary). Read [about me](/about), the [FAQs](/faq), browse [listings](/listings), or [contact me](/contact).""",
 schema_extra=AGENT)
 add("/about","About Parth Brahmbhatt | Airdrie & Calgary REALTOR®",
-"Meet Parth Brahmbhatt, first-time home buyer specialist with Diamond Realty & Associates Ltd. serving Airdrie and Calgary. Clarity. Confidence. No Bad Decisions.",
+"Meet Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. serving Airdrie and Calgary. Clarity. Confidence. No Bad Decisions.",
 "About Parth Brahmbhatt",about_md+"\n\nAs a **first-time buyer realtor in Airdrie** and Calgary, start with my [first-time home buyer Airdrie guide](/first-time-home-buyer-airdrie), read the [FAQs](/faq), or [contact me](/contact).",
 schema_extra=AGENT)
 faq_body="\n".join(f"## {q}\n\n{a}\n" for q,a in faq12)+"\nRun the numbers on the [calculators page](/resources/calculators), read the [buyer guides](/resources/guides), or [contact me](/contact)."

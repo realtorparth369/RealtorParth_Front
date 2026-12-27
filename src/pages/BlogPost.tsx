@@ -231,7 +231,7 @@ export default function BlogPost() {
             <div className="flex flex-wrap items-center justify-center gap-6 text-charcoal-light">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4" />
-                <span>{blog.author || 'Parth Brahmbhatt'}</span>
+                <span>{blog.author || 'Parth Brahmbhatt'}, REALTOR® · Diamond Realty & Associates Ltd.</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -344,6 +344,10 @@ export default function BlogPost() {
               </ReactMarkdown>
             </div>
           </div>
+          <p className="mt-8 text-sm text-charcoal-light text-center">
+            Written for readers of Realtor Parth. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., serving Airdrie and Calgary, Alberta.
+            This article is general information, not legal, tax, or mortgage advice.
+          </p>
         </article>
       </main>
     </>

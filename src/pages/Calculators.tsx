@@ -23,7 +23,8 @@ export default function Calculators() {
                         Real Estate Calculators
                     </h2>
                     <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Plan your purchase and investments with precision.
+                        Planning tools from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd.
+                        These calculators are estimates only. Confirm figures with your lawyer, lender, or accountant.
                     </p>
                 </div>
 
@@ -58,7 +59,7 @@ export default function Calculators() {
                     <CalculatorCard
                         icon={<FileText className="w-6 h-6" />}
                         title="Closing Cost Calculator"
-                        desc="Estimate legal fees, taxes, insurance, and total closing costs."
+                        desc="Estimate legal fees, Alberta Land Title Registration Fees, insurance, and total closing costs."
                         onClick={() => setClosingCostModalOpen(true)}
                     />
                 </div>

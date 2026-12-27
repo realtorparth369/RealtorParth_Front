@@ -371,7 +371,7 @@ const questions: Question[] = [
 
     {
         id: 9,
-        question: "What type of neighborhood do you prefer?",
+        question: "What type of neighbourhood do you prefer?",
         options: [
             {
                 label: "Brand New Homes",
@@ -516,7 +516,7 @@ const communityDetails: Record<
         name: "Luxury Estate Living",
 
         desc:
-            "You prefer upscale homes, spacious layouts, premium finishes, quiet neighborhoods, and an elevated lifestyle experience."
+            "You prefer upscale homes, spacious layouts, premium finishes, quiet neighbourhoods, and an elevated lifestyle experience."
 
     },
     'kings-heights': {
@@ -540,12 +540,12 @@ const communityDetails: Record<
         name: "Family-Focused Community",
 
         desc:
-            "You prioritize schools, parks, family-friendly streets, spacious homes, and welcoming neighborhoods ideal for growing families."
+            "You prioritize schools, parks, family-friendly streets, spacious homes, and welcoming neighbourhoods ideal for growing families."
 
     },
     'thorburn': {
 
-        name: "Established Neighborhood Charm",
+        name: "Established Neighbourhood Charm",
 
         desc:
             "You appreciate mature communities, larger lots, quiet streets, long-term value, and homes with character."

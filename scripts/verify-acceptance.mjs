@@ -196,8 +196,37 @@ check('schema sameAs realtorparthca', about.includes('https://www.instagram.com/
 
 const sitemap = read('dist/sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-check('sitemap.xml = 15 URLs', locs.length === 15, `count=${locs.length}`);
+check('sitemap.xml includes pack URLs plus local landing pages', locs.length === 17, `count=${locs.length}`);
+check('sitemap has airdrie-realtor and calgary-realtor', sitemap.includes('https://realtorparth.ca/airdrie-realtor') && sitemap.includes('https://realtorparth.ca/calgary-realtor'), locs.join(', '));
 check('sitemap has no /sitemap or /favorites', !sitemap.includes('/sitemap</loc>') && !sitemap.includes('/favorites'), locs.join(', '));
+
+const htmlFiles = distFiles.filter((file) => file.endsWith('.html'));
+const missingGtm = htmlFiles.filter((file) => {
+  const text = fs.readFileSync(file, 'utf8');
+  return !text.includes('GTM-PLBPVZLX') || !text.includes('googletagmanager.com/ns.html?id=GTM-PLBPVZLX');
+}).map((file) => path.relative(DIST, file));
+check('GTM-PLBPVZLX in every prerendered HTML file', missingGtm.length === 0, missingGtm.join(', ') || `${htmlFiles.length} HTML files`);
+
+for (const route of ['/airdrie-realtor', '/calgary-realtor']) {
+  const html = read(`dist${route}/index.html`);
+  const title = titles(html)[0] || '';
+  const desc = metas(html, 'description');
+  const canon = canonical(html);
+  check(
+    `${route} title/description/canonical/JSON-LD`,
+    Boolean(title) && Boolean(desc) && canon === `https://realtorparth.ca${route}` && html.includes('RealEstateAgent') && html.includes('FAQPage') && html.includes('BreadcrumbList') && html.includes('Diamond Realty'),
+    `title=${title} canon=${canon}`
+  );
+}
+
+const fabricated = [];
+for (const file of distFiles) {
+  const text = fs.readFileSync(file, 'utf8');
+  if (text.includes('$624,900') || text.includes('36 Days') || text.includes('218 Active') || text.includes('Fast response guaranteed') || text.includes('First-Time Home Buyer Specialist') || text.includes('first-time home buyer specialist')) {
+    fabricated.push(path.relative(DIST, file));
+  }
+}
+check('No fabricated Market Pulse stats or banned specialist/guarantee phrases', fabricated.length === 0, fabricated.join(', ') || 'clean');
 
 const robots = read('dist/robots.txt');
 const packRobots = read('readable-layer/html/robots.txt');

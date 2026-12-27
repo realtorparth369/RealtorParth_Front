@@ -5,6 +5,8 @@ import { absoluteUrl } from '../constants/site';
 const LINKS = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Parth' },
+  { to: '/airdrie-realtor', label: 'Airdrie realtor' },
+  { to: '/calgary-realtor', label: 'Calgary realtor' },
   { to: '/listings', label: 'Airdrie & Calgary listings' },
   { to: '/blog', label: 'Blog' },
   { to: '/faq', label: 'FAQ' },

@@ -4,6 +4,8 @@ import { absoluteUrl } from '../constants/site';
 import { generateLocalBusiness } from '../utils/schema';
 
 const LINKS = [
+  { to: '/airdrie-realtor', label: 'Airdrie realtor' },
+  { to: '/calgary-realtor', label: 'Calgary realtor' },
   { to: '/resources/guides', label: 'First-time home buyer guides' },
   { to: '/first-time-home-buyer-calgary', label: 'First-time home buyer Calgary' },
   { to: '/first-time-home-buyer-airdrie', label: 'First-time home buyer Airdrie' },

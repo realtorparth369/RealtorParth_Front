@@ -85,6 +85,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const PackGuidePage = lazy(() => import('./pages/PackGuidePage'));
 const CommunitiesIndex = lazy(() => import('./pages/CommunitiesIndex'));
 const ResourcesHub = lazy(() => import('./pages/ResourcesHub'));
+const LocalLandingPage = lazy(() => import('./pages/LocalLandingPage'));
 
 // ================= LOADING =================
 function LoadingPage() {
@@ -222,6 +223,24 @@ function AppContent() {
             element={
               <Suspense fallback={<LoadingPage />}>
                 <About />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/airdrie-realtor"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <LocalLandingPage path="/airdrie-realtor" />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/calgary-realtor"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <LocalLandingPage path="/calgary-realtor" />
               </Suspense>
             }
           />
