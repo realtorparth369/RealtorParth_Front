@@ -34,7 +34,13 @@ export const AIRDRIE_NEIGHBOURHOOD_LINKS = [
   { to: '/listings', label: 'Airdrie and Calgary listings' },
   { to: '/valuation', label: 'Request a home valuation' },
   { to: '/airdrie-realtor', label: 'Airdrie realtor page' },
+  { to: '/first-time-home-buyer-airdrie', label: 'First-time home buyer Airdrie guide' },
+  { to: '/gst-on-new-homes-alberta', label: 'GST calculator and new-home GST guide' },
+  { to: '/freehold-vs-condo-townhome-calgary', label: 'Freehold vs condo townhome' },
+  { to: '/airdrie-home-buying-faq', label: 'Airdrie home buying FAQ' },
+  { to: '/resources/calculators', label: 'Buyer calculators and checklist' },
   { to: '/blog', label: 'Calgary and Airdrie real estate blog' },
+  { to: '/contact', label: 'Contact Parth Brahmbhatt' },
 ];
 
 export function getAirdrieNeighbourhood(slug: string | undefined): AirdrieNeighbourhoodPage | undefined {

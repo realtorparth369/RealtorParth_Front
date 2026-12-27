@@ -202,7 +202,7 @@ const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 const lastmods = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
 check('sitemap.xml is valid urlset XML', sitemap.includes('<urlset') && sitemap.includes('</urlset>') && locs.length === lastmods.length, `urls=${locs.length}`);
 check('sitemap.xml keeps 17+ clean URLs', locs.length >= 17, `count=${locs.length}`);
-check('sitemap lastmod is 2026-12-26', lastmods.every((value) => value === '2026-12-26'), lastmods.join(', '));
+check('sitemap lastmod is 2026-12-27', lastmods.every((value) => value === '2026-12-27'), lastmods.join(', '));
 check('sitemap has airdrie-realtor and calgary-realtor', sitemap.includes('https://realtorparth.ca/airdrie-realtor') && sitemap.includes('https://realtorparth.ca/calgary-realtor'), locs.join(', '));
 check('sitemap has dated blog posts', sitemap.includes('/blog/gst-new-homes-alberta-notes') && sitemap.includes('/blog/first-time-buying-airdrie-calgary') && sitemap.includes('/blog/freehold-condo-townhomes-calgary-airdrie'), locs.join(', '));
 check(
@@ -402,6 +402,63 @@ check(
   listingsDated ? listingsInSitemap : !listingsInSitemap && /noindex,\s*follow/.test(listingsHtml),
   listingsDated ? 'dated MLS entries present; listings kept in sitemap' : 'thin stub removed from sitemap and noindexed'
 );
+
+const bannedMarket = [];
+for (const file of distFiles) {
+  const text = fs.readFileSync(file, 'utf8');
+  if (
+    text.includes('$559,500') ||
+    text.includes('$576,900') ||
+    text.includes('$383') ||
+    text.includes('1 in 9') ||
+    text.includes('67 sales') ||
+    text.includes('7% on the first') ||
+    text.includes('checked homes under $500,000') ||
+    text.includes('freehold homes under $500,000') ||
+    text.includes("don't buy") ||
+    text.includes('hidden number')
+  ) {
+    bannedMarket.push(path.relative(DIST, file));
+  }
+}
+check('No unverified market stats, $500K listing promises, or banned builder phrases', bannedMarket.length === 0, bannedMarket.join(', ') || 'clean');
+
+const strengthened = [
+  '/first-time-home-buyer-calgary',
+  '/first-time-home-buyer-airdrie',
+  '/gst-on-new-homes-alberta',
+  '/freehold-vs-condo-townhome-calgary',
+  '/buying-a-new-build-in-calgary',
+  '/valuation',
+  '/communities/coopers-crossing',
+  '/communities/bayside',
+  '/communities/windsong',
+  '/communities/kings-heights',
+  '/communities/reunion',
+];
+for (const route of strengthened) {
+  const html = read(`dist${route}/index.html`);
+  const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || '';
+  const text = main.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const first100 = text.split(' ').slice(0, 100).join(' ');
+  const faqBlocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+    .map((match) => {
+      try { return JSON.parse(match[1]); } catch { return null; }
+    })
+    .filter((node) => node && node['@type'] === 'FAQPage');
+  const faqs = faqBlocks.flatMap((node) => node.mainEntity || []);
+  const faqVisible = faqs.every((item) => html.includes(item.name) && html.includes(item.acceptedAnswer.text));
+  check(
+    `${route} first-100-word answer, visible FAQ match, CTA, and internal links`,
+    first100.length > 40 &&
+      faqVisible &&
+      faqs.length >= 4 &&
+      (html.includes('/gst-on-new-homes-alberta') || html.includes('/resources/calculators') || html.includes('/valuation') || html.includes('/contact')) &&
+      html.includes('/contact') &&
+      html.includes('@realtorparthca'),
+    `faqs=${faqs.length} visible=${faqVisible} first100=${first100.slice(0, 80)}`
+  );
+}
 
 const sitemapRoutesOk = locs.every((loc) => {
   const route = loc.replace('https://realtorparth.ca', '') || '/';

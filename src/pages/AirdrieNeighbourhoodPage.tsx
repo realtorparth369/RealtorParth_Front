@@ -143,10 +143,16 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
                 Contact Parth
               </Link>
               <Link
-                to="/listings"
+                to="/gst-on-new-homes-alberta"
                 className="px-5 py-2.5 rounded-full border border-charcoal-dark text-charcoal-dark font-semibold hover:bg-charcoal-dark hover:text-white"
               >
-                Browse listings
+                GST calculator
+              </Link>
+              <Link
+                to="/valuation"
+                className="px-5 py-2.5 rounded-full border border-charcoal-dark text-charcoal-dark font-semibold hover:bg-charcoal-dark hover:text-white"
+              >
+                Home valuation
               </Link>
             </div>
           </aside>
