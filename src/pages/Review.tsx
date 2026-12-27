@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react';
 import SEOHead from '../components/SEOHead';
 
-// Temporary Google search link. Replace with the verified Google review URL
-// (https://search.google.com/local/writereview?placeid=... or https://g.page/r/.../review)
-// once the Google Business Profile is verified.
+// Verified Google Business Profile one-tap review deep link for the live
+// "Realtor Parth" listing (Place ID ChIJT-iiwsG5uAgRsKO3xuBPuJI).
 export const GOOGLE_REVIEW_URL =
-  'https://www.google.com/search?q=Parth+Brahmbhatt+REALTOR+Diamond+Realty+Airdrie';
+  'https://search.google.com/local/writereview?placeid=ChIJT-iiwsG5uAgRsKO3xuBPuJI';
 
 export const REVIEW_TITLE = 'Share Your Experience with Parth Brahmbhatt | Realtor Parth';
 export const REVIEW_DESCRIPTION =
