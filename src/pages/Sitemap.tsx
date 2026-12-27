@@ -42,6 +42,7 @@ export default function Sitemap() {
             icon: HelpCircle,
             links: [
                 { label: 'Frequently Asked Questions', path: '/faq' },
+                { label: 'Airdrie Home Buying FAQ', path: '/airdrie-home-buying-faq' },
                 { label: 'Sitemap', path: '/sitemap' },
             ]
         }

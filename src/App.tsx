@@ -237,6 +237,15 @@ function AppContent() {
           />
 
           <Route
+            path="/airdrie-home-buying-faq"
+            element={
+              <Suspense fallback={<LoadingPage />}>
+                <LocalLandingPage path="/airdrie-home-buying-faq" />
+              </Suspense>
+            }
+          />
+
+          <Route
             path="/calgary-realtor"
             element={
               <Suspense fallback={<LoadingPage />}>

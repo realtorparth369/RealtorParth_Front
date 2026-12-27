@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+
 export const NON_SOLICITATION =
   'This page is general information for people researching a purchase or sale. It is not intended to solicit buyers or sellers who are already under contract with a brokerage.';
 
@@ -98,6 +100,7 @@ export const LOCAL_LANDING_PAGES = {
     relatedLinks: [
       { to: '/listings', label: 'View homes for sale' },
       { to: '/calgary-realtor', label: 'Calgary realtor page' },
+      { to: '/airdrie-home-buying-faq', label: 'Airdrie home buying FAQ: costs, communities, and commuting' },
       { to: '/first-time-home-buyer-airdrie', label: 'First-time home buyer Airdrie guide' },
       { to: '/communities', label: 'Airdrie community guides' },
       { to: '/valuation', label: 'Request a home valuation' },
@@ -219,6 +222,10 @@ export const LOCAL_LANDING_PAGES = {
   },
 };
 
+LOCAL_LANDING_PAGES['/airdrie-home-buying-faq'] = JSON.parse(
+  fs.readFileSync(new URL('../src/data/airdrieHomeBuyingFaq.json', import.meta.url), 'utf8')
+);
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -236,7 +243,7 @@ export function renderLocalLandingHtml(page, { site, agent, breadcrumb }) {
     mainEntity: page.faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      acceptedAnswer: { '@type': 'Answer', text: faq.fullAnswer || faq.answer },
     })),
   };
   const schemas = [
@@ -258,9 +265,19 @@ export function renderLocalLandingHtml(page, { site, agent, breadcrumb }) {
     })
     .join('\n');
 
-  const faqs = page.faqs
+  const detailed = Boolean(page.sources);
+  const faqs = detailed
+    ? page.faqs.map((faq, index) => {
+        const bullets = faq.bullets ? '<ul>' + faq.bullets.map((b) => '<li>' + escapeHtml(b) + '</li>').join('') + '</ul>' : '';
+        const after = (faq.after || []).map((a) => '<p>' + escapeHtml(a) + '</p>').join('');
+        const faqLinks = faq.links
+          ? '<p>' + faq.links.map((l) => '<a href="' + escapeHtml(l.to) + '">' + escapeHtml(l.label) + '</a>').join(' · ') + '</p>'
+          : '';
+        return '<section id="question-' + (index + 1) + '"><h2>' + escapeHtml(faq.question) + '</h2><p>' + escapeHtml(faq.answer) + '</p>' + bullets + after + faqLinks + '</section>';
+      }).join('')
+    : (page.faqs
     .map((faq) => `<h3>${escapeHtml(faq.question)}</h3>\n<p>${escapeHtml(faq.answer)}</p>`)
-    .join('\n');
+    .join('\n'));
 
   const links = page.relatedLinks
     .map((link) => `<li><a href="${link.to}">${escapeHtml(link.label)}</a></li>`)
@@ -298,10 +315,11 @@ ${schemaHtml}
 <p>${escapeHtml(page.intro)}</p>
 <p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. Call or text <a href="tel:+14034391555">(403) 439-1555</a> or email <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a>.</p>
 ${sections}
-<h2>Questions people ask</h2>
+${detailed ? '<nav aria-label="On this page"><h2>On this page</h2><ul>' + page.faqs.map((faq, index) => '<li><a href="#question-' + (index + 1) + '">' + escapeHtml(faq.question) + '</a></li>').join('') + '</ul></nav>' : '<h2>Questions people ask</h2>'}
 ${faqs}
 <h2>Related pages</h2>
 <ul>${links}</ul>
+${detailed ? '<h2>Sources</h2><ul>' + page.sources.map((s) => '<li><a href="' + escapeHtml(s.to) + '">' + escapeHtml(s.label) + '</a></li>').join('') + '</ul>' : ''}
 <p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. Serving Airdrie and Calgary, Alberta. Website: <a href="https://realtorparth.ca">https://realtorparth.ca</a></p>
 <p>${escapeHtml(NON_SOLICITATION)}</p>
 <p>General information only. This is not legal, tax, mortgage, or insurance advice. Confirm current program rules and listing details before you rely on them.</p>

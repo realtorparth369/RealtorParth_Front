@@ -1,6 +1,12 @@
+import airdrieHomeBuyingFaq from './airdrieHomeBuyingFaq.json';
+
 export interface LocalLandingFaq {
   question: string;
   answer: string;
+  bullets?: string[];
+  after?: string[];
+  links?: LocalLandingLink[];
+  fullAnswer?: string;
 }
 
 export interface LocalLandingSection {
@@ -15,7 +21,7 @@ export interface LocalLandingLink {
 }
 
 export interface LocalLandingPage {
-  path: '/airdrie-realtor' | '/calgary-realtor';
+  path: '/airdrie-realtor' | '/calgary-realtor' | '/airdrie-home-buying-faq';
   title: string;
   description: string;
   eyebrow: string;
@@ -25,6 +31,7 @@ export interface LocalLandingPage {
   sections: LocalLandingSection[];
   faqs: LocalLandingFaq[];
   relatedLinks: LocalLandingLink[];
+  sources?: LocalLandingLink[];
 }
 
 export const NON_SOLICITATION =
@@ -127,6 +134,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
     relatedLinks: [
       { to: '/listings', label: 'View homes for sale' },
       { to: '/calgary-realtor', label: 'Calgary realtor page' },
+      { to: '/airdrie-home-buying-faq', label: 'Airdrie home buying FAQ: costs, communities, and commuting' },
       { to: '/first-time-home-buyer-airdrie', label: 'First-time home buyer Airdrie guide' },
       { to: '/communities', label: 'Airdrie community guides' },
       { to: '/valuation', label: 'Request a home valuation' },
@@ -246,6 +254,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       { to: '/contact', label: 'Contact Parth' },
     ],
   },
+  '/airdrie-home-buying-faq': airdrieHomeBuyingFaq as LocalLandingPage,
 };
 
 export function getLocalLandingPage(pathname: string): LocalLandingPage | undefined {
