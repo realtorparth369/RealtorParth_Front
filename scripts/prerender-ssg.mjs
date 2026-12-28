@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { injectGtm } from './gtm.mjs';
+import { SITE_FOOTER_HTML, SITE_HEADER_HTML, SITE_SHELL_CSS } from './siteShell.mjs';
 import { LOCAL_LANDING_PAGES, renderLocalLandingHtml } from './localLandingPages.mjs';
 import {
   AIRDRIE_NEIGHBOURHOODS,
@@ -112,31 +113,20 @@ function extraPage({ title, description, canonical, h1, body, schemas = [], robo
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${SITE}/og-image.webp">
 <link rel="icon" href="/realtor-parth-logo-gold.svg">
-<style>body{font-family:Inter,system-ui,sans-serif;background:#FAF7EF;color:#111827;line-height:1.65;margin:0}
-header,footer{background:#111827;color:#FAF7EF;padding:1rem}header a,footer a{color:#FAF7EF;margin-right:1rem}
-.pack-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-bottom:.6rem}.pack-brand img{height:42px;width:auto}.pack-brand span{color:#FAF7EF;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.brokerage-logo-wrap{margin:0 0 .75rem}.brokerage-logo-wrap a{display:inline-flex;align-items:center;margin-right:0}.brokerage-logo,.brokerage-logo-wrap img{height:48px;width:auto;max-height:48px;max-width:100%;object-fit:contain;display:block}
+<link rel="stylesheet" href="/redesign.css">
+<style>body{font-family:Inter,system-ui,sans-serif;background:#FAF7EF;color:rgb(17,24,39);line-height:1.65;margin:0;font-size:17px}
+${SITE_SHELL_CSS}
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
 a{color:#7a5f2e}</style>
 ${schemaHtml}
 </head>
 <body>
-<header><a class="pack-brand" href="/"><img src="/realtor-parth-logo-gold.svg" alt="RP logo" width="42" height="50"><span>Realtor Parth · The Real Estate Realist</span></a>
-<nav>
-<a href="/">Home</a><a href="/about">About</a><a href="/airdrie-realtor">Airdrie realtor</a>
-<a href="/calgary-realtor">Calgary realtor</a><a href="/faq">FAQ</a><a href="/listings">Listings</a>
-<a href="/communities">Communities</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
-</nav></header>
+${SITE_HEADER_HTML}
 <main>
 <h1>${escapeHtml(h1)}</h1>
 ${body}
 </main>
-<footer>
-<div class="brokerage-logo-wrap"><a href="https://diamondre.ca/" target="_blank" rel="noopener noreferrer"><img class="brokerage-logo" src="/diamond-realty-logo-white.png" alt="Diamond Realty &amp; Associates Ltd." loading="lazy" width="108" height="48"></a></div>
-<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
-Call or text <a href="tel:+14034391555">(403) 439-1555</a> · <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a> ·
-<a href="https://www.instagram.com/realtorparthca">Instagram @realtorparthca</a></p>
-</footer>
+${SITE_FOOTER_HTML}
 </body></html>`;
 }
 
@@ -527,7 +517,7 @@ async function main() {
       description: review.description,
       url: review.canonical,
     }],
-  }).replace(/<body>[\s\S]*<\/body>/i, () => '<body>' + review.body + '</body>');
+  }).replace(/<body>[\s\S]*<\/body>/i, () => `<body>${SITE_HEADER_HTML}${review.body}${SITE_FOOTER_HTML}</body>`);
   const reviewOut = distFile('/review');
   fs.mkdirSync(path.dirname(reviewOut), { recursive: true });
   fs.writeFileSync(reviewOut, mergePackPage(reviewHtml, assetTags));

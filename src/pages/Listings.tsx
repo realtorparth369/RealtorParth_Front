@@ -126,8 +126,8 @@ export default function Listings() {
             <button
               onClick={() => setShowFilters(true)}
               className="flex items-center gap-2 px-6 py-3 rounded-full
-                         border border-bronze text-bronze font-semibold
-                         hover:bg-bronze hover:text-white transition-all duration-300"
+                         border border-charcoal-dark text-charcoal-dark font-semibold
+                         hover:bg-bronze hover:text-[#111827] hover:border-bronze transition-all duration-300"
             >
               <SlidersHorizontal className="w-5 h-5" />
               Filters
@@ -182,7 +182,8 @@ export default function Listings() {
         <div
           className={`fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl
                       transform transition-transform duration-500 ease-in-out z-50
-                      ${showFilters ? 'translate-x-0' : 'translate-x-full'}`}
+                      ${showFilters ? 'translate-x-0' : 'translate-x-full invisible'}`}
+          aria-hidden={!showFilters}
         >
           <div className="p-8 h-full overflow-y-auto">
 
@@ -237,8 +238,8 @@ export default function Listings() {
                         onClick={() => setBedrooms(value)}
                         className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 border
                         ${isActive
-                            ? 'bg-bronze text-white border-bronze shadow-lg'
-                            : 'border-gray-300 text-charcoal hover:border-bronze hover:text-bronze'
+                            ? 'bg-bronze text-[#111827] border-bronze shadow-lg'
+                            : 'border-gray-300 text-charcoal hover:border-bronze hover:text-charcoal-dark'
                           }`}
                       >
                         {labels[index]}
@@ -266,8 +267,8 @@ export default function Listings() {
                         onClick={() => setBathrooms(value)}
                         className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 border
                         ${isActive
-                            ? 'bg-bronze text-white border-bronze shadow-lg'
-                            : 'border-gray-300 text-charcoal hover:border-bronze hover:text-bronze'
+                            ? 'bg-bronze text-[#111827] border-bronze shadow-lg'
+                            : 'border-gray-300 text-charcoal hover:border-bronze hover:text-charcoal-dark'
                           }`}
                       >
                         {labels[index]}

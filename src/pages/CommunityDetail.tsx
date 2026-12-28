@@ -234,7 +234,7 @@ export default function CommunityDetail() {
                 <h3 className="text-xl font-bold mb-4">
                   Interested in {data.community}?
                 </h3>
-                <button className="w-full py-3 bg-bronze rounded-xl font-bold mb-4">
+                <button className="w-full py-3 bg-bronze text-[#111827] rounded-xl font-bold mb-4 hover:bg-bronze-light">
                   Book a Community Tour
                 </button>
                 <button className="w-full py-3 bg-white/10 rounded-xl font-bold">

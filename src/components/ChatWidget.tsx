@@ -11,7 +11,7 @@ export default function ChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="chat-fab fixed bottom-6 right-6 z-50 w-14 h-14 bg-bronze text-white rounded-full shadow-lg hover:bg-bronze-dark flex items-center justify-center hover:scale-110 transition-all"
+          className="chat-fab fixed bottom-6 right-6 z-50 w-14 h-14 bg-bronze text-[#111827] rounded-full shadow-lg hover:bg-bronze-light flex items-center justify-center hover:scale-110 transition-all"
           aria-label="Open chat"
         >
           <MessageCircle className="w-6 h-6" />

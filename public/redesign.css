@@ -1,5 +1,35 @@
+.site-header{position:sticky;top:0;z-index:60;background:rgb(17,24,39);color:#FAF7EF;border-bottom:1px solid rgba(169,138,86,.35)}
+.site-header-inner{max-width:1180px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.site-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-height:44px}
+.site-brand img{height:42px;width:auto}
+.site-brand span{color:#FAF7EF;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
+.site-brand small{display:block;color:#C9AB72;font-size:.68rem;letter-spacing:.16em;font-weight:600}
+.site-nav{display:flex;flex-wrap:wrap;gap:.35rem .85rem;align-items:center}
+.site-nav a{color:#FAF7EF;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:.2rem 0}
+.site-nav a:hover,.site-nav a:focus-visible{color:#C9AB72}
+.site-call,.site-call:visited,.site-call:hover,.site-call:focus-visible{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem .95rem;border-radius:999px;background:#A98A56;color:rgb(17,24,39);font-weight:700;text-decoration:none;white-space:nowrap}
+.site-call:hover,.site-call:focus-visible{background:#C9AB72;color:rgb(17,24,39)}
+.site-footer{background:rgb(17,24,39);color:#FAF7EF;padding:2rem 1rem 2.4rem}
+.site-footer-inner{max-width:1180px;margin:0 auto;display:grid;gap:1.2rem}
+.site-footer a{color:#FAF7EF}
+.site-footer .brokerage-logo-wrap{margin:.4rem 0 .8rem}
+.site-footer .brokerage-logo,.site-footer .brokerage-logo-wrap img,.rp-brokerage-logo{height:48px;width:auto;max-height:48px;max-width:100%;object-fit:contain;display:block}
+.site-footer p{margin:.35rem 0;line-height:1.55}
+.faq-card{background:#fff;border:1px solid #A98A56;border-radius:16px;padding:.4rem 1rem;margin:.7rem 0}
+.faq-card summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.faq-card summary h2{font-size:1.15rem;margin:0}
+.card-grid{display:grid;gap:1rem;margin:1rem 0}
+.glance-card,.check-card,.nav-card,.calc-card{background:#fff;border:1px solid #A98A56;border-radius:16px;padding:1rem}
+@media (max-width:760px){
+  .site-header-inner{flex-wrap:wrap}
+  .site-nav{width:100%;gap:.25rem .7rem}
+  .site-header nav[aria-label="Main"]{display:none}
+  .site-header nav[aria-label="Mobile"]{display:flex;flex-direction:column}
+  .site-brand span{font-size:.78rem}
+}
+
 :root {
-  --navy: #111827;
+  --navy: rgb(17,24,39);
   --navy2: #0b1220;
   --cream: #faf7ef;
   --paper: #fffdf7;
@@ -271,30 +301,54 @@
   min-height: 3.5rem;
 }
 
-.rp-btn-gold {
+.rp-btn-gold,
+.rp-btn-gold:visited,
+.rp-home a.rp-btn-gold,
+.rp-home a.rp-btn-gold:visited {
   background: var(--gold);
-  color: var(--navy2);
+  color: rgb(17,24,39);
   box-shadow: 0 14px 34px rgba(169, 138, 86, 0.38);
 }
 
-.rp-btn-gold:hover {
+.rp-btn-gold:hover,
+.rp-btn-gold:focus-visible,
+.rp-home a.rp-btn-gold:hover,
+.rp-home a.rp-btn-gold:focus-visible {
   background: var(--gold-lt);
+  color: rgb(17,24,39);
 }
 
-.rp-btn-ghost {
+.rp-btn-ghost,
+.rp-btn-ghost:visited,
+.rp-home a.rp-btn-ghost,
+.rp-home a.rp-btn-ghost:visited {
   border: 2px solid rgba(250, 247, 239, 0.6);
-  color: var(--cream);
+  color: #faf7ef;
   background: transparent;
 }
 
-.rp-btn-ghost:hover {
+.rp-btn-ghost:hover,
+.rp-btn-ghost:focus-visible,
+.rp-home a.rp-btn-ghost:hover,
+.rp-home a.rp-btn-ghost:focus-visible {
   border-color: var(--gold-lt);
   color: var(--gold-lt);
 }
 
-.rp-btn-navy {
+.rp-btn-navy,
+.rp-btn-navy:visited,
+.rp-home a.rp-btn-navy,
+.rp-home a.rp-btn-navy:visited {
   background: var(--navy);
-  color: var(--cream);
+  color: #faf7ef;
+}
+
+.rp-btn-navy:hover,
+.rp-btn-navy:focus-visible,
+.rp-home a.rp-btn-navy:hover,
+.rp-home a.rp-btn-navy:focus-visible {
+  background: #0b1220;
+  color: #ffffff;
 }
 
 .rp-hero-img {
@@ -931,7 +985,7 @@
 }
 
 .rp-site-header {
-  background: #111827;
+  background: rgb(17,24,39);
   color: #faf7ef;
   position: sticky;
   top: 0;
@@ -944,8 +998,28 @@
 }
 
 .rp-site-footer {
-  background: #111827;
+  background: rgb(17,24,39);
   color: #faf7ef;
+}
+
+.readable-pack button,
+.readable-pack input[type="submit"],
+.calc button,
+section.calc button {
+  background: rgb(17,24,39);
+  color: #faf7ef;
+}
+
+.readable-pack button:hover,
+.readable-pack button:focus-visible,
+.readable-pack input[type="submit"]:hover,
+.readable-pack input[type="submit"]:focus-visible,
+.calc button:hover,
+.calc button:focus-visible,
+section.calc button:hover,
+section.calc button:focus-visible {
+  background: #0b1220;
+  color: #ffffff;
 }
 
 @media (max-width: 900px) {
@@ -1050,7 +1124,7 @@
     justify-content: center;
     white-space: nowrap;
     border: 1.5px solid rgba(201, 171, 114, 0.75);
-    color: var(--gold-lt);
+    color: #c9ab72;
     border-radius: 999px;
     padding: 0.65rem 0.95rem;
     font-size: 0.78rem;
@@ -1163,7 +1237,7 @@
   }
 
   /* Pack / guide pages: keep wrapping nav and inline links from colliding. */
-  header:not(.rp-hero) {
+  header:not(.rp-hero):not(.site-header) {
     padding: 1rem 1rem 0.85rem;
   }
 
@@ -1179,7 +1253,7 @@
     white-space: nowrap;
   }
 
-  header:not(.rp-hero) nav {
+  header:not(.rp-hero):not(.site-header) nav {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem 0.55rem;

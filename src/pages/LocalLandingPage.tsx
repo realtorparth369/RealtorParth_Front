@@ -32,7 +32,7 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
           url: absoluteUrl(item.path),
         }))}
       />
-      <main className="pt-36 pb-20 px-4">
+      <main className="pt-8 pb-20 px-4">
         <article className="max-w-3xl mx-auto">
           <p className="text-bronze font-semibold tracking-wide uppercase text-sm mb-3">{page.eyebrow}</p>
           <h1 className="text-4xl font-bold text-charcoal-dark mb-4">{page.h1}</h1>
@@ -83,12 +83,12 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
               </nav>
               <div className="space-y-5 mb-10">
                 {page.faqs.map((faq, index) => (
-                  <section
+                  <details
                     key={faq.question}
                     id={'question-' + (index + 1)}
-                    className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm scroll-mt-32"
+                    className="faq-card bg-white border border-gray-100 rounded-2xl p-5 shadow-sm scroll-mt-32"
                   >
-                    <h2 className="text-2xl font-bold text-charcoal-dark mb-3">{faq.question}</h2>
+                    <summary className="text-2xl font-bold text-charcoal-dark mb-3 cursor-pointer">{faq.question}</summary>
                     <p className="text-gray-700 leading-relaxed mb-3">{faq.answer}</p>
                     {faq.bullets && (
                       <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-3">
@@ -113,7 +113,7 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
                         ))}
                       </ul>
                     )}
-                  </section>
+                  </details>
                 ))}
               </div>
             </>
@@ -122,10 +122,10 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
             <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Questions people ask</h2>
             <div className="space-y-5">
               {page.faqs.map((faq) => (
-                <div key={faq.question} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
-                  <h3 className="font-bold text-charcoal-dark mb-2">{faq.question}</h3>
+                <details key={faq.question} className="faq-card bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                  <summary className="font-bold text-charcoal-dark mb-2 cursor-pointer">{faq.question}</summary>
                   <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
-                </div>
+                </details>
               ))}
             </div>
           </section>
@@ -137,7 +137,7 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
             <ul className="space-y-2">
               {page.relatedLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-bronze font-semibold hover:underline">
+                  <Link to={link.to} className="text-bronze font-semibold hover:underline inline-flex items-center min-h-11">
                     {link.label}
                   </Link>
                 </li>
@@ -180,7 +180,7 @@ export default function LocalLandingPage({ path }: { path: LocalLandingPageData[
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="px-5 py-2.5 rounded-full bg-bronze text-white font-semibold hover:bg-bronze-dark"
+                className="px-5 py-2.5 rounded-full bg-bronze text-[#111827] font-semibold hover:bg-bronze-light"
               >
                 Contact Parth
               </Link>

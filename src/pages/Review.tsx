@@ -137,7 +137,7 @@ const styles =
 '.review-page label{display:block;font-weight:700;font-size:1.05rem;margin-bottom:6px}' +
 '.review-page .rp-help{font-size:.93rem;color:#4b5563;margin-bottom:12px}' +
 '.review-page textarea{display:block;width:100%;min-height:160px;padding:14px;border:1.5px solid #6b7280;border-radius:12px;background:#fff;color:#111827;font:inherit;font-size:16px;line-height:1.55;resize:vertical;margin-bottom:16px}' +
-'.review-page .rp-primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:16px;border-radius:14px;background:#111827;color:#fff;text-align:center;text-decoration:none;font-size:1.1rem;font-weight:700;line-height:1.3}' +
+'.review-page .rp-primary,.review-page .rp-primary:visited,.review-page .rp-primary:hover,.review-page .rp-primary:focus-visible{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:16px;border-radius:14px;background:#111827;color:#fff;text-align:center;text-decoration:none;font-size:1.1rem;font-weight:700;line-height:1.3}' +
 '.review-page .rp-copy{width:100%;min-height:48px;margin-top:10px;padding:12px;border:1.5px solid #111827;border-radius:12px;background:#fff;color:#111827;font:inherit;font-weight:600;cursor:pointer}' +
 '.review-page .rp-copy:disabled{opacity:.5;cursor:default}' +
 '.review-page .rp-status{font-size:.93rem;color:#374151;margin-top:10px}' +
@@ -436,26 +436,9 @@ export default function Review() {
           </p>
         </section>
 
-        <footer>
-          <nav aria-label="Website">
-            <a href="/">Home</a>
-            <a href="/listings">Listings</a>
-            <a href="/contact">Contact</a>
-          </nav>
-          <div className="rp-brokerage-pill">
-            <img
-              src="/diamond-realty-logo-white.png"
-              alt="Diamond Realty & Associates Ltd."
-              loading="lazy"
-              width={108}
-              height={48}
-            />
-          </div>
-          <p>
-            Parth Brahmbhatt, REALTOR® | Diamond Realty &amp; Associates Ltd. · Airdrie &amp; Calgary, AB ·{' '}
-            <a href="tel:+14034391555">(403) 439-1555</a>
-          </p>
-        </footer>
+        <p className="rp-note">
+          Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. Clarity. Confidence. No bad decisions.
+        </p>
       </div>
     </div>
   );

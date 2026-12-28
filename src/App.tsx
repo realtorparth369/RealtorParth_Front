@@ -186,12 +186,13 @@ function AppContent() {
     /^\/r\/[^/]+$/.test(location.pathname);
   const packRoute = isPackPath(location.pathname);
   const isReviewPage = location.pathname === '/review' || location.pathname === '/review/';
+  const showPublicChrome = !isAdminPage;
 
   return (
-    <div className={`flex flex-col min-h-screen ${!isAdminPage && !packRoute && !isReviewPage ? 'has-site-chrome' : ''}`}>
+    <div className={`flex flex-col min-h-screen ${showPublicChrome ? 'has-site-chrome' : ''}`}>
 
       {/* ================= HEADER ================= */}
-      {!isAdminPage && !packRoute && !isReviewPage && <Header />}
+      {showPublicChrome && <Header />}
 
       {/* ================= TOASTER ================= */}
       <Toaster
@@ -970,9 +971,9 @@ function AppContent() {
 
       {/* ================= FOOTER ================= */}
 
-      {!isAdminPage && !packRoute && !isReviewPage && <Subscribe />}
-      {!isAdminPage && !packRoute && !isReviewPage && <Footer />}
-      {!isAdminPage && !packRoute && !isReviewPage && <ChatWidget />}
+      {showPublicChrome && !packRoute && !isReviewPage && <Subscribe />}
+      {showPublicChrome && <Footer />}
+      {showPublicChrome && !packRoute && !isReviewPage && <ChatWidget />}
 
     </div>
   );

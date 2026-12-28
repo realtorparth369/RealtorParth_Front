@@ -14,6 +14,9 @@ export const PHONE_DISPLAY = '(403) 439-1555';
 export const PHONE_E164 = '+14034391555';
 export const EMAIL = 'hello@realtorparth.ca';
 export const LOCATION_LABEL = 'Airdrie, Alberta';
+export const BROKERAGE_OFFICE =
+  '#201, 811 Manning Rd NE, Calgary, AB T2E 7L4';
+export const TAGLINE = 'Clarity. Confidence. No bad decisions.';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.webp`;
 export const PERSON_IMAGE = `${SITE_URL}/parth-headshot-2026.jpg`;
 

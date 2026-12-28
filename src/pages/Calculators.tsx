@@ -7,6 +7,7 @@ import InvestmentPropertyCalculatorModal from '../components/InvestmentPropertyC
 import ClosingCostCalculatorModal from '../components/ClosingCostCalculatorModal';
 import ReadablePackPage from '../components/ReadablePackPage';
 import GstRebateCalculator from '../components/GstRebateCalculator';
+import MortgageCalculatorCard from '../components/MortgageCalculatorCard';
 
 export default function Calculators() {
     const [mortgageModalOpen, setMortgageModalOpen] = useState(false);
@@ -17,6 +18,7 @@ export default function Calculators() {
     return (
         <ReadablePackPage path="/resources/calculators">
             <GstRebateCalculator />
+            <MortgageCalculatorCard />
             <main className="pb-20 px-4 max-w-7xl mx-auto min-h-[60vh]">
                 <div className="text-center mb-16">
                     <h2 className="text-4xl font-bold text-charcoal-dark mb-4">

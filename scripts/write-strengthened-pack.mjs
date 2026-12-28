@@ -17,7 +17,7 @@ header,footer{background:#111827;color:#FAF7EF;padding:1rem}header a,footer a{co
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
 a{color:#7a5f2e}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #A98A56;padding:.5rem;text-align:left}
 .cta{border:2px solid #A98A56;padding:1rem;margin:2rem 0}.calc label{display:block;margin:.7rem 0}
-input,select{font-size:1rem;padding:.4rem}button{background:#111827;color:#FAF7EF;padding:.6rem 1.2rem;border:0}`;
+input,select{font-size:1rem;padding:.4rem}button,input[type="submit"]{background:#111827;color:#FAF7EF;padding:.6rem 1.2rem;border:0}button:hover,button:focus-visible,input[type="submit"]:hover,input[type="submit"]:focus-visible{background:#0b1220;color:#FFFFFF}`;
 
 const AGENT = {
   '@context': 'https://schema.org',
@@ -236,7 +236,7 @@ pages.push({
   faqs: [
     {
       q: 'Is GST included in a new home price in Alberta?',
-      a: 'Not always. Some builders quote a price before GST and some quote a price that includes GST. Ask for written confirmation of the price before GST, the GST amount, and the total before you sign.',
+      a: 'Not always. Some builders quote a price before GST and some quote a price that includes GST. Ask for the price before GST, the GST amount, and the total, checked and verified before you sign.',
     },
     {
       q: 'Do I pay GST on a new-build home in Alberta?',
@@ -358,7 +358,7 @@ pages.push({
   ],
   body: (faqs) => `<p>A new-build deposit in Calgary or Airdrie is set by the builder’s contract, often in stages, and a quick possession home is already built or nearly built so the move-in window is usually shorter than a pre-sale. Builders who put the deposit schedule, GST basis, lot, inclusions, and possession window checked and verified make the purchase easier to compare. Confirm those items, checked and verified before you sign. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., reviews new-build paperwork with buyers in both cities.</p>
 <h2>Start with builder clarity, then confirm it checked and verified</h2>
-<p>Many Calgary and Airdrie builders publish floor plans, specification sheets, and deposit schedules. That transparency is useful. Still transfer the key points onto the contract: deposit amounts and dates, GST basis, lot number and lot premium if any, included finishes, and the possession window. Written confirmation protects both the buyer and the builder’s stated offer.</p>
+<p>Many Calgary and Airdrie builders publish floor plans, specification sheets, and deposit schedules. That transparency is useful. Still transfer the key points onto the contract: deposit amounts and dates, GST basis, lot number and lot premium if any, included finishes, and the possession window. Checking and verifying those contract figures protects both the buyer and the builder’s stated offer.</p>
 <h2>Deposit structure</h2>
 <p>Read the builder’s deposit schedule before you sign. Note each installment, the due date, and the refund conditions if financing or timing changes. Ask how long a mortgage rate hold lasts compared with the build timeline, and plan that gap with your mortgage professional.</p>
 <h2>Quick possession versus pre-sale</h2>

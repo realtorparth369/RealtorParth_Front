@@ -36,6 +36,8 @@ export default function ReadablePackPage({ path, children }: ReadablePackPagePro
           .readable-pack h2 { font-size:1.35rem; font-weight:700; margin:1.5rem 0 0.75rem; }
           .readable-pack p, .readable-pack li { line-height:1.65; margin:0.6rem 0; }
           .readable-pack a { color:#7a5f2e; }
+          .readable-pack button, .readable-pack input[type="submit"] { background:#111827; color:#FAF7EF; }
+          .readable-pack button:hover, .readable-pack button:focus-visible, .readable-pack input[type="submit"]:hover, .readable-pack input[type="submit"]:focus-visible { background:#0b1220; color:#FFFFFF; }
           .readable-pack table { border-collapse:collapse; width:100%; margin:1rem 0; display:block; overflow-x:auto; }
           .readable-pack th, .readable-pack td { border:1px solid #A98A56; padding:.5rem; text-align:left; }
           .readable-pack .cta { border:2px solid #A98A56; padding:1rem; margin:2rem 0; }
@@ -53,14 +55,11 @@ export default function ReadablePackPage({ path, children }: ReadablePackPagePro
         `}</style>
         <div
           dangerouslySetInnerHTML={{
-            __html: `${parsed.headerHtml}${parsed.mainHtml}`,
+            __html: parsed.mainHtml,
           }}
         />
       </div>
       {children}
-      <div className="readable-pack bg-[#FAF7EF] text-[#111827] min-w-0 max-w-full">
-        <div dangerouslySetInnerHTML={{ __html: parsed.footerHtml }} />
-      </div>
     </>
   );
 }
