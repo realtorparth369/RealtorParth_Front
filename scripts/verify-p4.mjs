@@ -198,6 +198,10 @@ check('Zero overlapping buttons at 390 and 375', overlapOk, layoutEvidence.join(
 
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   const requiredHomeLinks = [
+    '/airdrie-realtor',
+    '/calgary-realtor',
+    '/airdrie-home-buying-faq',
+    '/freehold-vs-condo-townhome-calgary',
     '/first-time-home-buyer-calgary',
     '/first-time-home-buyer-airdrie',
     '/buying-a-new-build-in-calgary',
@@ -212,7 +216,10 @@ check('Zero overlapping buttons at 390 and 375', overlapOk, layoutEvidence.join(
     '/communities/wildflower',
   ];
   const missingHomeLinks = await page.evaluate((hrefs) => hrefs.filter((href) => !document.querySelector(`a[href="${href}"]`)), requiredHomeLinks);
-  check('Homepage keeps required internal links after hydration', missingHomeLinks.length === 0, missingHomeLinks.join(', ') || '12/12 present');
+  check('Homepage keeps required internal links after hydration', missingHomeLinks.length === 0, missingHomeLinks.join(', ') || '16/16 present');
+  const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  const missingStatic = requiredHomeLinks.filter((href) => !homeHtml.includes(`href="${href}"`));
+  check('Prerendered homepage HTML keeps required internal links', missingStatic.length === 0, missingStatic.join(', ') || '16/16 present');
   await page.close();
 }
 

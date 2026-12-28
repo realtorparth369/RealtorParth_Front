@@ -187,6 +187,10 @@ export default function Home() {
             </p>
             <div className="home-link-grid" aria-label="Buyer guides and community pages">
               {[
+                ['/airdrie-realtor', 'Airdrie realtor'],
+                ['/calgary-realtor', 'Calgary realtor'],
+                ['/airdrie-home-buying-faq', 'Airdrie home buying FAQ'],
+                ['/freehold-vs-condo-townhome-calgary', 'Freehold vs condo townhome'],
                 ['/first-time-home-buyer-calgary', 'First-time buyer Calgary'],
                 ['/first-time-home-buyer-airdrie', 'First-time buyer Airdrie'],
                 ['/buying-a-new-build-in-calgary', 'New-build deposits'],
