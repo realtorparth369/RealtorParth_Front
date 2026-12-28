@@ -148,6 +148,8 @@ const styles =
 '.review-page footer{border-top:1px solid #d6d0c2;padding-top:20px;font-size:.88rem;text-align:center;color:#374151}' +
 '.review-page footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px}' +
 '.review-page footer nav a{display:inline-flex;align-items:center;min-height:44px}' +
+'.review-page .rp-brokerage-pill{display:inline-flex;align-items:center;justify-content:center;background:#111827;border-radius:999px;padding:10px 18px;margin:0 auto 14px}' +
+'.review-page .rp-brokerage-pill img{height:48px;width:auto;max-height:48px;max-width:100%;object-fit:contain;display:block}' +
 '@media(min-width:600px){.review-page{padding-top:36px}.review-page .rp-card{padding:28px}}';
 
 export default function Review() {
@@ -440,6 +442,15 @@ export default function Review() {
             <a href="/listings">Listings</a>
             <a href="/contact">Contact</a>
           </nav>
+          <div className="rp-brokerage-pill">
+            <img
+              src="/diamond-realty-logo-white.png"
+              alt="Diamond Realty & Associates Ltd."
+              loading="lazy"
+              width={108}
+              height={48}
+            />
+          </div>
           <p>
             Parth Brahmbhatt, REALTOR® | Diamond Realty &amp; Associates Ltd. · Airdrie &amp; Calgary, AB ·{' '}
             <a href="tel:+14034391555">(403) 439-1555</a>

@@ -473,6 +473,14 @@ export default function Home() {
                 <br />
                 Clarity. Confidence. No bad decisions.
               </p>
+              <img
+                className="rp-brokerage-logo"
+                src="/diamond-realty-logo-white.png"
+                alt="Diamond Realty & Associates Ltd."
+                loading="lazy"
+                width={108}
+                height={48}
+              />
             </div>
             <div>
               <h3>Start here</h3>

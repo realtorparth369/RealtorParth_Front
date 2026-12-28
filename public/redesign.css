@@ -873,6 +873,31 @@
   max-width: 340px;
 }
 
+.rp-brokerage-logo,
+.brokerage-logo,
+.brokerage-logo-wrap img {
+  height: 48px;
+  width: auto;
+  max-height: 48px;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.rp-brokerage-logo {
+  margin-top: 0.9rem;
+}
+
+.brokerage-logo-wrap {
+  margin: 0 0 0.75rem;
+}
+
+.brokerage-logo-wrap a {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0;
+}
+
 .rp-home-footer h3 {
   font-family: Oswald, Manrope, sans-serif;
   text-transform: uppercase;

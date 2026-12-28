@@ -13,6 +13,7 @@ const SITE = 'https://realtorparth.ca';
 
 const STYLE = `body{font-family:Inter,system-ui,sans-serif;background:#FAF7EF;color:#111827;line-height:1.65;margin:0}
 header,footer{background:#111827;color:#FAF7EF;padding:1rem}header a,footer a{color:#FAF7EF;margin-right:1rem}
+.brokerage-logo-wrap{margin:0 0 .75rem}.brokerage-logo-wrap a{display:inline-flex;align-items:center;margin-right:0}.brokerage-logo,.brokerage-logo-wrap img{height:48px;width:auto;max-height:48px;max-width:100%;object-fit:contain;display:block}
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
 a{color:#7a5f2e}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #A98A56;padding:.5rem;text-align:left}
 .cta{border:2px solid #A98A56;padding:1rem;margin:2rem 0}.calc label{display:block;margin:.7rem 0}
@@ -104,7 +105,7 @@ function page({ route, title, description, h1, ogType = 'website', schemas, body
 ${body}
 <div class="cta"><p>Want the full cost picture on a specific home before you commit? Call or text Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., at
 <a href="tel:+14034391555">(403) 439-1555</a>, email <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a>,
-or <a href="/contact">contact me here</a>. Clarity. Confidence. No Bad Decisions.</p></div></main><footer><p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
+or <a href="/contact">contact me here</a>. Clarity. Confidence. No Bad Decisions.</p></div></main><footer><div class="brokerage-logo-wrap"><a href="https://diamondre.ca/" target="_blank" rel="noopener noreferrer"><img class="brokerage-logo" src="/diamond-realty-logo-white.png" alt="Diamond Realty &amp; Associates Ltd." loading="lazy" width="108" height="48"></a></div><p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
 Call or text <a href="tel:+14034391555">(403) 439-1555</a> · <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a> ·
 <a href="https://www.instagram.com/realtorparthca">Instagram @realtorparthca</a></p>
 <p><a href="/about">About</a><a href="/faq">FAQ</a><a href="/airdrie-home-buying-faq">Airdrie home buying FAQ</a><a href="/contact">Contact</a><a href="/resources/guides">Guides</a><a href="/valuation">Home valuation</a></p>

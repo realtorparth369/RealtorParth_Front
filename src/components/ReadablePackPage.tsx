@@ -24,6 +24,9 @@ export default function ReadablePackPage({ path, children }: ReadablePackPagePro
           .readable-pack header, .readable-pack footer { background:#111827; color:#FAF7EF; padding:1.1rem 1rem; }
           .readable-pack header nav, .readable-pack footer p { display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; }
           .readable-pack header a, .readable-pack footer a { color:#FAF7EF; margin-right:0; }
+          .readable-pack .brokerage-logo-wrap { margin:0 0 .75rem; }
+          .readable-pack .brokerage-logo-wrap a { display:inline-flex; align-items:center; margin-right:0; }
+          .readable-pack .brokerage-logo, .readable-pack .brokerage-logo-wrap img { height:48px; width:auto; max-height:48px; max-width:100%; object-fit:contain; display:block; }
           .readable-pack header a:hover, .readable-pack footer a:hover { color:#C9AB72; }
           .readable-pack .pack-brand { display:flex; align-items:center; gap:.7rem; text-decoration:none; margin-bottom:.6rem; }
           .readable-pack .pack-brand img { height:42px; width:auto; }

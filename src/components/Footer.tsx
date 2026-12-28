@@ -30,6 +30,21 @@ export default function Footer() {
               <br />
               {BROKERAGE_NAME}
             </p>
+            <a
+              href={BROKERAGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center mb-4"
+            >
+              <img
+                src="/diamond-realty-logo-white.png"
+                alt="Diamond Realty & Associates Ltd."
+                loading="lazy"
+                width={108}
+                height={48}
+                className="h-12 w-auto max-h-12 object-contain"
+              />
+            </a>
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-bronze" />
@@ -130,15 +145,6 @@ export default function Footer() {
               <br />
               {BROKERAGE_NAME}
             </p>
-            <img
-              src="/diamond_realty_associates.png"
-              alt={`${BROKERAGE_NAME} logo`}
-              className="h-24 w-auto opacity-90 mt-4 cursor-pointer hover:opacity-100 transition mx-auto md:mx-0"
-              onClick={() =>
-                window.open(BROKERAGE_URL, '_blank', 'noopener,noreferrer')
-              }
-            />
-
           </div>
         </div>
 
