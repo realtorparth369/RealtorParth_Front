@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 const BASE = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
 const ROUTES = [
   '/',
+  '/about',
   '/gst-on-new-homes-alberta',
   '/airdrie-home-buying-faq',
   '/communities/cobblestone-creek',
@@ -36,6 +37,9 @@ const SELECTOR = [
   'a[class*="rounded-full"]',
   'a[class*="rounded-lg"]',
   'a[class*="rounded-xl"]',
+  'a.site-call',
+  'a.home-link-card',
+  '.rp-check > button',
 ].join(', ');
 
 function parseRgb(value) {
@@ -94,7 +98,8 @@ async function collect(page) {
         const style = getComputedStyle(el);
         const transparent =
           style.backgroundColor === 'rgba(0, 0, 0, 0)' || style.backgroundColor === 'transparent';
-        return {
+        const background = transparent ? bgOf(el) : style.backgroundColor;
+        const items = [{
           id: String(index),
           tag: el.tagName,
           text: (el.innerText || el.value || el.getAttribute('aria-label') || '')
@@ -103,9 +108,22 @@ async function collect(page) {
             .slice(0, 80),
           className: String(el.className || '').slice(0, 120),
           color: style.color,
-          background: transparent ? bgOf(el) : style.backgroundColor,
-        };
-      });
+          background,
+        }];
+        for (const child of el.querySelectorAll('.num, .arrow')) {
+          const childStyle = getComputedStyle(child);
+          items.push({
+            id: `${index}-${child.className}`,
+            tag: child.tagName,
+            text: (child.textContent || '').trim(),
+            className: String(child.className || ''),
+            color: childStyle.color,
+            background,
+          });
+        }
+        return items;
+      })
+      .flat();
   }, SELECTOR);
 }
 

@@ -182,7 +182,7 @@ export default function Listings() {
         <div
           className={`fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl
                       transform transition-transform duration-500 ease-in-out z-50
-                      ${showFilters ? 'translate-x-0' : 'translate-x-full invisible'}`}
+                      ${showFilters ? 'translate-x-0' : 'translate-x-full invisible hidden'}`}
           aria-hidden={!showFilters}
         >
           <div className="p-8 h-full overflow-y-auto">

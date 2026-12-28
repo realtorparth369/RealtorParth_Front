@@ -25,7 +25,7 @@ export default function GstRebateCalculator() {
   );
 
   return (
-    <section className="calc max-w-3xl mx-auto px-4 py-8 overflow-x-hidden min-w-0 w-full" aria-labelledby="gst-calculator-heading">
+    <section className="calc max-w-3xl mx-auto px-0 py-4 overflow-x-hidden min-w-0 w-full" aria-labelledby="gst-calculator-heading">
       <h2 id="gst-calculator-heading" className="text-2xl font-bold text-charcoal-dark mb-4">
         GST rebate calculator
       </h2>

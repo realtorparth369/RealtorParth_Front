@@ -185,6 +185,26 @@ export default function Home() {
               fee, community phase, and builder claims, checked and verified. Clarity. Confidence. No
               bad decisions.
             </p>
+            <div className="home-link-grid" aria-label="Buyer guides and community pages">
+              {[
+                ['/first-time-home-buyer-calgary', 'First-time buyer Calgary'],
+                ['/first-time-home-buyer-airdrie', 'First-time buyer Airdrie'],
+                ['/buying-a-new-build-in-calgary', 'New-build deposits'],
+                ['/communities/coopers-crossing', 'Cooper’s Crossing'],
+                ['/communities/bayside', 'Bayside'],
+                ['/communities/windsong', 'Windsong'],
+                ['/communities/kings-heights', 'King’s Heights'],
+                ['/communities/reunion', 'Reunion'],
+                ['/communities/cobblestone-creek', 'Cobblestone Creek'],
+                ['/communities/lanark', 'Lanark Landing'],
+                ['/communities/chinook-gate', 'Chinook Gate'],
+                ['/communities/wildflower', 'Wildflower'],
+              ].map(([to, label]) => (
+                <Link key={to} className="home-link-card" to={to}>
+                  {label}
+                </Link>
+              ))}
+            </div>
             <div className="rp-center">
               <a className="rp-btn rp-btn-navy" href="#checks">
                 The Four Checks
@@ -361,10 +381,7 @@ export default function Home() {
           <div className="rp-wrap">
             <p className="rp-kicker left">Quick links</p>
             <p className="rp-links-note">
-              Start with the <Link to="/airdrie-realtor">Airdrie realtor page</Link>, the{' '}
-              <Link to="/calgary-realtor">Calgary realtor page</Link>, the{' '}
-              <Link to="/gst-on-new-homes-alberta">GST guide</Link>, or the{' '}
-              <Link to="/airdrie-home-buying-faq">Airdrie home buying FAQ</Link>.
+              Open a buyer guide or community page, then book a 20-minute math check.
             </p>
             <Link className="rp-qlink" to="/gst-on-new-homes-alberta">
               GST Calculator <span className="arrow">→</span>

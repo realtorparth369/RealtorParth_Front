@@ -68,18 +68,10 @@ const browser = await chromium.launch({
   args: ['--no-sandbox', '--disable-gpu'],
 });
 
-const pages = [
-  ['home', '/'],
-  ['gst', '/gst-on-new-homes-alberta'],
-  ['community', '/communities/cobblestone-creek'],
-  ['blog', '/blog'],
-  ['listings', '/listings'],
-  ['valuation', '/valuation'],
-  ['about', '/about'],
-  ['contact', '/contact'],
-  ['faq', '/airdrie-home-buying-faq'],
-  ['calculators', '/resources/calculators'],
-];
+const pages = locs.map((loc) => {
+  const route = loc.replace('https://realtorparth.ca', '') || '/';
+  return [route === '/' ? 'home' : route.replace(/^\//, '').replace(/\//g, '-'), route];
+});
 
 function overlapArea(a, b) {
   const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
@@ -91,8 +83,8 @@ let overflowOk = true;
 let overlapOk = true;
 const layoutEvidence = [];
 
-for (const width of [390, 375]) {
-  const page = await browser.newPage({ viewport: { width, height: 844 } });
+for (const width of [390, 375, 1440]) {
+  const page = await browser.newPage({ viewport: { width, height: width >= 1440 ? 900 : 844 } });
   for (const [name, route] of pages) {
     await page.goto(BASE + route, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForTimeout(500);
@@ -111,47 +103,74 @@ for (const width of [390, 375]) {
       return {
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
+        menuRight: document.querySelector('#mobilemenu')?.getBoundingClientRect().right ?? 0,
+        callRight: document.querySelector('.site-call')?.getBoundingClientRect().right ?? 0,
         boxes,
       };
     });
     let overlaps = 0;
-    for (let i = 0; i < metrics.boxes.length; i++) {
-      for (let j = i + 1; j < metrics.boxes.length; j++) {
-        if (overlapArea(metrics.boxes[i], metrics.boxes[j]) > 8) overlaps++;
+    if (width < 1440) {
+      for (let i = 0; i < metrics.boxes.length; i++) {
+        for (let j = i + 1; j < metrics.boxes.length; j++) {
+          if (overlapArea(metrics.boxes[i], metrics.boxes[j]) > 8) overlaps++;
+        }
       }
     }
-    const overflow = metrics.scrollWidth > metrics.innerWidth;
+    const overflow =
+      metrics.scrollWidth > metrics.innerWidth ||
+      (width < 1440 && metrics.menuRight > metrics.innerWidth + 0.5) ||
+      metrics.callRight > metrics.innerWidth + 0.5;
     if (overflow) overflowOk = false;
     if (overlaps) overlapOk = false;
     layoutEvidence.push(`${width} ${route} overflow=${overflow} overlaps=${overlaps} scroll=${metrics.scrollWidth}`);
 
-    if (width === 390 && ['home', 'gst', 'community', 'blog', 'listings', 'valuation', 'about', 'contact'].includes(name)) {
-      if (name === 'home') {
+    const shotName = {
+      '/': 'home',
+      '/gst-on-new-homes-alberta': 'gst',
+      '/communities/cobblestone-creek': 'community',
+      '/blog': 'blog',
+      '/listings': 'listings',
+      '/valuation': 'valuation',
+      '/about': 'about',
+      '/contact': 'contact',
+    }[route];
+    if (width === 390 && shotName) {
+      if (shotName === 'home') {
         await page.screenshot({ path: path.join(ARTIFACTS, 'mobile-390-home-above-fold.png') });
-        await page.evaluate(() => document.querySelector('footer')?.scrollIntoView());
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
         await page.screenshot({ path: path.join(ARTIFACTS, 'mobile-390-home-footer.png') });
       } else {
-        await page.screenshot({ path: path.join(ARTIFACTS, `mobile-390-${name}.png`), fullPage: false });
+        await page.screenshot({ path: path.join(ARTIFACTS, `mobile-390-${shotName}.png`), fullPage: false });
       }
     }
   }
   await page.close();
 }
-check('Zero horizontal overflow at 390 and 375', overflowOk, layoutEvidence.join(' | '));
+check('Zero horizontal overflow at 390, 375, and 1440', overflowOk, layoutEvidence.join(' | '));
 check('Zero overlapping buttons at 390 and 375', overlapOk, layoutEvidence.join(' | '));
 
 {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   for (const [name, route] of pages) {
-    if (!['home', 'gst', 'community', 'blog', 'listings', 'valuation', 'about', 'contact'].includes(name)) continue;
+    const shotName = {
+      '/': 'home',
+      '/gst-on-new-homes-alberta': 'gst',
+      '/communities/cobblestone-creek': 'community',
+      '/blog': 'blog',
+      '/listings': 'listings',
+      '/valuation': 'valuation',
+      '/about': 'about',
+      '/contact': 'contact',
+    }[route];
+    if (!shotName) continue;
     await page.goto(BASE + route, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForTimeout(400);
-    if (name === 'home') {
+    if (shotName === 'home') {
       await page.screenshot({ path: path.join(ARTIFACTS, 'desktop-1440-home-above-fold.png') });
-      await page.evaluate(() => document.querySelector('footer')?.scrollIntoView());
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await page.screenshot({ path: path.join(ARTIFACTS, 'desktop-1440-home-footer.png') });
     } else {
-      await page.screenshot({ path: path.join(ARTIFACTS, `desktop-1440-${name}.png`) });
+      await page.screenshot({ path: path.join(ARTIFACTS, `desktop-1440-${shotName}.png`) });
     }
   }
 
@@ -170,6 +189,30 @@ check('Zero overlapping buttons at 390 and 375', overlapOk, layoutEvidence.join(
   await page.waitForTimeout(200);
   const mAfter = await page.locator('#mortgage-result').innerText();
   check('Mortgage calculator updates when price changes', mBefore !== mAfter, `before=${mBefore} after=${mAfter}`);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(BASE + '/gst-on-new-homes-alberta', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#price', { timeout: 15000 });
+  const priceTop = await page.locator('#price').evaluate((el) => el.getBoundingClientRect().top);
+  check('GST calculator input is near the top on mobile', priceTop < 844, `priceTop=${Math.round(priceTop)}`);
+
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  const requiredHomeLinks = [
+    '/first-time-home-buyer-calgary',
+    '/first-time-home-buyer-airdrie',
+    '/buying-a-new-build-in-calgary',
+    '/communities/coopers-crossing',
+    '/communities/bayside',
+    '/communities/windsong',
+    '/communities/kings-heights',
+    '/communities/reunion',
+    '/communities/cobblestone-creek',
+    '/communities/lanark',
+    '/communities/chinook-gate',
+    '/communities/wildflower',
+  ];
+  const missingHomeLinks = await page.evaluate((hrefs) => hrefs.filter((href) => !document.querySelector(`a[href="${href}"]`)), requiredHomeLinks);
+  check('Homepage keeps required internal links after hydration', missingHomeLinks.length === 0, missingHomeLinks.join(', ') || '12/12 present');
   await page.close();
 }
 

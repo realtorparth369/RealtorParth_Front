@@ -28,8 +28,8 @@ export default function Header() {
 
   return (
     <header className="site-header sticky top-0 z-50 bg-[#111827] text-[#FAF7EF] border-b border-[#A98A56]/35">
-      <div className="max-w-[1180px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-        <Link to="/" className="flex items-center gap-3 shrink-0 min-h-11" aria-label="Realtor Parth — home">
+      <div className="site-header-inner max-w-[1180px] mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 min-w-0">
+        <Link to="/" className="site-brand flex items-center gap-2 sm:gap-3 min-w-0 min-h-11" aria-label="Realtor Parth — home">
           <img
             src="/realtor-parth-logo-gold.svg"
             alt="RP logo"
@@ -38,9 +38,9 @@ export default function Header() {
             decoding="async"
             className="h-10 w-auto object-contain"
           />
-          <span className="leading-tight">
-            <span className="block text-[#FAF7EF] text-sm font-bold tracking-wide uppercase">Realtor Parth</span>
-            <span className="block text-[#A98A56] text-[10px] tracking-[0.18em] uppercase">The Real Estate Realist</span>
+          <span className="leading-tight min-w-0">
+            <span className="block text-[#FAF7EF] text-sm font-bold tracking-wide uppercase truncate">Realtor Parth</span>
+            <span className="hidden sm:block text-[#A98A56] text-[10px] tracking-[0.18em] uppercase">The Real Estate Realist</span>
           </span>
         </Link>
 

@@ -1,14 +1,37 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import SEOHead from './SEOHead';
 import { PACK_HTML, parsePackHtml, type PackPath } from '../readable/packHtml';
 
 interface ReadablePackPageProps {
   path: PackPath;
   children?: ReactNode;
+  lead?: ReactNode;
 }
 
-export default function ReadablePackPage({ path, children }: ReadablePackPageProps) {
+export default function ReadablePackPage({ path, children, lead }: ReadablePackPageProps) {
   const parsed = parsePackHtml(PACK_HTML[path]);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [leadMount, setLeadMount] = useState<HTMLElement | null>(null);
+
+  useLayoutEffect(() => {
+    if (!lead || !hostRef.current) {
+      setLeadMount(null);
+      return;
+    }
+    const h1 = hostRef.current.querySelector('h1');
+    if (!h1) {
+      setLeadMount(null);
+      return;
+    }
+    let mount = hostRef.current.querySelector('#pack-lead-mount') as HTMLElement | null;
+    if (!mount) {
+      mount = document.createElement('div');
+      mount.id = 'pack-lead-mount';
+      h1.insertAdjacentElement('afterend', mount);
+    }
+    setLeadMount(mount);
+  }, [lead, parsed.mainHtml]);
 
   return (
     <>
@@ -36,6 +59,8 @@ export default function ReadablePackPage({ path, children }: ReadablePackPagePro
           .readable-pack h2 { font-size:1.35rem; font-weight:700; margin:1.5rem 0 0.75rem; }
           .readable-pack p, .readable-pack li { line-height:1.65; margin:0.6rem 0; }
           .readable-pack a { color:#7a5f2e; }
+          .readable-pack a.site-call, .readable-pack a.site-call:visited, .readable-pack a.site-call:hover, .readable-pack a.site-call:focus-visible { color:#111827 !important; background:#A98A56; }
+          .readable-pack .cta-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:.8rem 0; }
           .readable-pack button, .readable-pack input[type="submit"] { background:#111827; color:#FAF7EF; }
           .readable-pack button:hover, .readable-pack button:focus-visible, .readable-pack input[type="submit"]:hover, .readable-pack input[type="submit"]:focus-visible { background:#0b1220; color:#FFFFFF; }
           .readable-pack table { border-collapse:collapse; width:100%; margin:1rem 0; display:block; overflow-x:auto; }
@@ -48,16 +73,18 @@ export default function ReadablePackPage({ path, children }: ReadablePackPagePro
             .readable-pack .pack-brand span { font-size:.78rem; letter-spacing:.03em; line-height:1.25; white-space:nowrap; }
             .readable-pack header nav, .readable-pack footer p { gap:.45rem .55rem; }
             .readable-pack header nav a, .readable-pack footer a { display:inline-flex; align-items:center; min-height:44px; padding:.35rem .2rem; white-space:nowrap; }
-            .readable-pack main p a, .readable-pack main li a, .readable-pack .cta a { white-space:nowrap; }
+            .readable-pack main p a, .readable-pack main li a, .readable-pack .cta a { white-space:normal; overflow-wrap:anywhere; }
             .readable-pack input, .readable-pack select { display:block; width:100%; min-height:44px; margin-top:.35rem; }
             .readable-pack h1 { font-size:1.7rem; }
           }
         `}</style>
         <div
+          ref={hostRef}
           dangerouslySetInnerHTML={{
             __html: parsed.mainHtml,
           }}
         />
+        {lead && leadMount ? createPortal(lead, leadMount) : null}
       </div>
       {children}
     </>

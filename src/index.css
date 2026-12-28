@@ -374,6 +374,18 @@ section.calc button {
   color: #faf7ef !important;
 }
 
+a.site-call,
+a.site-call:visited,
+a.site-call:hover,
+a.site-call:focus-visible,
+.readable-pack a.site-call,
+.readable-pack a.site-call:visited,
+.readable-pack a.site-call:hover,
+.readable-pack a.site-call:focus-visible {
+  color: #111827 !important;
+  background-color: #a98a56;
+}
+
 .has-site-chrome #mobilemenu {
   color: #faf7ef;
 }
