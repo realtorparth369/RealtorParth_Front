@@ -42,7 +42,6 @@ export default function ResourcesUser() {
                 title="Downloadable Buyer Resources | Parth Brahmbhatt"
                 description="Downloadable real estate resources from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for Airdrie and Calgary buyers and sellers."
                 url={absoluteUrl('/userresources')}
-                robots="noindex, follow"
                 breadcrumbs={[
                     { name: 'Home', url: absoluteUrl('/') },
                     { name: 'Resources', url: absoluteUrl('/userresources') },

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { injectGtm } from './gtm.mjs';
 import { SITE_FOOTER_HTML, SITE_HEADER_HTML, SITE_SHELL_CSS } from './siteShell.mjs';
 import { LEGACY_REDIRECTS } from './legacyRedirects.mjs';
+import { markdownToHtml } from './blogMarkdown.mjs';
 import { LOCAL_LANDING_PAGES, renderLocalLandingHtml } from './localLandingPages.mjs';
 import {
   AIRDRIE_NEIGHBOURHOODS,
@@ -300,6 +301,7 @@ async function prerenderExtras(assetTags) {
       canonical: `${SITE}/communities`,
       h1: 'Airdrie community guides',
       body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., publishes community notes for Airdrie buyers. These pages describe location, commute, and neighbourhood features. Confirm current listings and fees on the <a href="/listings">listings page</a>.</p>
+<p>Each guide below is a separate page. Cooper's Crossing, Bayside, Windsong, King's Heights, Reunion, Cobblestone Creek, Lanark Landing, Chinook Gate, and Wildflower already have longer neighbourhood notes. Thorburn and Baysprings now use the same guide format, with City of Airdrie sources where a public page supports the location or amenity. None of these pages ranks one community above another.</p>
 <ul>
 <li><a href="/communities/coopers-crossing">Cooper's Crossing neighbourhood guide</a></li>
 <li><a href="/communities/bayside">Bayside neighbourhood guide</a></li>
@@ -397,8 +399,9 @@ async function prerenderExtras(assetTags) {
       continue;
     }
     const title = post.title || 'Article';
-    const text = stripHtml(post.content);
-    const description = text.replace(/#+\s*/g, '').slice(0, 155) || title;
+    const text = stripHtml(post.content).replace(/#+\s*/g, '').replace(/\*\*/g, '');
+    const description = text.slice(0, 155) || title;
+    const articleHtml = await markdownToHtml(post.content || '');
     extras.push({
       route: `/blog/${slug}`,
       html: extraPage({
@@ -407,7 +410,7 @@ async function prerenderExtras(assetTags) {
         canonical: `${SITE}/blog/${slug}`,
         h1: title,
         body: `<p>By ${escapeHtml(post.author || 'Parth Brahmbhatt')}, REALTOR® with Diamond Realty &amp; Associates Ltd.</p>
-<article>${escapeHtml(text)}</article>
+<article>${articleHtml}</article>
 <p><a href="/blog">Back to the Calgary and Airdrie real estate blog</a></p>`,
         schemas: [
           {
@@ -469,7 +472,7 @@ async function prerenderExtras(assetTags) {
         'Downloadable real estate resources from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for Airdrie and Calgary buyers and sellers.',
       canonical: `${SITE}/userresources`,
       h1: 'Downloadable buyer resources',
-      robots: 'noindex, follow',
+      robots: 'index, follow',
       body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., shares downloadable guides for Airdrie and Calgary buyers and sellers. Files load from the site after this page opens.</p>
 <p><a href="/resources/guides">Read the buyer guides</a> or <a href="/contact">contact Parth</a>.</p>`,
       schemas: [AGENT, breadcrumb([{ name: 'Home', url: `${SITE}/` }, { name: 'Resources', url: `${SITE}/userresources` }])],
@@ -527,6 +530,35 @@ async function prerenderExtras(assetTags) {
   return extras.map((item) => item.route);
 }
 
+async function appendPublishedBlogLinks() {
+  const blogs = (await fetchJson(`${API}/api/blogging/blogs?status=published`)) || [];
+  if (!Array.isArray(blogs) || blogs.length === 0) return;
+  const blogPath = distFile('/blog');
+  let html = fs.readFileSync(blogPath, 'utf8');
+  const cards = blogs
+    .map((post) => {
+      const slug = post.slug || post._id;
+      if (!slug) return '';
+      return `<a class="nav-card" href="/blog/${escapeHtml(slug)}">${escapeHtml(post.title || slug)}</a>`;
+    })
+    .filter(Boolean)
+    .join('\n');
+  if (!cards || html.includes('/blog/6b33de33dd3c090f2ed17bb8')) return;
+  html = html.replace('</div>\n<details class="faq-card">', `</div>\n<h2>More published articles</h2>\n<div class="card-grid">\n${cards}\n</div>\n<details class="faq-card">`);
+  fs.writeFileSync(blogPath, html);
+}
+
+function appendIndexableCommunityUrls() {
+  const sitemapPath = path.join(DIST, 'sitemap.xml');
+  let sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  for (const route of ['/communities', '/communities/baysprings', '/communities/thorburn', '/userresources']) {
+    const loc = `${SITE}${route}`;
+    if (sitemap.includes(`<loc>${loc}</loc>`)) continue;
+    sitemap = sitemap.replace('</urlset>', `  <url><loc>${loc}</loc><lastmod>2026-12-29</lastmod></url>\n</urlset>`);
+  }
+  fs.writeFileSync(sitemapPath, sitemap);
+}
+
 async function appendPublishedBlogPostsToSitemap() {
   const blogs = (await fetchJson(`${API}/api/blogging/blogs?status=published`)) || [];
   if (!Array.isArray(blogs) || blogs.length === 0) {
@@ -567,6 +599,8 @@ async function main() {
 
   const extraRoutes = await prerenderExtras(assetTags);
   await appendPublishedBlogPostsToSitemap();
+  await appendPublishedBlogLinks();
+  appendIndexableCommunityUrls();
   const notFoundHtml = extraPage({
     title: 'Page not found | Realtor Parth',
     description: 'This page is not available on realtorparth.ca.',

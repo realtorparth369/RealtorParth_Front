@@ -469,7 +469,6 @@ for (const route of [
   '/communities/cobblestone-creek',
   '/communities/lanark',
   '/communities/chinook-gate',
-  '/communities/wildflower',
 ]) {
   const html = read(`dist${route}/index.html`);
   check(
@@ -485,6 +484,18 @@ for (const route of [
     titles(html)[0] || 'missing title'
   );
 }
+const wildflowerHtml = read('dist/communities/wildflower/index.html');
+check(
+  '/communities/wildflower uses Wildflower-specific sections and required topic links',
+  wildflowerHtml.includes('Minto Wildflower and the Hillside Hub') &&
+    wildflowerHtml.includes('Wildflower fee and GST checks') &&
+    wildflowerHtml.includes('/airdrie-realtor') &&
+    wildflowerHtml.includes('/gst-on-new-homes-alberta') &&
+    wildflowerHtml.includes('/freehold-vs-condo-townhome-calgary') &&
+    wildflowerHtml.includes('/contact') &&
+    wildflowerHtml.includes('https://www.minto.com/calgary/new-homes/Wildflower/faq.html'),
+  titles(wildflowerHtml)[0] || 'missing title'
+);
 const listingsInSitemap = sitemap.includes('https://realtorparth.ca/listings</loc>');
 const listingsDated = /Listed <time datetime="\d{4}-\d{2}-\d{2}">/.test(listingsHtml) || /Updated <time datetime="\d{4}-\d{2}-\d{2}">/.test(listingsHtml);
 check(

@@ -33,6 +33,13 @@ img {
     min-height: 100vh;
   }
 
+  main p:not(.text-sm):not(.text-xs),
+  main li:not(.text-sm):not(.text-xs),
+  article p:not(.text-sm):not(.text-xs),
+  article li:not(.text-sm):not(.text-xs) {
+    font-size: 17px;
+  }
+
   h1, h2 {
     font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   }

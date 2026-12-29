@@ -101,6 +101,21 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
             </div>
           </section>
 
+          {page.sources?.length ? (
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Sources</h2>
+              <ul className="space-y-2">
+                {page.sources.map((source) => (
+                  <li key={source.href}>
+                    <a href={source.href} className="text-bronze font-semibold hover:underline" rel="noopener noreferrer">
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Related pages</h2>
             <ul className="space-y-2">

@@ -68,6 +68,10 @@ export function renderAirdrieNeighbourhoodHtml(page, { site, agent, breadcrumb }
     })
     .join('\n');
 
+  const sources = page.sources?.length
+    ? `<h2>Sources</h2>\n<ul>${page.sources.map((source) => `<li><a href="${escapeHtml(source.href)}">${escapeHtml(source.label)}</a></li>`).join('')}</ul>`
+    : '';
+
   const faqs = page.faqs
     .map((faq) => `<details class="faq-card"><summary><h2>${escapeHtml(faq.question)}</h2></summary><p>${escapeHtml(faq.answer)}</p></details>`)
     .join('\n');
@@ -117,6 +121,7 @@ ${SITE_HEADER_HTML}
 <section class="check-card"><h2>Buyer checklist</h2><ul><li>GST basis, checked and verified</li><li>Freehold or condo fee, checked and verified</li><li>Community phase and builder claims, checked and verified</li></ul></section>
 </div>
 ${sections}
+${sources}
 <h2>Questions people ask</h2>
 ${faqs}
 <h2>Related pages</h2>
