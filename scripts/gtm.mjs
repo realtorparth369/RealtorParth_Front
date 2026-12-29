@@ -1,25 +1,15 @@
-export const GTM_ID = 'GTM-PLBPVZLX';
-
-export const GTM_HEAD = `<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');</script>
-<!-- End Google Tag Manager -->`;
-
-export const GTM_BODY = `<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->`;
-
+// Realtor Parth GA4 tag injected into prerendered pages.
+export const GTM_ID = 'G-1PNFR9KQ9V';
+export const GTM_HEAD = `<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1PNFR9KQ9V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1PNFR9KQ9V');
+</script>`;
+export const GTM_BODY = '';
 export function injectGtm(html) {
-  let output = html;
-  if (!output.includes('googletagmanager.com/gtm.js?id=') && !output.includes(`dataLayer','${GTM_ID}'`)) {
-    output = output.replace(/<head([^>]*)>/i, `<head$1>\n${GTM_HEAD}\n`);
-  }
-  if (!output.includes(`googletagmanager.com/ns.html?id=${GTM_ID}`)) {
-    output = output.replace(/<body([^>]*)>/i, `<body$1>\n${GTM_BODY}\n`);
-  }
-  return output;
+  if (html.includes('gtag/js?id=G-1PNFR9KQ9V')) return html;
+  return html.replace('</head>', GTM_HEAD + '\n</head>');
 }
