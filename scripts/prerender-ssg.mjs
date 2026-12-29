@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { injectGtm } from './gtm.mjs';
 import { SITE_FOOTER_HTML, SITE_HEADER_HTML, SITE_SHELL_CSS } from './siteShell.mjs';
+import { LEGACY_REDIRECTS } from './legacyRedirects.mjs';
 import { LOCAL_LANDING_PAGES, renderLocalLandingHtml } from './localLandingPages.mjs';
 import {
   AIRDRIE_NEIGHBOURHOODS,
@@ -397,7 +398,7 @@ async function prerenderExtras(assetTags) {
     }
     const title = post.title || 'Article';
     const text = stripHtml(post.content);
-    const description = text.slice(0, 155) || title;
+    const description = text.replace(/#+\s*/g, '').slice(0, 155) || title;
     extras.push({
       route: `/blog/${slug}`,
       html: extraPage({
@@ -468,11 +469,54 @@ async function prerenderExtras(assetTags) {
         'Downloadable real estate resources from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for Airdrie and Calgary buyers and sellers.',
       canonical: `${SITE}/userresources`,
       h1: 'Downloadable buyer resources',
+      robots: 'noindex, follow',
       body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., shares downloadable guides for Airdrie and Calgary buyers and sellers. Files load from the site after this page opens.</p>
 <p><a href="/resources/guides">Read the buyer guides</a> or <a href="/contact">contact Parth</a>.</p>`,
       schemas: [AGENT, breadcrumb([{ name: 'Home', url: `${SITE}/` }, { name: 'Resources', url: `${SITE}/userresources` }])],
     }),
   });
+
+  extras.push({
+    route: '/admin',
+    html: extraPage({
+      title: 'Admin | Realtor Parth',
+      description: 'Private admin area for realtorparth.ca.',
+      canonical: `${SITE}/admin`,
+      h1: 'Admin',
+      robots: 'noindex, nofollow',
+      body: '<p>This admin area is private.</p>',
+      schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Admin', url: `${SITE}/admin` }],
+    }),
+  });
+
+  extras.push({
+    route: '/investanalysisform',
+    html: extraPage({
+      title: 'Investment Analysis Form | Realtor Parth',
+      description: 'Private investment analysis form for realtorparth.ca.',
+      canonical: `${SITE}/investanalysisform`,
+      h1: 'Investment analysis form',
+      robots: 'noindex, nofollow',
+      body: '<p>This form is a private planning tool, not a public article.</p>',
+      schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Investment Analysis Form', url: `${SITE}/investanalysisform` }],
+    }),
+  });
+
+  for (const redirect of LEGACY_REDIRECTS) {
+    extras.push({
+      route: redirect.source,
+      html: extraPage({
+        title: `Moved: ${redirect.source} | Realtor Parth`,
+        description: `This legacy URL now points to ${redirect.target} on realtorparth.ca.`,
+        canonical: `${SITE}${redirect.target}`,
+        h1: 'This page has moved',
+        robots: 'noindex, follow',
+        body: `<p>The old address now belongs at <a href="${redirect.target}">${redirect.target}</a>.</p>
+<meta http-equiv="refresh" content="0;url=${redirect.target}">`,
+        schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: `Moved to ${redirect.target}`, url: `${SITE}${redirect.target}` }],
+      }),
+    });
+  }
 
   for (const extra of extras) {
     const out = distFile(extra.route);
@@ -481,6 +525,26 @@ async function prerenderExtras(assetTags) {
   }
 
   return extras.map((item) => item.route);
+}
+
+async function appendPublishedBlogPostsToSitemap() {
+  const blogs = (await fetchJson(`${API}/api/blogging/blogs?status=published`)) || [];
+  if (!Array.isArray(blogs) || blogs.length === 0) {
+    throw new Error('Published blog API returned no posts; sitemap was not updated.');
+  }
+  const sitemapPath = path.join(DIST, 'sitemap.xml');
+  let sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  for (const post of blogs) {
+    const slug = post.slug || post._id;
+    if (!slug) continue;
+    const loc = `${SITE}/blog/${slug}`;
+    if (sitemap.includes(`<loc>${loc}</loc>`)) continue;
+    const rawStamp = String(post.publishDate || post.updatedAt || post.createdAt || '2026-12-29');
+    const parsedStamp = new Date(rawStamp);
+    const stamp = Number.isNaN(parsedStamp.getTime()) ? '2026-12-29' : parsedStamp.toISOString().slice(0, 10);
+    sitemap = sitemap.replace('</urlset>', `  <url><loc>${loc}</loc><lastmod>${stamp}</lastmod></url>\n</urlset>`);
+  }
+  fs.writeFileSync(sitemapPath, sitemap);
 }
 
 async function main() {
@@ -502,6 +566,17 @@ async function main() {
   fs.copyFileSync(path.join(PACK, 'robots.txt'), path.join(DIST, 'robots.txt'));
 
   const extraRoutes = await prerenderExtras(assetTags);
+  await appendPublishedBlogPostsToSitemap();
+  const notFoundHtml = extraPage({
+    title: 'Page not found | Realtor Parth',
+    description: 'This page is not available on realtorparth.ca.',
+    canonical: `${SITE}/404.html`,
+    h1: 'Page not found',
+    robots: 'noindex, nofollow',
+    body: '<p>The page you requested is not on this website.</p><p><a href="/">Home</a> · <a href="/listings">Listings</a> · <a href="/contact">Contact</a></p>',
+    schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Page not found', url: `${SITE}/404.html` }],
+  });
+  fs.writeFileSync(path.join(DIST, '404.html'), mergePackPage(notFoundHtml, assetTags));
   const { renderReviewPage } = await import('./reviewPage.mjs');
   const review = await renderReviewPage();
   const reviewHtml = extraPage({

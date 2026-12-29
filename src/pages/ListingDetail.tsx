@@ -232,7 +232,13 @@ export default function ListingDetail() {
   if (error || !listing)
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <p className="text-charcoal-dark text-lg">{error}</p>
+        <SEOHead
+          title="Listing not found | Realtor Parth"
+          description="This listing is not available. Browse current Airdrie and Calgary office listings."
+          url={`${BASE_URL}/listings/${id || ''}`}
+          robots="noindex, follow"
+        />
+        <p className="text-charcoal-dark text-lg">{error || 'Listing not found'}</p>
         <Link to="/listings" className="text-bronze hover:text-bronze-dark">
           Back to listings
         </Link>

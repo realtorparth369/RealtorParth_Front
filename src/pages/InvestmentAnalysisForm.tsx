@@ -9,6 +9,8 @@ import toast from "react-hot-toast";
 import {
     useNavigate,
 } from "react-router-dom";
+import SEOHead from "../components/SEOHead";
+import { absoluteUrl } from "../constants/site";
 
 interface PropertyData {
     ListingId?: string;
@@ -454,6 +456,12 @@ const InvestmentAnalysisForm: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-gradient-to-b from-[#fafaf9] to-[#f3f4f6] text-[#111827] pt-36 px-4 md:px-6 py-12 font-['DM_Sans',sans-serif]">
+            <SEOHead
+                title="Investment Analysis Form | Realtor Parth"
+                description="Private investment analysis form for realtorparth.ca."
+                url={absoluteUrl('/investanalysisform')}
+                robots="noindex, nofollow"
+            />
 
             <div className="max-w-7xl mx-auto">
 

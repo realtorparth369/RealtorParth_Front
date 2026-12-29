@@ -203,6 +203,9 @@ export default function Home() {
                 ['/communities/lanark', 'Lanark Landing'],
                 ['/communities/chinook-gate', 'Chinook Gate'],
                 ['/communities/wildflower', 'Wildflower'],
+                ['/faq', 'FAQ'],
+                ['/valuation', 'Valuation'],
+                ['/resources/calculators', 'Calculators'],
               ].map(([to, label]) => (
                 <Link key={to} className="home-link-card" to={to}>
                   {label}

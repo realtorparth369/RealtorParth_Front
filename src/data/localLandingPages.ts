@@ -55,7 +55,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
       {
         heading: 'Who this Airdrie page is for',
         paragraphs: [
-          'This page is for buyers and sellers who want a named REALTOR®, a named brokerage, and a written process. Parth Brahmbhatt practices as Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. You can call or text (403) 439-1555 or email hello@realtorparth.ca.',
+          'This page is for buyers and sellers who want a named REALTOR®, a named brokerage, and a checked process. Parth Brahmbhatt practices as Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. You can call or text (403) 439-1555 or email hello@realtorparth.ca.',
           'He works with first-time buyers, households moving within Airdrie, and sellers who want a comparative market analysis based on current CREB® MLS® activity rather than an online estimate.',
         ],
       },
@@ -163,7 +163,7 @@ export const LOCAL_LANDING_PAGES: Record<LocalLandingPage['path'], LocalLandingP
     eyebrow: 'Calgary, Alberta',
     h1: 'Calgary realtor for buyers and sellers',
     intro:
-      'Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., helps Calgary buyers and sellers, including first-time buyers. A Calgary purchase starts with financing, down payment, closing costs, and, on a new build, a written GST basis. This page does not publish an unsourced Calgary average price or forecast. Compare live listings and the latest dated CREB® monthly report.',
+      'Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., helps Calgary buyers and sellers, including first-time buyers. A Calgary purchase starts with financing, down payment, closing costs, and, on a new build, a checked GST basis. This page does not publish an unsourced Calgary average price or forecast. Compare live listings and the latest dated CREB® monthly report.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Calgary realtor', path: '/calgary-realtor' },

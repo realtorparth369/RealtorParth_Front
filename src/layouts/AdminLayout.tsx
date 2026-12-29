@@ -7,6 +7,8 @@ import {
 } from "react-router-dom";
 
 import { useAuth } from "../contexts/AuthContext";
+import SEOHead from "../components/SEOHead";
+import { absoluteUrl } from "../constants/site";
 
 import {
     LayoutDashboard,
@@ -185,6 +187,13 @@ export default function AdminLayout() {
     ];
 
     return (
+        <>
+        <SEOHead
+            title="Admin | Realtor Parth"
+            description="Private admin area for realtorparth.ca."
+            url={absoluteUrl('/admin')}
+            robots="noindex, nofollow"
+        />
         <div className="
         h-screen
         bg-gray-100
@@ -543,5 +552,6 @@ export default function AdminLayout() {
                 </main>
             </div>
         </div>
+        </>
     );
 }

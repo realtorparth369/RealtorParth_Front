@@ -17,7 +17,20 @@ function check(name, pass, evidence) {
   console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}  :: ${evidence}`);
 }
 
-check('sitemap.xml URL count === 33', locs.length === 33, `count=${locs.length}`);
+const requiredSitemapUrls = [
+  'https://realtorparth.ca/',
+  'https://realtorparth.ca/about',
+  'https://realtorparth.ca/faq',
+  'https://realtorparth.ca/valuation',
+  'https://realtorparth.ca/communities/wildflower',
+  'https://realtorparth.ca/resources/calculators',
+  'https://realtorparth.ca/review',
+];
+check(
+  'sitemap keeps the original public URLs and includes published blog posts',
+  requiredSitemapUrls.every((url) => locs.includes(url)) && locs.length >= 33 && locs.includes('https://realtorparth.ca/blog/6b33de33dd3c090f2ed17bb8'),
+  `count=${locs.length}`
+);
 
 const titles = new Set();
 let seoOk = true;
@@ -40,7 +53,7 @@ for (const loc of locs) {
   titles.add(title);
   seoEvidence.push(`${route} title=${Boolean(title)} canon=${canon === expected} schema=${parseOk} logo=${logo}`);
 }
-check('All 33 URLs unique title, self-canonical, JSON-LD, footer logo', seoOk, seoOk ? '33/33' : seoEvidence.join(' | '));
+check('All sitemap URLs unique title, self-canonical, JSON-LD, footer logo', seoOk, seoOk ? `${locs.length}/${locs.length}` : seoEvidence.join(' | '));
 
 const banned = [];
 function walk(dir) {
@@ -214,6 +227,8 @@ check('Zero overlapping buttons at 390 and 375', overlapOk, layoutEvidence.join(
     '/communities/lanark',
     '/communities/chinook-gate',
     '/communities/wildflower',
+    '/faq',
+    '/valuation',
   ];
   const missingHomeLinks = await page.evaluate((hrefs) => hrefs.filter((href) => !document.querySelector(`a[href="${href}"]`)), requiredHomeLinks);
   check('Homepage keeps required internal links after hydration', missingHomeLinks.length === 0, missingHomeLinks.join(', ') || '16/16 present');

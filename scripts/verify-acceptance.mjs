@@ -205,8 +205,54 @@ const sitemap = read('dist/sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 const lastmods = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
 check('sitemap.xml is valid urlset XML', sitemap.includes('<urlset') && sitemap.includes('</urlset>') && locs.length === lastmods.length, `urls=${locs.length}`);
-check('sitemap.xml keeps 33 clean URLs', locs.length === 33, `count=${locs.length}`);
-check('sitemap lastmod is 2026-12-27', lastmods.every((value) => value === '2026-12-27'), lastmods.join(', '));
+const requiredSitemapUrls = [
+  'https://realtorparth.ca/',
+  'https://realtorparth.ca/about',
+  'https://realtorparth.ca/airdrie-realtor',
+  'https://realtorparth.ca/calgary-realtor',
+  'https://realtorparth.ca/faq',
+  'https://realtorparth.ca/first-time-home-buyer-calgary',
+  'https://realtorparth.ca/gst-on-new-homes-alberta',
+  'https://realtorparth.ca/first-time-home-buyer-airdrie',
+  'https://realtorparth.ca/freehold-vs-condo-townhome-calgary',
+  'https://realtorparth.ca/buying-a-new-build-in-calgary',
+  'https://realtorparth.ca/closing-costs-fhsa-hbp-alberta',
+  'https://realtorparth.ca/airdrie-calgary-housing-market-forecast-2027',
+  'https://realtorparth.ca/valuation',
+  'https://realtorparth.ca/listings',
+  'https://realtorparth.ca/blog',
+  'https://realtorparth.ca/blog/gst-new-homes-alberta-notes',
+  'https://realtorparth.ca/blog/first-time-buying-airdrie-calgary',
+  'https://realtorparth.ca/blog/freehold-condo-townhomes-calgary-airdrie',
+  'https://realtorparth.ca/contact',
+  'https://realtorparth.ca/resources/guides',
+  'https://realtorparth.ca/resources/calculators',
+  'https://realtorparth.ca/resources/community-quiz',
+  'https://realtorparth.ca/airdrie-home-buying-faq',
+  'https://realtorparth.ca/communities/coopers-crossing',
+  'https://realtorparth.ca/communities/bayside',
+  'https://realtorparth.ca/communities/windsong',
+  'https://realtorparth.ca/communities/kings-heights',
+  'https://realtorparth.ca/communities/reunion',
+  'https://realtorparth.ca/communities/cobblestone-creek',
+  'https://realtorparth.ca/communities/lanark',
+  'https://realtorparth.ca/communities/chinook-gate',
+  'https://realtorparth.ca/communities/wildflower',
+  'https://realtorparth.ca/review',
+];
+check(
+  'sitemap.xml keeps the original 33 URLs and may add published blog posts',
+  requiredSitemapUrls.every((url) => locs.includes(url)) && locs.length >= 33,
+  `count=${locs.length}`
+);
+check(
+  'original sitemap URLs keep lastmod 2026-12-27',
+  requiredSitemapUrls.every((url) => {
+    const block = sitemap.match(new RegExp(`<url><loc>${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc><lastmod>(.*?)</lastmod></url>`));
+    return block?.[1] === '2026-12-27';
+  }),
+  'original 33 lastmod values'
+);
 check('sitemap has airdrie-realtor and calgary-realtor', sitemap.includes('https://realtorparth.ca/airdrie-realtor') && sitemap.includes('https://realtorparth.ca/calgary-realtor'), locs.join(', '));
 check('sitemap has dated blog posts', sitemap.includes('/blog/gst-new-homes-alberta-notes') && sitemap.includes('/blog/first-time-buying-airdrie-calgary') && sitemap.includes('/blog/freehold-condo-townhomes-calgary-airdrie'), locs.join(', '));
 check(
@@ -317,7 +363,10 @@ for (const file of allHtmlFiles) {
   const gtm = html.includes('GTM-PLBPVZLX');
   const titleDup = title && seenAllTitles.has(title);
   const descDup = desc && seenAllDescs.has(desc);
-  if (!title || !desc || canon !== expectedCanon || !parseOk || !gtm || titleDup || descDup) {
+  const robots = metas(html, 'robots');
+  const isAlias = robots.includes('noindex') && canon && canon !== expectedCanon;
+  const canonOk = isAlias || route === '/404.html' || canon === expectedCanon;
+  if (!title || !desc || !canonOk || !parseOk || !gtm || titleDup || descDup) {
     allPagesOk = false;
   }
   if (title) seenAllTitles.set(title, route);
