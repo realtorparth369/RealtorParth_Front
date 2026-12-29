@@ -40,11 +40,25 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
           { name: page.name, url: canonical },
         ]}
       />
-      <main className="pt-36 pb-20 px-4">
+      <main className="pt-8 pb-20 px-4">
         <article className="max-w-3xl mx-auto min-w-0">
           <p className="text-bronze font-semibold tracking-wide uppercase text-sm mb-3">{page.eyebrow}</p>
           <h1 className="text-4xl font-bold text-charcoal-dark mb-4">{page.h1}</h1>
           <p className="text-lg text-gray-700 mb-4">{page.intro}</p>
+          <div className="card-grid grid gap-4 mb-8">
+            <section className="glance-card bg-white border border-[#A98A56] rounded-2xl p-4">
+              <h2 className="text-xl font-bold mb-2">At a glance</h2>
+              <p className="text-gray-700">{page.intro}</p>
+            </section>
+            <section className="check-card bg-white border border-[#A98A56] rounded-2xl p-4">
+              <h2 className="text-xl font-bold mb-2">Buyer checklist</h2>
+              <ul className="list-disc pl-5 text-gray-700">
+                <li>GST basis, checked and verified</li>
+                <li>Freehold or condo fee, checked and verified</li>
+                <li>Community phase and builder claims, checked and verified</li>
+              </ul>
+            </section>
+          </div>
           <p className="text-gray-700 mb-8">
             {PERSON_NAME}, {PERSON_TITLE} with {BROKERAGE_NAME} Call or text{' '}
             <a href={`tel:${PHONE_E164}`} className="text-bronze font-semibold">
@@ -79,13 +93,28 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
             <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Questions people ask</h2>
             <div className="space-y-5">
               {page.faqs.map((faq) => (
-                <div key={faq.question} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
-                  <h3 className="font-bold text-charcoal-dark mb-2">{faq.question}</h3>
+                <details key={faq.question} className="faq-card bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                  <summary className="font-bold text-charcoal-dark mb-2 cursor-pointer">{faq.question}</summary>
                   <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
-                </div>
+                </details>
               ))}
             </div>
           </section>
+
+          {page.sources?.length ? (
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Sources</h2>
+              <ul className="space-y-2">
+                {page.sources.map((source) => (
+                  <li key={source.href}>
+                    <a href={source.href} className="text-bronze font-semibold hover:underline" rel="noopener noreferrer">
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-charcoal-dark mb-4">Related pages</h2>
@@ -138,7 +167,7 @@ export default function AirdrieNeighbourhoodPage({ slug }: { slug: string }) {
             <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full bg-bronze text-white font-semibold hover:bg-bronze-dark"
+                className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full bg-bronze text-[#111827] font-semibold hover:bg-bronze-light"
               >
                 Contact Parth
               </Link>

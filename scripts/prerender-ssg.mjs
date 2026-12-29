@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { injectGtm } from './gtm.mjs';
+import { SITE_FOOTER_HTML, SITE_HEADER_HTML, SITE_SHELL_CSS } from './siteShell.mjs';
+import { LEGACY_REDIRECTS } from './legacyRedirects.mjs';
+import { markdownToHtml } from './blogMarkdown.mjs';
 import { LOCAL_LANDING_PAGES, renderLocalLandingHtml } from './localLandingPages.mjs';
 import {
   AIRDRIE_NEIGHBOURHOODS,
@@ -112,29 +115,20 @@ function extraPage({ title, description, canonical, h1, body, schemas = [], robo
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${SITE}/og-image.webp">
 <link rel="icon" href="/realtor-parth-logo-gold.svg">
-<style>body{font-family:Inter,system-ui,sans-serif;background:#FAF7EF;color:#111827;line-height:1.65;margin:0}
-header,footer{background:#111827;color:#FAF7EF;padding:1rem}header a,footer a{color:#FAF7EF;margin-right:1rem}
-.pack-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-bottom:.6rem}.pack-brand img{height:42px;width:auto}.pack-brand span{color:#FAF7EF;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+<link rel="stylesheet" href="/redesign.css">
+<style>body{font-family:Inter,system-ui,sans-serif;background:#FAF7EF;color:rgb(17,24,39);line-height:1.65;margin:0;font-size:17px}
+${SITE_SHELL_CSS}
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
 a{color:#7a5f2e}</style>
 ${schemaHtml}
 </head>
 <body>
-<header><a class="pack-brand" href="/"><img src="/realtor-parth-logo-gold.svg" alt="RP logo" width="42" height="50"><span>Realtor Parth · The Real Estate Realist</span></a>
-<nav>
-<a href="/">Home</a><a href="/about">About</a><a href="/airdrie-realtor">Airdrie realtor</a>
-<a href="/calgary-realtor">Calgary realtor</a><a href="/faq">FAQ</a><a href="/listings">Listings</a>
-<a href="/communities">Communities</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
-</nav></header>
+${SITE_HEADER_HTML}
 <main>
 <h1>${escapeHtml(h1)}</h1>
 ${body}
 </main>
-<footer>
-<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
-Call or text <a href="tel:+14034391555">(403) 439-1555</a> · <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a> ·
-<a href="https://www.instagram.com/realtorparthca">Instagram @realtorparthca</a></p>
-</footer>
+${SITE_FOOTER_HTML}
 </body></html>`;
 }
 
@@ -307,6 +301,7 @@ async function prerenderExtras(assetTags) {
       canonical: `${SITE}/communities`,
       h1: 'Airdrie community guides',
       body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., publishes community notes for Airdrie buyers. These pages describe location, commute, and neighbourhood features. Confirm current listings and fees on the <a href="/listings">listings page</a>.</p>
+<p>Each guide below is a separate page. Cooper's Crossing, Bayside, Windsong, King's Heights, Reunion, Cobblestone Creek, Lanark Landing, Chinook Gate, and Wildflower already have longer neighbourhood notes. Thorburn and Baysprings now use the same guide format, with City of Airdrie sources where a public page supports the location or amenity. None of these pages ranks one community above another.</p>
 <ul>
 <li><a href="/communities/coopers-crossing">Cooper's Crossing neighbourhood guide</a></li>
 <li><a href="/communities/bayside">Bayside neighbourhood guide</a></li>
@@ -404,8 +399,9 @@ async function prerenderExtras(assetTags) {
       continue;
     }
     const title = post.title || 'Article';
-    const text = stripHtml(post.content);
+    const text = stripHtml(post.content).replace(/#+\s*/g, '').replace(/\*\*/g, '');
     const description = text.slice(0, 155) || title;
+    const articleHtml = await markdownToHtml(post.content || '');
     extras.push({
       route: `/blog/${slug}`,
       html: extraPage({
@@ -414,7 +410,7 @@ async function prerenderExtras(assetTags) {
         canonical: `${SITE}/blog/${slug}`,
         h1: title,
         body: `<p>By ${escapeHtml(post.author || 'Parth Brahmbhatt')}, REALTOR® with Diamond Realty &amp; Associates Ltd.</p>
-<article>${escapeHtml(text)}</article>
+<article>${articleHtml}</article>
 <p><a href="/blog">Back to the Calgary and Airdrie real estate blog</a></p>`,
         schemas: [
           {
@@ -476,11 +472,54 @@ async function prerenderExtras(assetTags) {
         'Downloadable real estate resources from Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., for Airdrie and Calgary buyers and sellers.',
       canonical: `${SITE}/userresources`,
       h1: 'Downloadable buyer resources',
+      robots: 'index, follow',
       body: `<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., shares downloadable guides for Airdrie and Calgary buyers and sellers. Files load from the site after this page opens.</p>
 <p><a href="/resources/guides">Read the buyer guides</a> or <a href="/contact">contact Parth</a>.</p>`,
       schemas: [AGENT, breadcrumb([{ name: 'Home', url: `${SITE}/` }, { name: 'Resources', url: `${SITE}/userresources` }])],
     }),
   });
+
+  extras.push({
+    route: '/admin',
+    html: extraPage({
+      title: 'Admin | Realtor Parth',
+      description: 'Private admin area for realtorparth.ca.',
+      canonical: `${SITE}/admin`,
+      h1: 'Admin',
+      robots: 'noindex, nofollow',
+      body: '<p>This admin area is private.</p>',
+      schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Admin', url: `${SITE}/admin` }],
+    }),
+  });
+
+  extras.push({
+    route: '/investanalysisform',
+    html: extraPage({
+      title: 'Investment Analysis Form | Realtor Parth',
+      description: 'Private investment analysis form for realtorparth.ca.',
+      canonical: `${SITE}/investanalysisform`,
+      h1: 'Investment analysis form',
+      robots: 'noindex, nofollow',
+      body: '<p>This form is a private planning tool, not a public article.</p>',
+      schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Investment Analysis Form', url: `${SITE}/investanalysisform` }],
+    }),
+  });
+
+  for (const redirect of LEGACY_REDIRECTS) {
+    extras.push({
+      route: redirect.source,
+      html: extraPage({
+        title: `Moved: ${redirect.source} | Realtor Parth`,
+        description: `This legacy URL now points to ${redirect.target} on realtorparth.ca.`,
+        canonical: `${SITE}${redirect.target}`,
+        h1: 'This page has moved',
+        robots: 'noindex, follow',
+        body: `<p>The old address now belongs at <a href="${redirect.target}">${redirect.target}</a>.</p>
+<meta http-equiv="refresh" content="0;url=${redirect.target}">`,
+        schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: `Moved to ${redirect.target}`, url: `${SITE}${redirect.target}` }],
+      }),
+    });
+  }
 
   for (const extra of extras) {
     const out = distFile(extra.route);
@@ -489,6 +528,55 @@ async function prerenderExtras(assetTags) {
   }
 
   return extras.map((item) => item.route);
+}
+
+async function appendPublishedBlogLinks() {
+  const blogs = (await fetchJson(`${API}/api/blogging/blogs?status=published`)) || [];
+  if (!Array.isArray(blogs) || blogs.length === 0) return;
+  const blogPath = distFile('/blog');
+  let html = fs.readFileSync(blogPath, 'utf8');
+  const cards = blogs
+    .map((post) => {
+      const slug = post.slug || post._id;
+      if (!slug) return '';
+      return `<a class="nav-card" href="/blog/${escapeHtml(slug)}">${escapeHtml(post.title || slug)}</a>`;
+    })
+    .filter(Boolean)
+    .join('\n');
+  if (!cards || html.includes('/blog/6b33de33dd3c090f2ed17bb8')) return;
+  html = html.replace('</div>\n<details class="faq-card">', `</div>\n<h2>More published articles</h2>\n<div class="card-grid">\n${cards}\n</div>\n<details class="faq-card">`);
+  fs.writeFileSync(blogPath, html);
+}
+
+function appendIndexableCommunityUrls() {
+  const sitemapPath = path.join(DIST, 'sitemap.xml');
+  let sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  for (const route of ['/communities', '/communities/baysprings', '/communities/thorburn', '/userresources']) {
+    const loc = `${SITE}${route}`;
+    if (sitemap.includes(`<loc>${loc}</loc>`)) continue;
+    sitemap = sitemap.replace('</urlset>', `  <url><loc>${loc}</loc><lastmod>2026-12-29</lastmod></url>\n</urlset>`);
+  }
+  fs.writeFileSync(sitemapPath, sitemap);
+}
+
+async function appendPublishedBlogPostsToSitemap() {
+  const blogs = (await fetchJson(`${API}/api/blogging/blogs?status=published`)) || [];
+  if (!Array.isArray(blogs) || blogs.length === 0) {
+    throw new Error('Published blog API returned no posts; sitemap was not updated.');
+  }
+  const sitemapPath = path.join(DIST, 'sitemap.xml');
+  let sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  for (const post of blogs) {
+    const slug = post.slug || post._id;
+    if (!slug) continue;
+    const loc = `${SITE}/blog/${slug}`;
+    if (sitemap.includes(`<loc>${loc}</loc>`)) continue;
+    const rawStamp = String(post.publishDate || post.updatedAt || post.createdAt || '2026-12-29');
+    const parsedStamp = new Date(rawStamp);
+    const stamp = Number.isNaN(parsedStamp.getTime()) ? '2026-12-29' : parsedStamp.toISOString().slice(0, 10);
+    sitemap = sitemap.replace('</urlset>', `  <url><loc>${loc}</loc><lastmod>${stamp}</lastmod></url>\n</urlset>`);
+  }
+  fs.writeFileSync(sitemapPath, sitemap);
 }
 
 async function main() {
@@ -510,6 +598,19 @@ async function main() {
   fs.copyFileSync(path.join(PACK, 'robots.txt'), path.join(DIST, 'robots.txt'));
 
   const extraRoutes = await prerenderExtras(assetTags);
+  await appendPublishedBlogPostsToSitemap();
+  await appendPublishedBlogLinks();
+  appendIndexableCommunityUrls();
+  const notFoundHtml = extraPage({
+    title: 'Page not found | Realtor Parth',
+    description: 'This page is not available on realtorparth.ca.',
+    canonical: `${SITE}/404.html`,
+    h1: 'Page not found',
+    robots: 'noindex, nofollow',
+    body: '<p>The page you requested is not on this website.</p><p><a href="/">Home</a> · <a href="/listings">Listings</a> · <a href="/contact">Contact</a></p>',
+    schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Page not found', url: `${SITE}/404.html` }],
+  });
+  fs.writeFileSync(path.join(DIST, '404.html'), mergePackPage(notFoundHtml, assetTags));
   const { renderReviewPage } = await import('./reviewPage.mjs');
   const review = await renderReviewPage();
   const reviewHtml = extraPage({
@@ -525,7 +626,7 @@ async function main() {
       description: review.description,
       url: review.canonical,
     }],
-  }).replace(/<body>[\s\S]*<\/body>/i, () => '<body>' + review.body + '</body>');
+  }).replace(/<body>[\s\S]*<\/body>/i, () => `<body>${SITE_HEADER_HTML}${review.body}${SITE_FOOTER_HTML}</body>`);
   const reviewOut = distFile('/review');
   fs.mkdirSync(path.dirname(reviewOut), { recursive: true });
   fs.writeFileSync(reviewOut, mergePackPage(reviewHtml, assetTags));

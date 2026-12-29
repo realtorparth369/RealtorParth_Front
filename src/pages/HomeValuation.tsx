@@ -110,7 +110,7 @@ export default function HomeValuation() {
                             <div className="flex justify-between mb-12 relative max-w-sm mx-auto">
                                 <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-100 -z-10" />
                                 {[1, 2, 3].map((s) => (
-                                    <div key={s} className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${step >= s ? 'bg-bronze text-white' : 'bg-gray-200 text-gray-500'}`}>
+                                    <div key={s} className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${step >= s ? 'bg-bronze text-[#111827]' : 'bg-gray-200 text-gray-500'}`}>
                                         {s}
                                     </div>
                                 ))}
@@ -232,7 +232,7 @@ export default function HomeValuation() {
 
                                 <button
                                     type="submit"
-                                    className="bg-bronze text-white px-8 py-4 rounded-xl font-bold hover:bg-bronze-dark transition-all flex items-center shadow-lg hover:shadow-bronze/30 hover:-translate-y-1"
+                                    className="bg-bronze text-[#111827] px-8 py-4 rounded-xl font-bold hover:bg-bronze-light transition-all flex items-center shadow-lg hover:shadow-bronze/30 hover:-translate-y-1"
                                 >
                                     {step === 3 ? 'Get My Valuation' : 'Next Step'} <ArrowRight className="ml-2 w-5 h-5" />
                                 </button>

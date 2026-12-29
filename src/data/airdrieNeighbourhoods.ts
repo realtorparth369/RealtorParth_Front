@@ -22,6 +22,7 @@ export interface AirdrieNeighbourhoodPage {
   intro: string;
   sections: NeighbourhoodSection[];
   faqs: NeighbourhoodFaq[];
+  sources?: { label: string; href: string }[];
 }
 
 export const AIRDRIE_NEIGHBOURHOOD_NON_SOLICITATION = neighbourhoodData.NON_SOLICITATION;

@@ -106,6 +106,7 @@ export function parsePackHtml(html: string): ParsedPackPage {
 
   mainHtml = mainHtml
     .replace(/<section class="calc">[\s\S]*?<\/section>/i, '')
+    .replace(/<section class="calc-card" id="mortgage-calculator">[\s\S]*?<\/section>/i, '')
     .replace(/<script>[\s\S]*?<\/script>/gi, '');
 
   return { title, description, canonical, schemas, headerHtml, mainHtml, footerHtml };

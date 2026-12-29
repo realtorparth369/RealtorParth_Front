@@ -28,7 +28,16 @@ img {
     margin: 0;
     padding: 0;
     background: #FAF7EF;
+    color: #111827;
+    font-size: 17px;
     min-height: 100vh;
+  }
+
+  main p:not(.text-sm):not(.text-xs),
+  main li:not(.text-sm):not(.text-xs),
+  article p:not(.text-sm):not(.text-xs),
+  article li:not(.text-sm):not(.text-xs) {
+    font-size: 17px;
   }
 
   h1, h2 {
@@ -55,8 +64,8 @@ img {
 @layer components {
   .btn-primary {
     @apply inline-flex items-center justify-center px-6 py-3
-           bg-bronze text-white font-semibold rounded-lg
-           hover:bg-bronze-dark transition-all duration-300
+           bg-bronze text-charcoal-dark font-semibold rounded-lg
+           hover:bg-bronze-light transition-all duration-300
            shadow-md hover:shadow-lg hover:-translate-y-0.5
            focus:outline-none focus:ring-2 focus:ring-bronze/50 focus:ring-offset-2;
   }
@@ -328,6 +337,74 @@ main.flex-1 {
   max-width: none;
   width: 100%;
   box-sizing: border-box;
+}
+
+/* WCAG AA button/CTA contrast. Gold fills use navy text; navy fills use cream/white text. */
+.btn-primary,
+.btn-primary:visited,
+button.bg-bronze,
+a.bg-bronze,
+.chat-fab,
+button.bg-bronze:visited,
+a.bg-bronze:visited {
+  color: #111827 !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+button.bg-bronze:hover,
+a.bg-bronze:hover,
+.chat-fab:hover,
+button.bg-bronze:focus-visible,
+a.bg-bronze:focus-visible,
+.chat-fab:focus-visible {
+  background-color: #c9ab72 !important;
+  color: #111827 !important;
+}
+
+button.bg-charcoal-dark,
+a.bg-charcoal-dark,
+button.bg-charcoal-dark:visited,
+a.bg-charcoal-dark:visited,
+button.bg-charcoal-dark:hover,
+a.bg-charcoal-dark:hover,
+button.bg-charcoal-dark:focus-visible,
+a.bg-charcoal-dark:focus-visible {
+  color: #faf7ef !important;
+}
+
+.readable-pack button,
+.readable-pack input[type="submit"],
+.calc button,
+section.calc button {
+  background-color: #111827 !important;
+  color: #faf7ef !important;
+}
+
+a.site-call,
+a.site-call:visited,
+a.site-call:hover,
+a.site-call:focus-visible,
+.readable-pack a.site-call,
+.readable-pack a.site-call:visited,
+.readable-pack a.site-call:hover,
+.readable-pack a.site-call:focus-visible {
+  color: #111827 !important;
+  background-color: #a98a56;
+}
+
+.has-site-chrome #mobilemenu {
+  color: #faf7ef;
+}
+
+.has-site-chrome #mobilemenu:hover,
+.has-site-chrome #mobilemenu:focus-visible {
+  color: #111827 !important;
+  background-color: #a98a56;
+}
+
+.has-site-chrome footer a[aria-label$="Profile"] {
+  color: #faf7ef;
 }
 
 @media (max-width: 760px) {

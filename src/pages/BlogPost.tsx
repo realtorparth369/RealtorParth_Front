@@ -345,7 +345,7 @@ export default function BlogPost() {
             </div>
           </div>
           <p className="mt-8 text-sm text-charcoal-light text-center">
-            Written for readers of Realtor Parth. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., serving Airdrie and Calgary, Alberta.
+            Prepared for readers of Realtor Parth. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., serving Airdrie and Calgary, Alberta.
             This article is general information, not legal, tax, or mortgage advice.
           </p>
         </article>

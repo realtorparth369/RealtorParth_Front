@@ -54,7 +54,7 @@ export default function CommunityListings({ slug }: { slug: string }) {
                 {listings.map((listing) => (
                     <Link to={`/listings/${listing.id}`} key={listing.id} className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group cursor-pointer block">
                         <div className="h-48 bg-gray-300 relative overflow-hidden">
-                            <div className="absolute top-4 left-4 bg-bronze text-white px-3 py-1 text-xs font-bold rounded-full z-10">New Listing</div>
+                            <div className="absolute top-4 left-4 bg-bronze text-[#111827] px-3 py-1 text-xs font-bold rounded-full z-10">New Listing</div>
                             <img
                                 src={listing.image_url}
                                 alt={listing.title}

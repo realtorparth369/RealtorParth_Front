@@ -329,7 +329,7 @@
       "description": "Reunion in northwest Airdrie: single-family homes, parks, Herons Crossing School area, and QEII commute notes from Parth Brahmbhatt, REALTOR®.",
       "eyebrow": "Northwest Airdrie",
       "h1": "Reunion neighbourhood guide",
-      "intro": "Reunion is a northwest Airdrie neighbourhood beside Williamstown, described by the City of Airdrie as predominantly single-family housing with parks, ponds, and pathways. Confirm the street, school designation, renovations, and any suite documentation before you compare two Reunion listings. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., uses this guide with Airdrie buyers.",
+      "intro": "Reunion is a northwest Airdrie neighbourhood beside Williamstown. The City of Airdrie's Northwest Community Area Structure Plan page describes the plan area as predominantly residential, with a high concentration of single-family homes, parks, ponds, and pathways. Confirm the street, school designation, renovations, and any suite documentation before you compare two Reunion listings. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., uses this guide with Airdrie buyers.",
       "sections": [
         {
           "heading": "Home styles in Reunion",
@@ -341,7 +341,7 @@
         {
           "heading": "Community feel",
           "paragraphs": [
-            "Reunion sits on Airdrie's northwest edge, next to Williamstown and near Woodside. The City plan notes dedicated parks, open greenspace, ponds, pathways, bridges, and playgrounds, plus more than 60 acres of environmental reserve across the northwest plan area. Residents often describe a quieter residential setting than communities that sit beside large retail centres.",
+            "Reunion sits on Airdrie's northwest edge, next to Williamstown. The City of Airdrie Northwest CASP page notes dedicated parks, open greenspace, ponds, pathways, bridges, and playgrounds, plus more than 60 acres of environmental reserve across that northwest plan area.",
             "Daily shopping is usually a drive to other Airdrie commercial areas rather than a walk to an in-community grocery store. If walkable errands matter, test that trip from the specific street."
           ]
         },
@@ -399,6 +399,12 @@
           "question": "Where can I check GST, buyer costs, or a home valuation after reading the Reunion guide?",
           "answer": "Use the first-time home buyer Airdrie guide, the GST calculator, the Airdrie home buying FAQ, listings, valuation, and contact pages linked from this guide."
         }
+      ],
+      "sources": [
+        {
+          "label": "City of Airdrie Northwest Community Area Structure Plan",
+          "href": "https://www.airdrie.ca/index.cfm?serviceID=2251"
+        }
       ]
     },
     {
@@ -440,7 +446,7 @@
             "Ask and verify whether the home is freehold or carries a monthly condo fee",
             "If a fee exists, ask for the current amount, what it covers, and the condominium documents",
             "If the home is freehold, ask whether an HOA or similar community fee still applies",
-            "Compare monthly cost using the written fee, insurance, and exterior-maintenance plan, not the asking price alone",
+            "Compare monthly cost using the checked fee, insurance, and exterior-maintenance plan, not the asking price alone",
             "Read the freehold versus condo townhome guide on this site before you compare two attached homes"
           ]
         },
@@ -455,7 +461,7 @@
             "Lot number, lot specs, and any lot premium",
             "Included finishes and upgrades, listed on the contract",
             "Whether any first-time buyer GST rebate is credited at closing or claimed later",
-            "Use the GST guide and calculator on this site after you have the written GST basis"
+            "Use the GST guide and calculator on this site after you have the checked GST basis"
           ]
         },
         {
@@ -481,7 +487,7 @@
         },
         {
           "question": "How do I check freehold versus condo fee and GST on a Cobblestone Creek home?",
-          "answer": "Ask and verify whether the home is freehold or carries a condo fee, and whether a new-build price is before GST or including GST. Also confirm lot specs and inclusions on the contract. Use the GST calculator and the freehold versus condo townhome guide on this site after you have those written answers."
+          "answer": "Ask and verify whether the home is freehold or carries a condo fee, and whether a new-build price is before GST or including GST. Also confirm lot specs and inclusions on the contract. Use the GST calculator and the freehold versus condo townhome guide on this site after those figures are checked and verified."
         },
         {
           "question": "Where can I check buyer costs or contact Parth after reading the Cobblestone Creek guide?",
@@ -510,7 +516,7 @@
           "heading": "Home styles and builders",
           "paragraphs": [
             "Lanark Landing includes townhomes, duplexes, laned homes, and front-drive garage homes. Rear-lane versus front-drive access changes parking, snow clearing, and daily use. Confirm the lot type on the specific home.",
-            "Builders have included Homes by Avi, McKee Homes, Pacesetter, Douglas Homes, Sterling, and Castellano. Each builder publishes its own specifications. Compare the written inclusions, not a show-home display, before you sign."
+            "Builders have included Homes by Avi, McKee Homes, Pacesetter, Douglas Homes, Sterling, and Castellano. Each builder publishes its own specifications. Compare the checked inclusions, not a show-home display, before you sign."
           ],
           "bullets": [
             "Townhomes, duplexes, laned homes, and front-drive garage homes",
@@ -528,14 +534,14 @@
             "Ask whether the home is freehold or carries a monthly condo fee",
             "If a fee exists, ask for the current amount, what it covers, and the condominium documents",
             "If the home is freehold, ask whether an HOA or similar fee still applies",
-            "Compare monthly cost with the written fee, insurance, and exterior-maintenance plan",
+            "Compare monthly cost with the checked fee, insurance, and exterior-maintenance plan",
             "Read the freehold versus condo townhome guide before you compare two attached homes"
           ]
         },
         {
           "heading": "New-build GST math checklist",
           "paragraphs": [
-            "On a new Lanark Landing home, start with the builder’s written GST basis, then confirm the same figures on the contract:"
+            "On a new Lanark Landing home, start with the builder’s checked GST basis, then confirm the same figures on the contract:"
           ],
           "bullets": [
             "Whether the quoted price is before GST or including GST",
@@ -543,7 +549,7 @@
             "Lot number, lot specs, and any lot premium",
             "Included finishes and upgrades, listed and verified",
             "Whether any first-time buyer GST rebate is credited at closing or claimed later",
-            "Use the GST guide and calculator after you have the written GST basis"
+            "Use the GST guide and calculator after you have the checked GST basis"
           ]
         },
         {
@@ -591,7 +597,7 @@
           "heading": "Community history and current development phase",
           "paragraphs": [
             "Brookfield Residential launched Chinook Gate in 2018, directly beside Chinook Winds Park. After several years of building, Chinook Gate is a later-stage community. Some homes are resale, and remaining builder lots, if any, should be checked and verified rather than assumed from an older brochure.",
-            "Before you visit a show home or a listing, ask the builder or listing agent to check and verify whether remaining builder lot availability exists, or whether the home is a resale. That written answer keeps the visit matched to the product that is actually available."
+            "Before you visit a show home or a listing, ask the builder or listing agent to check and verify whether remaining builder lot availability exists, or whether the home is a resale. That checked answer keeps the visit matched to the product that is actually available."
           ]
         },
         {
@@ -631,7 +637,7 @@
             "Lot number, lot specs, and any lot premium",
             "Included finishes and upgrades, listed on the contract",
             "Whether any first-time buyer GST rebate is credited at closing or claimed later",
-            "Use the GST guide and calculator after you have the written GST basis"
+            "Use the GST guide and calculator after you have the checked GST basis"
           ]
         },
         {
@@ -657,7 +663,7 @@
         },
         {
           "question": "How do I check freehold versus condo fee and GST in Chinook Gate?",
-          "answer": "Ask and verify whether the home is freehold or carries a condo fee. On a new or substantially renovated home, also confirm whether the price is before GST or including GST, plus lot specs and inclusions. Use the GST calculator and the freehold versus condo townhome guide after you have those written answers."
+          "answer": "Ask and verify whether the home is freehold or carries a condo fee. On a new or substantially renovated home, also confirm whether the price is before GST or including GST, plus lot specs and inclusions. Use the GST calculator and the freehold versus condo townhome guide after those figures are checked and verified."
         },
         {
           "question": "Where can I check buyer costs or contact Parth after reading the Chinook Gate guide?",
@@ -670,65 +676,43 @@
       "path": "/communities/wildflower",
       "name": "Wildflower",
       "title": "Wildflower Airdrie Community Guide | Parth Brahmbhatt",
-      "description": "Wildflower in west Airdrie: Minto Communities, fall 2023 show homes, Hillside Hub construction started July 2026, outdoor pool expected 2027, new-build checks.",
+      "description": "Wildflower in west Airdrie: Minto Communities, fall 2023 show homes, Hillside Hub HOA construction, and new-build checks from Parth Brahmbhatt, REALTOR®.",
       "eyebrow": "West Airdrie",
       "h1": "Wildflower community guide",
-      "intro": "Wildflower is a Minto Communities neighbourhood in west Airdrie. Show homes opened in fall 2023. Minto started construction in July 2026 on the Hillside Hub, featuring Airdrie’s first outdoor pool, expected in 2027. Wildflower has active new-build and quick-possession phases. Confirm freehold versus condo fee, GST basis, lot specs, inclusions, and possession timing, checked and verified. This page does not publish listing prices or builder promotions. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., uses this guide with Airdrie buyers.",
+      "intro": "Wildflower is a Minto Communities neighbourhood in west Airdrie. Minto's Wildflower FAQ says Minto is the sole developer and builder, and that the community includes single-family homes, duplexes, and townhomes. Show homes opened in fall 2023. Minto announced on July 22, 2026 that construction had started on the Hillside Hub homeowners' association amenity, which Minto says will include an outdoor pool and is anticipated to open in 2027. Confirm freehold versus condo fee, GST basis, lot specs, inclusions, HOA costs, and possession timing, checked and verified. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., uses this guide with Airdrie buyers.",
       "sections": [
         {
-          "heading": "Community history and current development phase",
+          "heading": "Minto Wildflower and the Hillside Hub",
           "paragraphs": [
-            "Minto Communities opened Wildflower show homes in fall 2023. The community is still in an active building period, with new-build and quick-possession phases. Ask for the current phase map, lot list, and possession window, checked and verified before you tour.",
-            "Minto started construction in July 2026 on the Hillside Hub, which is planned to feature Airdrie’s first outdoor pool, expected in 2027. Confirm the current construction status of that amenity, checked and verified rather than treating a future opening date as complete."
+            "Minto's published Wildflower FAQ states that Minto is the sole developer and builder, and that Wildflower offers single-family homes, duplex homes, and townhomes. Show homes opened in fall 2023. Ask for the current phase map, lot list, and possession window before you tour.",
+            "On July 22, 2026, Minto announced groundbreaking for the Hillside Hub, the Wildflower homeowners' association amenity. Minto's release says the Hub will include an outdoor pool, hot tub, sport court, and seasonal skating rink, and that it is anticipated to open in 2027. Minto describes the Hillside Hub as a homeowners' association amenity for Wildflower residents. Confirm current construction status and HOA costs on the documents for the home you are considering."
           ]
         },
         {
-          "heading": "West Airdrie location and buyer checks",
+          "heading": "West Airdrie streets and home types",
           "paragraphs": [
-            "Wildflower is in west Airdrie. Test the drive from the specific street to the places you travel each week, including Calgary trips, at the hour you would travel. Confirm school designation for the exact address with Rocky View Schools or the Calgary Catholic School District.",
-            "Active new-build and quick-possession homes can sit beside streets that are still under construction. Walk the lot, grade, and neighbouring work before you treat a rendering as finished."
+            "Wildflower is in west Airdrie. A single-family home, a duplex, and a townhome can carry different fees and maintenance duties even on nearby streets. Walk the lot, grade, and neighbouring construction before you treat a rendering as finished.",
+            "Confirm school designation for the exact address with Rocky View Schools or the Calgary Catholic School District. Test the drive from that street to the places you travel each week, including Calgary trips, at the hour you would travel."
           ],
           "bullets": [
-            "Minto Communities is the developer",
+            "Minto is the sole developer and builder, according to Minto's Wildflower FAQ",
+            "Home types listed by Minto: single-family, duplex, and townhome",
             "Show homes opened in fall 2023",
-            "Hillside Hub construction started in July 2026; outdoor pool expected in 2027",
-            "Active new-build and quick-possession phases",
-            "Confirm GST basis, lot specs, inclusions, and possession timing, checked and verified"
+            "Hillside Hub groundbreaking announced July 22, 2026; Minto anticipates a 2027 opening",
+            "Hillside Hub access is through the Wildflower homeowners' association"
           ]
         },
         {
-          "heading": "Freehold versus condo fee checklist",
+          "heading": "Wildflower fee and GST checks",
           "paragraphs": [
-            "New and quick-possession homes in Wildflower can be freehold or condominium. Confirm the legal structure, checked and verified on the builder contract or listing:"
-          ],
-          "bullets": [
-            "Ask whether the home is freehold or carries a monthly condo fee",
-            "If a fee exists, ask for the current amount, what it covers, and the condominium documents",
-            "If the home is freehold, ask whether an HOA or similar fee still applies",
-            "Compare monthly cost with the written fee, insurance, and exterior-maintenance plan",
-            "Read the freehold versus condo townhome guide before you compare two attached homes"
-          ]
-        },
-        {
-          "heading": "New-build GST math checklist",
-          "paragraphs": [
-            "Minto and other builders who put GST, lot, and inclusions checked and verified make a Wildflower purchase easier to compare. Copy those figures onto the contract:"
-          ],
-          "bullets": [
-            "Whether the quoted price is before GST or including GST",
-            "The price before GST, the 5% GST amount, and the total",
-            "Lot number, lot specs, and any lot premium",
-            "Included finishes and upgrades, listed and verified",
-            "Whether any first-time buyer GST rebate is credited at closing or claimed later",
-            "Possession window for a new-build versus a quick-possession home",
-            "Use the GST guide and calculator after you have the written GST basis"
+            "Because Wildflower includes attached and detached homes, confirm whether the specific home is freehold or carries a condo fee, and whether a Wildflower HOA fee also applies. On a new or quick-possession home, confirm whether the quoted price is before GST or including GST, then copy the lot, inclusions, and possession window onto the contract."
           ]
         },
         {
           "heading": "How to use this guide with current listings",
           "paragraphs": [
             "This page does not publish a Wildflower average price, a starting price, or a builder promotion. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026. That citywide benchmark is not a price for a Wildflower address.",
-            "Browse current listings, then ask Parth Brahmbhatt to confirm availability, GST basis, freehold versus condo fee, and whether the home is new-build or quick possession. Call or text (403) 439-1555."
+            "Browse current listings, then ask Parth Brahmbhatt to confirm availability, GST basis, freehold versus condo fee, HOA costs, and whether the home is new-build or quick possession. Call or text (403) 439-1555."
           ]
         }
       ],
@@ -738,20 +722,166 @@
           "answer": "Wildflower is in west Airdrie. Confirm the exact street on a current City of Airdrie map before you tour, and test the commute from that street."
         },
         {
-          "question": "Who develops Wildflower, and when did show homes open?",
-          "answer": "Minto Communities is the developer. Show homes opened in fall 2023. Wildflower has active new-build and quick-possession phases. Confirm current lot availability and possession timing, checked and verified before you visit."
+          "question": "Who builds homes in Wildflower?",
+          "answer": "Minto's Wildflower FAQ states that Minto is the sole developer and builder, and that the community offers single-family homes, duplexes, and townhomes. Confirm the home type and builder documents for the specific lot."
         },
         {
-          "question": "What is the Hillside Hub in Wildflower?",
-          "answer": "Minto started construction in July 2026 on the Hillside Hub, featuring Airdrie’s first outdoor pool, expected in 2027. Confirm the current construction status, checked and verified rather than treating the expected opening as complete."
+          "question": "What is the Hillside Hub?",
+          "answer": "Minto announced on July 22, 2026 that it had broken ground on the Hillside Hub, the Wildflower homeowners' association amenity. Minto says the Hub will include an outdoor pool and is anticipated to open in 2027. It is an HOA amenity for Wildflower residents, not a public pool. Confirm current status and fees before you rely on an opening date."
         },
         {
-          "question": "How do I check freehold versus condo fee and GST in Wildflower?",
-          "answer": "Ask and verify whether the home is freehold or carries a condo fee, and whether a new-build or quick-possession price is before GST or including GST. Confirm lot specs, inclusions, and possession timing on the contract. Then use the GST calculator and the freehold versus condo townhome guide."
+          "question": "Does every Wildflower home have the same fee structure?",
+          "answer": "No. Minto lists single-family homes, duplexes, and townhomes. Ask whether the home is freehold or carries a condo fee, and ask for the current Wildflower HOA fee and what it covers."
         },
         {
-          "question": "Where can I check buyer costs or contact Parth after reading the Wildflower guide?",
-          "answer": "Use the GST calculator, the freehold versus condo townhome guide, the Airdrie realtor page, buyer calculators, and the contact page linked from this guide. Call or text (403) 439-1555."
+          "question": "Where can I check GST or contact Parth after reading the Wildflower guide?",
+          "answer": "Use the GST calculator and the freehold versus condo townhome guide linked from this page, then call or text (403) 439-1555."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Minto Wildflower FAQ",
+          "href": "https://www.minto.com/calgary/new-homes/Wildflower/faq.html"
+        },
+        {
+          "label": "Minto Hillside Hub announcement, July 22, 2026",
+          "href": "https://www.globenewswire.com/news-release/2026/07/22/3331586/0/en/minto-group-breaks-ground-on-wildflower-s-hillside-hub-featuring-airdrie-s-first-outdoor-pool.html"
+        },
+        {
+          "label": "Minto Wildflower homeowners association page",
+          "href": "https://www.minto.com/calgary/new-homes/Wildflower/Homeowners-Association~2701.html"
+        }
+      ]
+    },
+    {
+      "slug": "baysprings",
+      "path": "/communities/baysprings",
+      "name": "Baysprings",
+      "title": "Baysprings Airdrie Community Guide | Parth Brahmbhatt",
+      "description": "Baysprings in west Airdrie: City of Airdrie West CASP waterways and pathways, nearby Bayside, and buyer checks from Parth Brahmbhatt, REALTOR®.",
+      "eyebrow": "West Airdrie",
+      "h1": "Baysprings community guide",
+      "intro": "Baysprings is one of five communities in the City of Airdrie West Airdrie Community Area Structure Plan, with Sagewood, Canals, Bayside, and Bayview. The City describes West Airdrie as characterized by interconnected waterways, pathways, and linear parks. Baysprings is a separate community from Bayside. Confirm the legal community, freehold versus condo fee, and GST basis on a newer home before you compare listings. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., uses this guide with Airdrie buyers.",
+      "sections": [
+        {
+          "heading": "Where Baysprings sits in west Airdrie",
+          "paragraphs": [
+            "The City of Airdrie West Airdrie CASP page lists Baysprings with Sagewood, Canals, Bayside, and Bayview. The same page says West Airdrie is characterized by interconnected waterways, pathways and linear parks, neighbourhood parks, and Monklands Regional Park.",
+            "Bayside is a neighbouring community in that same plan area, not another name for Baysprings. If a listing or conversation uses the names interchangeably, check the legal community and civic address."
+          ]
+        },
+        {
+          "heading": "Waterways, pathways, and daily errands",
+          "paragraphs": [
+            "Canal or pond frontage and an interior lot can live differently even inside Baysprings. Walk the pathway, the rear yard, and winter conditions if water access is part of the reason you are looking here.",
+            "The City notes two commercial nodes in the West Airdrie CASP, one along 8 Street and one on the southern portion of the CASP along 8 Street and Yankee Valley Boulevard. Confirm the drive or walk from the specific street."
+          ],
+          "bullets": [
+            "Named by the City of Airdrie as a West Airdrie CASP community",
+            "West Airdrie waterways, pathways, and linear parks",
+            "Separate legal community from Bayside",
+            "Confirm school designation for the exact address"
+          ]
+        },
+        {
+          "heading": "Buyer checks for a Baysprings home",
+          "paragraphs": [
+            "Ask whether the home is freehold or carries a condo fee. On a newer home, confirm whether the quoted price is before GST or including GST. This page does not publish a Baysprings average price. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026; that citywide figure is not a price for a Baysprings address."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where is Baysprings in Airdrie?",
+          "answer": "The City of Airdrie lists Baysprings in the West Airdrie Community Area Structure Plan, with Sagewood, Canals, Bayside, and Bayview. Confirm the street on a current city map."
+        },
+        {
+          "question": "Is Baysprings the same community as Bayside?",
+          "answer": "No. The City of Airdrie lists Bayside and Baysprings as separate communities in the West Airdrie CASP. Check the legal community on the listing."
+        },
+        {
+          "question": "What does the City say about West Airdrie amenities?",
+          "answer": "The City of Airdrie says West Airdrie is characterized by interconnected waterways, pathways and linear parks, neighbourhood parks, and Monklands Regional Park. Confirm what is walkable from the specific home."
+        },
+        {
+          "question": "What should I confirm before comparing Baysprings listings?",
+          "answer": "Confirm freehold versus condo fee, GST basis on a newer home, and the legal community name. Then compare current listings rather than a community-wide average."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City of Airdrie West Airdrie Community Area Structure Plan",
+          "href": "https://www.airdrie.ca/index.cfm?serviceID=2256"
+        }
+      ]
+    },
+    {
+      "slug": "thorburn",
+      "path": "/communities/thorburn",
+      "name": "Thorburn",
+      "title": "Thorburn Airdrie Community Guide | Parth Brahmbhatt",
+      "description": "Thorburn in east Airdrie: City of Airdrie non-CASP east community, East Lake Regional Park pathways, Genesis Place, and buyer checks.",
+      "eyebrow": "East Airdrie",
+      "h1": "Thorburn community guide",
+      "intro": "Thorburn is one of the City of Airdrie east-side communities that do not have a Community Area Structure Plan, with East Lake, Meadowbrook, Big Springs, and Yankee Valley Estates. The City says those east communities have reached build out. East Lake Regional Park pathways wind through Thorburn and Meadowbrook, and Genesis Place is the City recreation centre at 800 East Lake Boulevard. Confirm the street, school designation, and any condo fee before you compare listings. Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., uses this guide with Airdrie buyers.",
+      "sections": [
+        {
+          "heading": "Thorburn in the City's east-side communities",
+          "paragraphs": [
+            "The City of Airdrie groups Thorburn with East Lake, Meadowbrook, Big Springs, and Yankee Valley Estates as east communities without a Community Area Structure Plan. The City says these communities reached build out some time ago, so most Thorburn homes are resale. Confirm age, renovations, and lot layout on the listing in front of you.",
+            "The City's east-side page also names Genesis Place, East Lake Park, Bert Church Theatre, and Ron Ebbesen Arena among facilities in this part of Airdrie."
+          ]
+        },
+        {
+          "heading": "East Lake Regional Park and Genesis Place",
+          "paragraphs": [
+            "The City of Airdrie says East Lake Regional Park pathways wind through Thorburn and Meadowbrook. The park page lists sports fields, tennis courts, pickleball courts, a boarded multi-use rink, an exercise circuit, and a fire pit. The park is at 800 East Lake Boulevard, behind Genesis Place.",
+            "Genesis Place, at 800 East Lake Boulevard NE, is the City recreation centre with a fitness centre, pool, gymnasium, fieldhouse, and arenas. Confirm the walk or drive from the specific Thorburn address."
+          ],
+          "bullets": [
+            "Listed by the City of Airdrie as an east non-CASP community",
+            "East Lake Regional Park pathways run through Thorburn and Meadowbrook",
+            "Genesis Place is at 800 East Lake Boulevard NE",
+            "Confirm school designation for the exact address"
+          ]
+        },
+        {
+          "heading": "Buyer checks for a Thorburn home",
+          "paragraphs": [
+            "Because the City describes these east communities as built out, compare condition, renovations, and lot use rather than a new-phase map. Ask whether the home is freehold or carries a condo fee. This page does not publish a Thorburn average price. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026; that citywide figure is not a price for a Thorburn address."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where is Thorburn in Airdrie?",
+          "answer": "The City of Airdrie lists Thorburn among east-side communities that do not have a Community Area Structure Plan, with East Lake, Meadowbrook, Big Springs, and Yankee Valley Estates. Confirm the street on a current city map."
+        },
+        {
+          "question": "Is Thorburn still releasing new phases?",
+          "answer": "The City of Airdrie says the east non-CASP communities, including Thorburn, reached build out some time ago. Treat most listings as resale and confirm condition and renovations."
+        },
+        {
+          "question": "What park and recreation facilities are near Thorburn?",
+          "answer": "The City says East Lake Regional Park pathways wind through Thorburn and Meadowbrook. Genesis Place, the City recreation centre, is at 800 East Lake Boulevard NE. Confirm the route from the specific home."
+        },
+        {
+          "question": "What should I confirm before comparing Thorburn listings?",
+          "answer": "Confirm the street, school designation, renovations, and whether the home is freehold or carries a condo fee. Then compare current listings rather than a community-wide average."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City of Airdrie Non-CASP Area East",
+          "href": "https://www.airdrie.ca/index.cfm?serviceID=2258"
+        },
+        {
+          "label": "City of Airdrie East Lake Regional Park",
+          "href": "https://www.airdrie.ca/index.cfm?serviceID=2194"
+        },
+        {
+          "label": "City of Airdrie Genesis Place",
+          "href": "https://www.airdrie.ca/index.cfm?serviceID=16"
         }
       ]
     }

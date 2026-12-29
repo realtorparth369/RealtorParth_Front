@@ -89,27 +89,6 @@ export default function Home() {
 
       <header className="rp-hero">
         <div className="rp-wrap">
-          <nav className="rp-nav" aria-label="Main">
-            <div className="rp-side">
-              <a href="#math">The Math</a>
-              <a href="#checks">Four Checks</a>
-            </div>
-            <Link className="rp-brand" to="/" aria-label="Realtor Parth — home">
-              <img src="/realtor-parth-logo-gold.svg" alt="RP logo" width="50" height="58" />
-              <span className="rp-bname">
-                <b>Realtor Parth</b>
-                <small>The Real Estate Realist</small>
-              </span>
-            </Link>
-            <div className="rp-side r">
-              <Link to="/about">Why Me</Link>
-              <Link to="/contact">Book 20 Min</Link>
-            </div>
-            <a className="rp-nav-call" href={`tel:${PHONE_E164}`}>
-              Call Parth
-            </a>
-          </nav>
-
           <div className="rp-hero-grid">
             <div className="rp-hero-copy">
               <div className="rp-manifesto">
@@ -135,10 +114,10 @@ export default function Home() {
 
               <div className="rp-cta-row">
                 <Link className="rp-btn rp-btn-gold" to="/contact">
-                  20-min math check →
+                  20-min Math Check
                 </Link>
                 <Link className="rp-btn rp-btn-ghost" to="/gst-on-new-homes-alberta">
-                  GST calculator
+                  GST Calculator
                 </Link>
               </div>
             </div>
@@ -206,6 +185,33 @@ export default function Home() {
               fee, community phase, and builder claims, checked and verified. Clarity. Confidence. No
               bad decisions.
             </p>
+            <div className="home-link-grid" aria-label="Buyer guides and community pages">
+              {[
+                ['/airdrie-realtor', 'Airdrie realtor'],
+                ['/calgary-realtor', 'Calgary realtor'],
+                ['/airdrie-home-buying-faq', 'Airdrie home buying FAQ'],
+                ['/freehold-vs-condo-townhome-calgary', 'Freehold vs condo townhome'],
+                ['/first-time-home-buyer-calgary', 'First-time buyer Calgary'],
+                ['/first-time-home-buyer-airdrie', 'First-time buyer Airdrie'],
+                ['/buying-a-new-build-in-calgary', 'New-build deposits'],
+                ['/communities/coopers-crossing', 'Cooper’s Crossing'],
+                ['/communities/bayside', 'Bayside'],
+                ['/communities/windsong', 'Windsong'],
+                ['/communities/kings-heights', 'King’s Heights'],
+                ['/communities/reunion', 'Reunion'],
+                ['/communities/cobblestone-creek', 'Cobblestone Creek'],
+                ['/communities/lanark', 'Lanark Landing'],
+                ['/communities/chinook-gate', 'Chinook Gate'],
+                ['/communities/wildflower', 'Wildflower'],
+                ['/faq', 'FAQ'],
+                ['/valuation', 'Valuation'],
+                ['/resources/calculators', 'Calculators'],
+              ].map(([to, label]) => (
+                <Link key={to} className="home-link-card" to={to}>
+                  {label}
+                </Link>
+              ))}
+            </div>
             <div className="rp-center">
               <a className="rp-btn rp-btn-navy" href="#checks">
                 The Four Checks
@@ -341,7 +347,7 @@ export default function Home() {
                 </span>
                 <br />
                 <span className="rp-stars">★★★★★</span>{' '}
-                <span>5.0 ★ (7 Google Reviews)</span>
+                <span>5.0 on Google</span>
               </div>
             </div>
           </div>
@@ -365,10 +371,10 @@ export default function Home() {
             </p>
             <div className="rp-cta-row" style={{ justifyContent: 'center' }}>
               <Link className="rp-btn rp-btn-gold" to="/contact">
-                20-min math check →
+                20-min Math Check
               </Link>
               <Link className="rp-btn rp-btn-navy" to="/gst-on-new-homes-alberta">
-                GST calculator
+                GST Calculator
               </Link>
             </div>
             <p className="rp-or-call">
@@ -382,10 +388,7 @@ export default function Home() {
           <div className="rp-wrap">
             <p className="rp-kicker left">Quick links</p>
             <p className="rp-links-note">
-              Start with the <Link to="/airdrie-realtor">Airdrie realtor page</Link>, the{' '}
-              <Link to="/calgary-realtor">Calgary realtor page</Link>, the{' '}
-              <Link to="/gst-on-new-homes-alberta">GST guide</Link>, or the{' '}
-              <Link to="/airdrie-home-buying-faq">Airdrie home buying FAQ</Link>.
+              Open a buyer guide or community page, then book a 20-minute math check.
             </p>
             <Link className="rp-qlink" to="/gst-on-new-homes-alberta">
               GST Calculator <span className="arrow">→</span>
@@ -454,51 +457,6 @@ export default function Home() {
           </div>
         </section>
       </div>
-
-      <footer className="rp-home-footer">
-        <div className="rp-wrap">
-          <div className="rp-foot-grid">
-            <div>
-              <Link className="rp-brand" to="/" aria-label="Realtor Parth — home">
-                <img src="/realtor-parth-logo-gold.svg" alt="RP logo" />
-                <span className="rp-bname">
-                  <b>Realtor Parth</b>
-                  <small>The Real Estate Realist</small>
-                </span>
-              </Link>
-              <p>
-                {PERSON_NAME}, {PERSON_TITLE}
-                <br />
-                {BROKERAGE_NAME}
-                <br />
-                Clarity. Confidence. No bad decisions.
-              </p>
-            </div>
-            <div>
-              <h3>Start here</h3>
-              <Link to="/gst-on-new-homes-alberta">GST Calculator</Link>
-              <a href="#checks">The Four Checks</a>
-              <Link to="/contact">Book a Math Check</Link>
-              <Link to="/about">About</Link>
-              <Link to="/listings">Listings</Link>
-            </div>
-            <div>
-              <h3>Contact</h3>
-              <a href={`tel:${PHONE_E164}`}>{PHONE_DISPLAY}</a>
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <a href="https://www.instagram.com/realtorparthca" target="_blank" rel="noopener noreferrer">
-                Instagram @realtorparthca
-              </a>
-            </div>
-          </div>
-          <div className="rp-foot-base">
-            <span>
-              {PERSON_NAME}, {PERSON_TITLE} · {BROKERAGE_NAME}
-            </span>
-            <span>realtorparth.ca · Calgary &amp; Airdrie, Alberta</span>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -110,7 +110,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full px-4 py-2 bg-bronze text-white font-semibold rounded hover:bg-bronze-dark disabled:opacity-50 transition-colors"
+            className="w-full px-4 py-2 bg-bronze text-[#111827] font-semibold rounded hover:bg-bronze-light disabled:opacity-50 transition-colors"
           >
             {loading ? 'Authenticating...' : 'Sign In'}
           </button>

@@ -18,6 +18,7 @@ import Review from './pages/Review';
 import SharedRedirect from './pages/SharedRedirect';
 import QuizResults from './pages/QuizResults';
 import { isPackPath } from './readable/packHtml';
+import LegacyRedirect from './pages/LegacyRedirect';
 
 // ================= LAZY LOADS =================
 const Listings = lazy(() => import('./pages/Listings'));
@@ -186,12 +187,13 @@ function AppContent() {
     /^\/r\/[^/]+$/.test(location.pathname);
   const packRoute = isPackPath(location.pathname);
   const isReviewPage = location.pathname === '/review' || location.pathname === '/review/';
+  const showPublicChrome = !isAdminPage;
 
   return (
-    <div className={`flex flex-col min-h-screen ${!isAdminPage && !packRoute && !isReviewPage ? 'has-site-chrome' : ''}`}>
+    <div className={`flex flex-col min-h-screen ${showPublicChrome ? 'has-site-chrome' : ''}`}>
 
       {/* ================= HEADER ================= */}
-      {!isAdminPage && !packRoute && !isReviewPage && <Header />}
+      {showPublicChrome && <Header />}
 
       {/* ================= TOASTER ================= */}
       <Toaster
@@ -381,6 +383,15 @@ function AppContent() {
               </Suspense>
             }
           />
+
+          <Route path="/communities/Airdrie's premier estate community." element={<LegacyRedirect from="/communities/Airdrie's premier estate community." to="/communities/coopers-crossing" />} />
+          <Route path="/communities/Where neighbors become friends." element={<LegacyRedirect from="/communities/Where neighbors become friends." to="/communities/reunion" />} />
+          <Route path="/communities/Connectivity and convenience." element={<LegacyRedirect from="/communities/Connectivity and convenience." to="/communities/kings-heights" />} />
+          <Route path="/communities/Active lifestyle by the water" element={<LegacyRedirect from="/communities/Active lifestyle by the water" to="/communities/baysprings" />} />
+          <Route path="/communities/Established charm and mature trees." element={<LegacyRedirect from="/communities/Established charm and mature trees." to="/communities/thorburn" />} />
+          <Route path="/communities/Modern living in harmony with nature." element={<LegacyRedirect from="/communities/Modern living in harmony with nature." to="/communities/windsong" />} />
+          <Route path="/blog/list" element={<LegacyRedirect from="/blog/list" to="/blog" />} />
+          <Route path="/sellers" element={<LegacyRedirect from="/sellers" to="/valuation" />} />
 
           <Route
             path="/communities/:slug"
@@ -970,9 +981,9 @@ function AppContent() {
 
       {/* ================= FOOTER ================= */}
 
-      {!isAdminPage && !packRoute && !isReviewPage && <Subscribe />}
-      {!isAdminPage && !packRoute && !isReviewPage && <Footer />}
-      {!isAdminPage && !packRoute && !isReviewPage && <ChatWidget />}
+      {showPublicChrome && !packRoute && !isReviewPage && <Subscribe />}
+      {showPublicChrome && <Footer />}
+      {showPublicChrome && !packRoute && !isReviewPage && <ChatWidget />}
 
     </div>
   );

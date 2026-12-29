@@ -92,7 +92,7 @@ export default function Subscribe() {
                         className={`px-8 py-4 rounded-full font-bold transition-all shadow-lg 
                         ${loading
                                 ? "bg-gray-500 cursor-not-allowed"
-                                : "bg-bronze hover:bg-bronze-dark hover:shadow-bronze/20"
+                                : "bg-bronze text-[#111827] hover:bg-bronze-light hover:shadow-bronze/20"
                             }`}
                     >
                         {loading ? "Subscribing..." : "Subscribe Now"}

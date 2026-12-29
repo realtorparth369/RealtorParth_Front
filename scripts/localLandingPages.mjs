@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { SITE_FOOTER_HTML, SITE_HEADER_HTML, SITE_SHELL_CSS } from './siteShell.mjs';
 
 export const NON_SOLICITATION =
   'This page is general information for people researching a purchase or sale. It is not intended to solicit buyers or sellers who are already under contract with a brokerage.';
@@ -21,7 +22,7 @@ export const LOCAL_LANDING_PAGES = {
       {
         heading: 'Who this Airdrie page is for',
         paragraphs: [
-          'This page is for buyers and sellers who want a named REALTOR®, a named brokerage, and a written process. Parth Brahmbhatt practices as Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. You can call or text (403) 439-1555 or email hello@realtorparth.ca.',
+          'This page is for buyers and sellers who want a named REALTOR®, a named brokerage, and a checked process. Parth Brahmbhatt practices as Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd. You can call or text (403) 439-1555 or email hello@realtorparth.ca.',
           'He works with first-time buyers, households moving within Airdrie, and sellers who want a comparative market analysis based on current CREB® MLS® activity rather than an online estimate.',
         ],
       },
@@ -129,7 +130,7 @@ export const LOCAL_LANDING_PAGES = {
     eyebrow: 'Calgary, Alberta',
     h1: 'Calgary realtor for buyers and sellers',
     intro:
-      'Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., helps Calgary buyers and sellers, including first-time buyers. A Calgary purchase starts with financing, down payment, closing costs, and, on a new build, a written GST basis. This page does not publish an unsourced Calgary average price or forecast. Compare live listings and the latest dated CREB® monthly report.',
+      'Parth Brahmbhatt, REALTOR® with Diamond Realty & Associates Ltd., helps Calgary buyers and sellers, including first-time buyers. A Calgary purchase starts with financing, down payment, closing costs, and, on a new build, a checked GST basis. This page does not publish an unsourced Calgary average price or forecast. Compare live listings and the latest dated CREB® monthly report.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Calgary realtor', path: '/calgary-realtor' },
@@ -294,10 +295,10 @@ export function renderLocalLandingHtml(page, { site, agent, breadcrumb }) {
         const faqLinks = faq.links
           ? '<p>' + faq.links.map((l) => '<a href="' + escapeHtml(l.to) + '">' + escapeHtml(l.label) + '</a>').join(' · ') + '</p>'
           : '';
-        return '<section id="question-' + (index + 1) + '"><h2>' + escapeHtml(faq.question) + '</h2><p>' + escapeHtml(faq.answer) + '</p>' + bullets + after + faqLinks + '</section>';
+        return '<details class="faq-card" id="question-' + (index + 1) + '"><summary><h2>' + escapeHtml(faq.question) + '</h2></summary><p>' + escapeHtml(faq.answer) + '</p>' + bullets + after + faqLinks + '</details>';
       }).join('')
     : (page.faqs
-    .map((faq) => `<h3>${escapeHtml(faq.question)}</h3>\n<p>${escapeHtml(faq.answer)}</p>`)
+    .map((faq) => `<details class="faq-card"><summary><h2>${escapeHtml(faq.question)}</h2></summary><p>${escapeHtml(faq.answer)}</p></details>`)
     .join('\n'));
 
   const links = page.relatedLinks
@@ -321,20 +322,17 @@ export function renderLocalLandingHtml(page, { site, agent, breadcrumb }) {
 <meta name="twitter:description" content="${escapeHtml(page.description)}">
 <meta name="twitter:image" content="${site}/og-image.webp">
 <link rel="icon" href="/realtor-parth-logo-gold.svg">
-<style>body{font-family:Inter,system-ui,sans-serif;background:rgb(250,247,239);color:rgb(17,24,39);line-height:1.65;margin:0}
-header,footer{background:rgb(17,24,39);color:rgb(250,247,239);padding:1rem}header a,footer a{color:rgb(250,247,239);margin-right:1rem}
-.pack-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-bottom:.6rem}.pack-brand img{height:42px;width:auto}.pack-brand span{color:rgb(250,247,239);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+<link rel="stylesheet" href="/redesign.css">
+<style>body{font-family:Inter,system-ui,sans-serif;background:rgb(250,247,239);color:rgb(17,24,39);line-height:1.65;margin:0;font-size:17px}
+${SITE_SHELL_CSS}
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
-a{color:rgb(122,95,46)}.cta{border:2px solid rgb(169,138,86);padding:1rem;margin:2rem 0}</style>
+a{color:rgb(122,95,46)}.cta{border:2px solid rgb(169,138,86);padding:1rem;margin:2rem 0}
+.faq-card{background:#fff;border:1px solid #A98A56;border-radius:16px;padding:.4rem 1rem;margin:.7rem 0}
+.faq-card summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}</style>
 ${schemaHtml}
 </head>
 <body>
-<header><a class="pack-brand" href="/"><img src="/realtor-parth-logo-gold.svg" alt="RP logo" width="42" height="50"><span>Realtor Parth · The Real Estate Realist</span></a>
-<nav>
-<a href="/">Home</a><a href="/about">About</a><a href="/airdrie-realtor">Airdrie realtor</a>
-<a href="/calgary-realtor">Calgary realtor</a><a href="/listings">Listings</a>
-<a href="/faq">FAQ</a><a href="/contact">Contact</a>
-</nav></header>
+${SITE_HEADER_HTML}
 <main>
 <p>${escapeHtml(page.eyebrow)}</p>
 <h1>${escapeHtml(page.h1)}</h1>
@@ -352,10 +350,6 @@ ${detailed ? '<h2>Sources</h2><ul>' + page.sources.map((s) => '<li><a href="' + 
 <div class="cta"><p>Next step: use the <a href="/first-time-home-buyer-airdrie">first-time buyer checklist</a>, the <a href="/gst-on-new-homes-alberta">GST calculator</a>, or <a href="/valuation">request a valuation</a>. Call or text <a href="tel:+14034391555">(403) 439-1555</a> or <a href="/contact">contact Parth</a>.</p></div>
 <p><a href="/contact">Contact Parth</a> · <a href="/listings">Browse listings</a> · <a href="/valuation">Home valuation</a></p>
 </main>
-<footer>
-<p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
-Call or text <a href="tel:+14034391555">(403) 439-1555</a> · <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a> ·
-<a href="https://www.instagram.com/realtorparthca">Instagram @realtorparthca</a></p>
-</footer>
+${SITE_FOOTER_HTML}
 </body></html>`;
 }

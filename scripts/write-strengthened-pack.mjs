@@ -13,10 +13,11 @@ const SITE = 'https://realtorparth.ca';
 
 const STYLE = `body{font-family:Inter,system-ui,sans-serif;background:#FAF7EF;color:#111827;line-height:1.65;margin:0}
 header,footer{background:#111827;color:#FAF7EF;padding:1rem}header a,footer a{color:#FAF7EF;margin-right:1rem}
+.brokerage-logo-wrap{margin:0 0 .75rem}.brokerage-logo-wrap a{display:inline-flex;align-items:center;margin-right:0}.brokerage-logo,.brokerage-logo-wrap img{height:48px;width:auto;max-height:48px;max-width:100%;object-fit:contain;display:block}
 main{max-width:820px;margin:0 auto;padding:2rem 1rem}h1{font-family:Manrope,sans-serif;line-height:1.2}
 a{color:#7a5f2e}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #A98A56;padding:.5rem;text-align:left}
 .cta{border:2px solid #A98A56;padding:1rem;margin:2rem 0}.calc label{display:block;margin:.7rem 0}
-input,select{font-size:1rem;padding:.4rem}button{background:#111827;color:#FAF7EF;padding:.6rem 1.2rem;border:0}`;
+input,select{font-size:1rem;padding:.4rem}button,input[type="submit"]{background:#111827;color:#FAF7EF;padding:.6rem 1.2rem;border:0}button:hover,button:focus-visible,input[type="submit"]:hover,input[type="submit"]:focus-visible{background:#0b1220;color:#FFFFFF}`;
 
 const AGENT = {
   '@context': 'https://schema.org',
@@ -104,7 +105,7 @@ function page({ route, title, description, h1, ogType = 'website', schemas, body
 ${body}
 <div class="cta"><p>Want the full cost picture on a specific home before you commit? Call or text Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., at
 <a href="tel:+14034391555">(403) 439-1555</a>, email <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a>,
-or <a href="/contact">contact me here</a>. Clarity. Confidence. No Bad Decisions.</p></div></main><footer><p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
+or <a href="/contact">contact me here</a>. Clarity. Confidence. No Bad Decisions.</p></div></main><footer><div class="brokerage-logo-wrap"><a href="https://diamondre.ca/" target="_blank" rel="noopener noreferrer"><img class="brokerage-logo" src="/diamond-realty-logo-white.png" alt="Diamond Realty &amp; Associates Ltd." loading="lazy" width="108" height="48"></a></div><p>Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd. — Airdrie &amp; Calgary, Alberta.
 Call or text <a href="tel:+14034391555">(403) 439-1555</a> · <a href="mailto:hello@realtorparth.ca">hello@realtorparth.ca</a> ·
 <a href="https://www.instagram.com/realtorparthca">Instagram @realtorparthca</a></p>
 <p><a href="/about">About</a><a href="/faq">FAQ</a><a href="/airdrie-home-buying-faq">Airdrie home buying FAQ</a><a href="/contact">Contact</a><a href="/resources/guides">Guides</a><a href="/valuation">Home valuation</a></p>
@@ -169,7 +170,7 @@ pages.push({
       a: 'Yes. GST at 5% generally applies to a newly built home in Alberta unless the builder states that the quoted price includes GST. An eligible first-time buyer may recover GST under CRA rules verified in December 2026. Confirm the GST basis and rebate timing, checked and verified before you sign.',
     },
   ],
-  body: (faqs) => `<p>A first-time home buyer in Airdrie needs a down payment, closing costs, and, on a new build, a written GST basis before signing. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026, in the December 1, 2026 release. That benchmark describes a typical Airdrie home. It is not an average of every sale and it is not a price for a specific address. Confirm federal down-payment, FHSA, and Home Buyers’ Plan rules with a mortgage professional, and confirm Alberta Land Titles and legal costs with your lawyer. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., helps first-time buyers compare Airdrie homes with those checks verified.</p>
+  body: (faqs) => `<p>A first-time home buyer in Airdrie needs a down payment, closing costs, and, on a new build, a checked GST basis before signing. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026, in the December 1, 2026 release. That benchmark describes a typical Airdrie home. It is not an average of every sale and it is not a price for a specific address. Confirm federal down-payment, FHSA, and Home Buyers’ Plan rules with a mortgage professional, and confirm Alberta Land Titles and legal costs with your lawyer. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., helps first-time buyers compare Airdrie homes with those checks verified.</p>
 <h2>Dated Airdrie market context from CREB®</h2>
 <p>CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026 (CREB® December 1, 2026 release). In October 2026, CREB® reported an Airdrie residential benchmark of $502,500, a detached benchmark of $587,300, and inventory of 461 (CREB® November 2026 release). A benchmark is not a forecast and not a listing price. For a current outlook, read the latest dated CREB® monthly report and compare live listings rather than relying on an unsourced average.</p>
 <h2>Down payment, FHSA, and Home Buyers’ Plan</h2>
@@ -211,7 +212,7 @@ pages.push({
       a: 'Use the latest dated CREB® monthly report for Calgary and, if you are also comparing Airdrie, the dated Airdrie figures published on this site. A benchmark or average is not a price for a specific home. Ask for a comparative market analysis of the homes you are considering.',
     },
   ],
-  body: (faqs) => `<p>A first-time home buyer in Calgary needs a down payment, closing costs, and, on a new build, a written GST basis before signing. CMHC’s published minimum down payment is 5% when the price is $500,000 or less. CRA pages verified in December 2026 list FHSA and Home Buyers’ Plan limits that can help fund that down payment if you qualify. Alberta has no provincial land transfer tax, but Land Titles, legal fees, and insurance still belong in the budget. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., walks Calgary first-time buyers through those costs checked and verified.</p>
+  body: (faqs) => `<p>A first-time home buyer in Calgary needs a down payment, closing costs, and, on a new build, a checked GST basis before signing. CMHC’s published minimum down payment is 5% when the price is $500,000 or less. CRA pages verified in December 2026 list FHSA and Home Buyers’ Plan limits that can help fund that down payment if you qualify. Alberta has no provincial land transfer tax, but Land Titles, legal fees, and insurance still belong in the budget. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., walks Calgary first-time buyers through those costs checked and verified.</p>
 <h2>Down payment rules to confirm with a mortgage professional</h2>
 <p>CMHC states that for a purchase price of $500,000 or less, the minimum down payment is 5%. When the price is above $500,000, the minimum is 5% of the first $500,000 plus 10% of the remainder. At $1.5 million or more, CMHC mortgage loan insurance is not available and 20% down is required. With less than 20% down, mortgage loan insurance generally applies. Your mortgage professional quotes the premium and confirms whether you qualify.</p>
 <h2>FHSA and Home Buyers’ Plan, cited to CRA in December 2026</h2>
@@ -235,7 +236,7 @@ pages.push({
   faqs: [
     {
       q: 'Is GST included in a new home price in Alberta?',
-      a: 'Not always. Some builders quote a price before GST and some quote a price that includes GST. Ask for written confirmation of the price before GST, the GST amount, and the total before you sign.',
+      a: 'Not always. Some builders quote a price before GST and some quote a price that includes GST. Ask for the price before GST, the GST amount, and the total, checked and verified before you sign.',
     },
     {
       q: 'Do I pay GST on a new-build home in Alberta?',
@@ -254,9 +255,9 @@ pages.push({
       a: 'CRA states that the builder may credit the rebate, or you may apply after paying the tax, generally within two years of taking ownership. Which path applies changes the cash you need on possession day, so confirm it checked and verified before signing.',
     },
   ],
-  body: (faqs) => `<p>GST is not always included in a new home price in Alberta. Some builders quote before GST and some quote including GST, so the first written question is which basis the advertised price uses. GST at 5% generally applies to a newly built home. CRA pages verified in December 2026 state that an eligible first-time buyer can recover up to 100% of that GST, up to $50,000, on a qualifying new home valued at $1 million or less. Confirm the GST basis, rebate eligibility, and whether the builder credits any rebate at closing, all checked and verified, before you sign. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., reviews those written numbers with Airdrie and Calgary buyers.</p>
+  body: (faqs) => `<p>GST is not always included in a new home price in Alberta. Some builders quote before GST and some quote including GST, so the first question to check is which basis the advertised price uses. GST at 5% generally applies to a newly built home. CRA pages verified in December 2026 state that an eligible first-time buyer can recover up to 100% of that GST, up to $50,000, on a qualifying new home valued at $1 million or less. Confirm the GST basis, rebate eligibility, and whether the builder credits any rebate at closing, all checked and verified, before you sign. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., reviews those checked numbers with Airdrie and Calgary buyers.</p>
 <h2>Builder-included GST versus plus-GST contracts</h2>
-<p>When a builder publishes a clear GST basis, use that written figure as the starting point, then copy the same numbers onto the contract: price before GST, GST amount, and total. A plus-GST contract adds 5% on top of the quoted price. An including-GST contract already contains the tax. Advertising that mentions a rebate is not the same as a written statement of how the rebate is applied.</p>
+<p>When a builder publishes a clear GST basis, use that checked figure as the starting point, then copy the same numbers onto the contract: price before GST, GST amount, and total. A plus-GST contract adds 5% on top of the quoted price. An including-GST contract already contains the tax. Advertising that mentions a rebate is not the same as a checked statement of how the rebate is applied.</p>
 <h2>CRA first-time buyer GST rebate, verified December 2026</h2>
 <p>Canada Revenue Agency pages for the first-time home buyers’ GST/HST rebate, checked December 2026, state:</p>
 <ul>
@@ -275,7 +276,7 @@ pages.push({
 <tr><td>$1,500,000</td><td>$75,000</td><td>$0</td><td>$75,000</td></tr>
 </tbody></table>
 <p>These rows are arithmetic from the 5% GST rate and the CRA rebate caps above. They are not listing prices. If you are not an eligible first-time buyer, the GST column is a cost of buying new and belongs beside a resale comparison.</p>
-<p>Related pages: <a href="/blog/gst-new-homes-alberta-notes">GST written-check notes</a>, <a href="/buying-a-new-build-in-calgary">new-build deposits and possession</a>, <a href="/first-time-home-buyer-calgary">Calgary first-time buyer guide</a>, <a href="/first-time-home-buyer-airdrie">Airdrie first-time buyer guide</a>, <a href="/airdrie-home-buying-faq">Airdrie home buying FAQ</a>, <a href="/resources/calculators">calculators</a>, <a href="/valuation">valuation</a>, and <a href="/contact">contact</a>.</p>
+<p>Related pages: <a href="/blog/gst-new-homes-alberta-notes">GST checked-and-verified notes</a>, <a href="/buying-a-new-build-in-calgary">new-build deposits and possession</a>, <a href="/first-time-home-buyer-calgary">Calgary first-time buyer guide</a>, <a href="/first-time-home-buyer-airdrie">Airdrie first-time buyer guide</a>, <a href="/airdrie-home-buying-faq">Airdrie home buying FAQ</a>, <a href="/resources/calculators">calculators</a>, <a href="/valuation">valuation</a>, and <a href="/contact">contact</a>.</p>
 ${renderFaqs(faqs)}
 ${GST_CALC}`,
 });
@@ -323,7 +324,7 @@ pages.push({
 <p>On a freehold townhome, you arrange building insurance and you pay for exterior repairs. Shared walls may be governed by a party-wall or similar agreement; ask your lawyer to review it. On a condo townhome, the corporation’s insurance and reserve fund matter as much as the current fee. Review the budget, reserve fund study, bylaws, insurance certificate, and recent minutes before you remove conditions. A low fee with a thin reserve fund can become a later bill.</p>
 <h2>Bare land condo and HOA fees</h2>
 <p>Some homes are bare land condominiums: you own the lot and still pay condo fees for shared roads or amenities. Some freehold homes pay an HOA fee. “No condo fee” in a headline does not always mean no monthly fee at all. Confirm the exact structure, checked and verified.</p>
-<p>Related pages: <a href="/blog/freehold-condo-townhomes-calgary-airdrie">monthly-cost checks</a>, <a href="/gst-on-new-homes-alberta">GST guide</a>, <a href="/buying-a-new-build-in-calgary">new-build guide</a>, <a href="/first-time-home-buyer-calgary">Calgary first-time buyer guide</a>, <a href="/first-time-home-buyer-airdrie">Airdrie first-time buyer guide</a>, <a href="/airdrie-home-buying-faq">Airdrie home buying FAQ</a>, <a href="/listings">listings</a>, <a href="/valuation">valuation</a>, and <a href="/contact">contact</a>. Use the <a href="/resources/calculators">calculators page</a> after you have the written fee and GST basis.</p>
+<p>Related pages: <a href="/blog/freehold-condo-townhomes-calgary-airdrie">monthly-cost checks</a>, <a href="/gst-on-new-homes-alberta">GST guide</a>, <a href="/buying-a-new-build-in-calgary">new-build guide</a>, <a href="/first-time-home-buyer-calgary">Calgary first-time buyer guide</a>, <a href="/first-time-home-buyer-airdrie">Airdrie first-time buyer guide</a>, <a href="/airdrie-home-buying-faq">Airdrie home buying FAQ</a>, <a href="/listings">listings</a>, <a href="/valuation">valuation</a>, and <a href="/contact">contact</a>. Use the <a href="/resources/calculators">calculators page</a> after you have the checked fee and GST basis.</p>
 ${renderFaqs(faqs)}`,
 });
 
@@ -357,7 +358,7 @@ pages.push({
   ],
   body: (faqs) => `<p>A new-build deposit in Calgary or Airdrie is set by the builder’s contract, often in stages, and a quick possession home is already built or nearly built so the move-in window is usually shorter than a pre-sale. Builders who put the deposit schedule, GST basis, lot, inclusions, and possession window checked and verified make the purchase easier to compare. Confirm those items, checked and verified before you sign. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., reviews new-build paperwork with buyers in both cities.</p>
 <h2>Start with builder clarity, then confirm it checked and verified</h2>
-<p>Many Calgary and Airdrie builders publish floor plans, specification sheets, and deposit schedules. That transparency is useful. Still transfer the key points onto the contract: deposit amounts and dates, GST basis, lot number and lot premium if any, included finishes, and the possession window. Written confirmation protects both the buyer and the builder’s stated offer.</p>
+<p>Many Calgary and Airdrie builders publish floor plans, specification sheets, and deposit schedules. That transparency is useful. Still transfer the key points onto the contract: deposit amounts and dates, GST basis, lot number and lot premium if any, included finishes, and the possession window. Checking and verifying those contract figures protects both the buyer and the builder’s stated offer.</p>
 <h2>Deposit structure</h2>
 <p>Read the builder’s deposit schedule before you sign. Note each installment, the due date, and the refund conditions if financing or timing changes. Ask how long a mortgage rate hold lasts compared with the build timeline, and plan that gap with your mortgage professional.</p>
 <h2>Quick possession versus pre-sale</h2>
@@ -385,7 +386,7 @@ pages.push({
     },
     {
       q: 'What does the Equity Audit cover when a seller asks for a valuation?',
-      a: 'The Equity Audit is a seller review of the address, recent comparable sales, competing listings, and condition or presentation items that affect price, plus the likely net after typical selling costs. It is not an appraisal and it is not a promised sale price. The useful output is a written range with the comparable sales shown.',
+      a: 'The Equity Audit is a seller review of the address, recent comparable sales, competing listings, and condition or presentation items that affect price, plus the likely net after typical selling costs. It is not an appraisal and it is not a promised sale price. The useful output is a checked range with the comparable sales shown.',
     },
     {
       q: 'What information goes into pricing a home for sale in Airdrie or Calgary?',
@@ -400,7 +401,7 @@ pages.push({
       a: 'No. A valuation request is a conversation and a comparative market analysis. You can use the information and decide not to sell. Any listing agreement, if you later choose to list, is a separate written contract with Diamond Realty & Associates Ltd.',
     },
   ],
-  body: (faqs) => `<p>Your home’s worth in Airdrie or Calgary is estimated from recent comparable sales and current competing listings. A comparative market analysis shows the sales used, how your home differs, and a written range. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026; that citywide benchmark describes a typical Airdrie home and is separate from a valuation of your address. Commission is negotiable and agreed in a signed contract. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., prepares that review for sellers in both cities.</p>
+  body: (faqs) => `<p>Your home’s worth in Airdrie or Calgary is estimated from recent comparable sales and current competing listings. A comparative market analysis shows the sales used, how your home differs, and a checked range. CREB® reported Airdrie’s total residential benchmark price at $492,900 in November 2026; that citywide benchmark describes a typical Airdrie home and is separate from a valuation of your address. Commission is negotiable and agreed in a signed contract. Parth Brahmbhatt, REALTOR® with Diamond Realty &amp; Associates Ltd., prepares that review for sellers in both cities.</p>
 <h2>Comparable-sales math, shown clearly</h2>
 <p>A useful valuation starts with recent sold homes that are similar in location, size, style, lot, and condition. Current competing listings show what buyers can choose today. Adjustments are explained: a finished basement, a documented suite, a condo fee, or a busy street can change the comparison. The output is a range with the comparable sales listed, not a promised sale price.</p>
 <h2>Three numbers people mix up</h2>

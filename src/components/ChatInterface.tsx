@@ -96,7 +96,7 @@ export default function ChatInterface() {
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="p-1.5 bg-bronze text-white rounded-full hover:bg-bronze-dark disabled:opacity-50 disabled:hover:bg-bronze transition-colors"
+            className="p-1.5 bg-bronze text-[#111827] rounded-full hover:bg-bronze-light disabled:opacity-50 disabled:hover:bg-bronze transition-colors"
             aria-label="Send message"
           >
             <Send className="w-4 h-4" />

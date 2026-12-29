@@ -89,7 +89,7 @@ export default function ResourcesUser() {
                                     href={`${API_URL}/api/resources/download/${resource._id}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-4 py-2 bg-bronze text-white rounded-lg hover:opacity-90 transition-all"
+                                    className="inline-flex items-center gap-2 px-4 py-2 bg-bronze text-[#111827] rounded-lg hover:bg-bronze-light transition-all"
                                 >
                                     <Download className="w-4 h-4" />
                                     Download PDF

@@ -54,7 +54,7 @@ export default function Unsubscribe() {
 
                         <a
                             href="/"
-                            className="inline-block px-5 py-2 bg-bronze text-white rounded-lg font-semibold hover:bg-bronze-dark transition"
+                            className="inline-block px-5 py-2 bg-bronze text-[#111827] rounded-lg font-semibold hover:bg-bronze-light transition"
                         >
                             Go to Home
                         </a>

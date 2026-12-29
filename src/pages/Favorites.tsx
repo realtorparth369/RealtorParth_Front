@@ -87,7 +87,7 @@ export default function Favorites() {
             <p className="text-charcoal mb-6">Start browsing listings to save your favorites!</p>
             <a
               href="/listings"
-              className="inline-block px-6 py-3 bg-bronze text-white font-semibold rounded-lg hover:bg-bronze-dark transition-colors"
+              className="inline-block px-6 py-3 bg-bronze text-[#111827] font-semibold rounded-lg hover:bg-bronze-light transition-colors"
             >
               Browse Listings
             </a>
